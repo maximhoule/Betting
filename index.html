@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1120" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NB ODDS v4.3</title>
+<title>NB ODDS v5.0.1</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -44,9 +44,9 @@
     padding: 8px 10px;
   }
   .hdr-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; letter-spacing: 0.2px; font-size: 15px; }
+  .brand { display: flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: 0.2px; font-size: 15px; }
   .ver { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
-  .hdr-actions { display: flex; align-items: center; gap: 6px; }
+  .hdr-actions { display: flex; align-items: center; gap: 5px; }
   .pill {
     font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px;
     background: var(--card); border: 1px solid var(--border); color: var(--text);
@@ -70,6 +70,14 @@
   }
   .meta-bar strong { color: var(--text); }
 
+  .sync-strip {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    margin: 0 0 8px; padding: 6px 10px;
+    background: rgba(22, 32, 50, 0.8); border: 1px solid var(--border); border-radius: 9px;
+    font-size: 11px; color: var(--muted);
+  }
+  .sync-strip strong { color: var(--text); }
+
   .preset-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px;
   }
@@ -88,40 +96,46 @@
   }
 
   .cta-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-bottom: 8px; }
+  .copy-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 10px; }
   .btn-primary {
     background: linear-gradient(135deg, #0284c7, #2563eb);
     color: #fff; border: none; border-radius: 10px;
-    padding: 11px 14px; font-size: 14px; font-weight: 800; cursor: pointer;
+    padding: 11px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer;
     box-shadow: 0 4px 14px rgba(37,99,235,0.32);
   }
   .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-secondary {
     background: var(--card); border: 1px solid var(--border); color: var(--text);
-    border-radius: 10px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    border-radius: 10px; padding: 10px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .btn-copy {
     width: 100%; background: linear-gradient(135deg, #16a34a, #059669);
     color: #fff; border: none; border-radius: 10px;
-    padding: 11px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer;
-    margin-bottom: 10px;
+    padding: 11px 12px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
   .btn-copy:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-audit {
+    background: linear-gradient(135deg, #6d28d9, #4f46e5);
+    color: #fff; border: none; border-radius: 10px;
+    padding: 11px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    white-space: nowrap;
+  }
 
   .drawer {
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
     padding: 12px; margin-bottom: 10px; display: none;
   }
   .drawer.open { display: block; }
-  .drawer h3 { margin: 0 0 8px; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+  .drawer h3 { margin: 0 0 8px; font-size: 12.5px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .field { display: flex; flex-direction: column; gap: 3px; }
   .field.full { grid-column: 1 / -1; }
   .field label { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .field input, .field select {
+  .field input, .field select, .field textarea {
     background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 8px 9px; font-size: 13px; outline: none;
+    border-radius: 8px; padding: 8px 9px; font-size: 12.5px; outline: none; font-family: inherit;
   }
-  .field input:focus, .field select:focus { border-color: var(--accent); }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
   .book-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .chip {
     display: inline-flex; align-items: center; gap: 5px;
@@ -140,6 +154,7 @@
   .banner.err  { background: var(--red-bg);   border-color: rgba(239,68,68,0.45);  color: #fecaca; }
   .banner.ok   { background: var(--green-bg); border-color: rgba(34,197,94,0.4);   color: #bbf7d0; }
   .banner.info { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.35); color: #bae6fd; }
+  .banner.purple { background: var(--purple-bg); border-color: rgba(168,85,247,0.4); color: #e9d5ff; }
 
   .sec { margin-bottom: 12px; }
   .sec-hdr {
@@ -180,10 +195,15 @@
   }
   .game-hdr {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 10px; cursor: pointer; background: rgba(255,255,255,0.02);
+    padding: 8px 10px; background: rgba(255,255,255,0.02);
   }
   .game-hdr strong { font-size: 12.5px; }
   .game-hdr span { font-size: 11px; color: var(--muted); }
+  .mkt-subhdr {
+    padding: 3px 8px; font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
+    color: var(--accent); background: rgba(15,23,42,0.75);
+    border-top: 1px solid var(--border);
+  }
   .odds-tbl {
     width: 100%; border-collapse: collapse; font-size: 11.5px;
     border-top: 1px solid var(--border);
@@ -222,32 +242,46 @@
 <body>
 <header>
   <div class="hdr-inner">
-    <div class="brand">NB ODDS <span class="ver">v4.3</span></div>
+    <div class="brand">NB ODDS <span class="ver">v5.0.1</span></div>
     <div class="hdr-actions">
       <span id="creditPill" class="pill">Cr: --</span>
+      <button id="syncBtn" class="icon-btn" title="Sync Live Strategy & Config from Sheet">☁️</button>
       <button id="fmtBtn" class="icon-btn" title="Toggle American / Decimal odds">US</button>
-      <button id="testBtn" class="icon-btn" title="Run 0-Credit Self-Tests">🧪</button>
-      <button id="setupBtn" class="icon-btn" title="API Key, Promo Book & Settings">🔑</button>
+      <button id="testBtn" class="icon-btn" title="Run 0-Credit Self-Tests (23 Assertions)">🧪</button>
+      <button id="setupBtn" class="icon-btn" title="API Key, Cloud Brain & Settings">🔑</button>
     </div>
   </div>
 </header>
 
 <div class="wrap">
   <div class="meta-bar">
-    <div>Promo Book: <strong id="metaPromoBook">LV</strong> • Mode: <strong id="metaPromoMode">LV $250 2-Leg SC</strong></div>
-    <div>PinBal: <strong id="metaPinBal">$242.00</strong> • Reserve Lock: <strong>120 cr</strong></div>
+    <div>Promo: <strong id="metaPromoBook">LV</strong> • <strong id="metaPromoMode">LV $100 50% 2nd Chance</strong></div>
+    <div>PinBal: <strong id="metaPinBal">$4.99</strong> • T2: <strong id="metaTier2">$25</strong> • Pace: <strong id="metaPace">--</strong> • Lock: <strong>120</strong></div>
+  </div>
+
+  <div class="sync-strip">
+    <div>Brain: <strong id="metaSyncStatus">Standalone (Local Config)</strong> • Cfg: <strong id="metaCfgVer">v5.0-def</strong></div>
+    <div>Shadow: <strong id="metaShadowStatus">Off</strong> • Q-Feeds: <strong id="metaQuarantineCount">0</strong></div>
   </div>
 
   <!-- Setup Drawer -->
   <div id="setupDrawer" class="drawer">
-    <h3>🔑 API Key, Active Promo Book & Guardrails</h3>
+    <h3>🔑 Keys, Cloud Strategy Sync & Guardrails</h3>
     <div class="form-grid">
       <div class="field full">
         <label for="apiKeyInput">The Odds API v4 Key (stored locally on your device only)</label>
         <input id="apiKeyInput" type="password" placeholder="Paste your 32-char Odds API key" autocomplete="off" />
       </div>
+      <div class="field full">
+        <label for="brainUrlInput">Optional Cloud Brain URL (Google Apps Script Web App /exec for Auto-Sync + CLV)</label>
+        <input id="brainUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+      </div>
+      <div class="field full">
+        <label for="brainSecretInput">Cloud Brain Sync Token (matches SCANNER_SYNC_SECRET in Script Properties)</label>
+        <input id="brainSecretInput" type="password" placeholder="Your private sync passphrase" autocomplete="off" />
+      </div>
       <div class="field">
-        <label for="promoBookSelect">Active Promo Book (Strict Section 2 Filter)</label>
+        <label for="promoBookSelect">Active Promo Book (Auto-Synced or Manual)</label>
         <select id="promoBookSelect">
           <option value="leovegas">LeoVegas (LV)</option>
           <option value="betvictor">BetVictor (BV)</option>
@@ -258,28 +292,39 @@
         </select>
       </div>
       <div class="field">
-        <label for="promoModeSelect">Active Promo Structure</label>
+        <label for="promoModeSelect">Active Promo Structure (Auto-Synced or Manual)</label>
         <select id="promoModeSelect">
-          <option value="lv_sc_250">LV $250 2-Leg Second Chance (67% FB)</option>
-          <option value="lv_reload_150">LV $150 -> $50 Win-or-Lose (ID.96388)</option>
+          <option value="lv_sc_50pct_100">LV $100 50% 2nd Chance ($50 2-Leg FB)</option>
+          <option value="lv_reload_150">LV $150 -> $50 Win-or-Lose (1.80+)</option>
+          <option value="bv_3x20_20">BV $20 Leg (3x$20 -> $20 Bet Credit)</option>
+          <option value="lv_sc_250">LV $250 100% 2-Leg Second Chance</option>
           <option value="ins_500_1tok">DAZN / 888 $500 1-Token Ins (68% FB)</option>
           <option value="lh_qual_50">Low-Hold Qualifier ($50)</option>
         </select>
       </div>
       <div class="field">
         <label for="pinBalInput">Live Pinnacle Cash ($ CAD)</label>
-        <input id="pinBalInput" type="number" step="0.01" value="242.00" />
+        <input id="pinBalInput" type="number" step="0.01" value="4.99" />
+      </div>
+      <div class="field">
+        <label for="houseCashInput">Pure House Cash ($ CAD — For T2 Sizing)</label>
+        <input id="houseCashInput" type="number" step="0.01" value="826.70" />
       </div>
       <div class="field">
         <label for="horizonInput">Lookahead Horizon (Hours)</label>
         <select id="horizonInput">
-          <option value="24">24 Hours</option>
-          <option value="36" selected>36 Hours (Default)</option>
-          <option value="72">72 Hours</option>
+          <option value="12">12 Hours (Same-Day Tight)</option>
+          <option value="24" selected>24 Hours (Default)</option>
+          <option value="36">36 Hours (Next-Day)</option>
+          <option value="72">72 Hours (Weekend)</option>
         </select>
       </div>
+      <div class="field">
+        <label for="challengerJsonInput">Optional Local Challenger Patch JSON (0-cr Shadow)</label>
+        <input id="challengerJsonInput" type="text" placeholder='e.g. {"pin_alt_ah_vig_factor":1.028}' />
+      </div>
       <div class="field full">
-        <label>Active Books to Query (Max 10 = 1 Credit / Market / League)</label>
+        <label>Active NB Books to Query (Hard Locked <= 10 = 1 Credit / Market / League)</label>
         <div id="bookChips" class="book-chips"></div>
         <div id="bookCapNote" class="small-note"></div>
       </div>
@@ -287,16 +332,17 @@
     <div style="display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;">
       <button id="saveSetupBtn" class="btn-primary" style="padding:8px 14px; font-size:12.5px;">Save Settings</button>
       <button id="checkCreditsBtn" class="btn-secondary" style="padding:8px 11px;">🔍 Check Credits (0 cr)</button>
+      <button id="clearQuarantineBtn" class="btn-secondary" style="padding:8px 11px;">🧹 Reset Quarantines</button>
       <button id="clearCacheBtn" class="btn-secondary" style="padding:8px 11px;">🗑️ Clear 15m Cache</button>
     </div>
-    <div class="small-note">Never hardcode your API key in index.html. Keep bet365 screenshots manual (free Odds API omits Canadian bet365).</div>
+    <div class="small-note">Never hardcode API keys in index.html. Auto-migrates v4.3/v4.4 keys. Locked Core (MIN_CREDITS_LOCK=120, <=10 books, devig math, .5 filter) cannot be altered by remote configs.</div>
   </div>
 
   <!-- Window Presets -->
   <div class="preset-grid" id="presetGrid">
     <button class="preset-btn selected" data-preset="afternoon_soccer">
       <span class="pt">☀️ Afternoon Soccer</span>
-      <span class="ps">Tier-1 1X2 • 3.3% +0.5 AH</span>
+      <span class="ps">Tier-1 1X2 • +0.5 AH</span>
     </button>
     <button class="preset-btn" data-preset="evening_ml">
       <span class="pt">🌙 Prime Evening ML</span>
@@ -304,7 +350,7 @@
     </button>
     <button class="preset-btn" data-preset="low_hold_totals">
       <span class="pt">🎯 Low-Hold Totals</span>
-      <span class="ps">.5 Totals only (ID.96388)</span>
+      <span class="ps">.5 Totals only</span>
     </button>
     <button class="preset-btn" data-preset="evening_full">
       <span class="pt">⚖️ Evening Full</span>
@@ -320,10 +366,13 @@
   <div class="cta-row">
     <button id="scanBtn" class="btn-primary">⚡ Scan Live Odds</button>
     <button id="forceBtn" class="btn-secondary" title="Bypass 15-min cache">🔄 Force</button>
-    <button id="demoBtn" class="btn-secondary" title="0-credit realistic demo">👁️ Demo</button>
+    <button id="demoBtn" class="btn-secondary" title="0-credit realistic demo + shadow test">👁️ Demo</button>
   </div>
 
-  <button id="copyBtn" class="btn-copy" disabled>📋 Copy Optimal + Lean Board for Gemini</button>
+  <div class="copy-row">
+    <button id="copyBtn" class="btn-copy" disabled>📋 Copy Optimal + Lean Board for Gemini</button>
+    <button id="auditCopyBtn" class="btn-audit" title="0-cost manual weekly optimizer payload for Gemini">📊 Weekly Audit</button>
+  </div>
 
   <div id="banners"></div>
   <div id="results"></div>
@@ -333,141 +382,287 @@
 <div id="testModal" class="modal-bg">
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <strong style="font-size:14px;">🧪 NB ODDS v4.3 — 0-Credit Self-Test Suite</strong>
+      <strong style="font-size:14px;">🧪 NB ODDS v5.0.1 — 0-Credit Regression Suite (23 Assertions)</strong>
       <button id="closeModalBtn" class="icon-btn">✕</button>
     </div>
     <pre id="testOutput"></pre>
   </div>
 </div>
 
-<div id="toast" class="toast">Copied for Gemini!</div>
+<div id="toast" class="toast">Copied!</div>
 
 <script>
 (function() {
   'use strict';
 
   // =========================================================================
-  // 1. CONSTANTS & BOOK / SPORT REGISTRY (VERIFIED THE ODDS API v4)
+  // 1. STRICTLY LOCKED CORE CONSTANTS (IMMUTABLE — NEVER OVERRIDDEN BY CONFIG)
   // =========================================================================
-  const VERSION = 'v4.3';
+  const VERSION = 'v5.0.1';
   const TIMEZONE = 'America/Moncton';
-  const MIN_CREDITS_LOCK = 120;      // Hard Engine 3 reserve protection
-  const CACHE_TTL_MS = 15 * 60 * 1000; // 15-minute 0-credit cache
-  const MIN_MINUTES_TO_START = 15;
-  const PIN_ALT_AH_VIG_FACTOR = 1.031; // Calibrated to live Pinnacle ~3.3% alt +0.5 AH margin
+  const MIN_CREDITS_LOCK = 120;         // HARD LOCKED Engine 3 floor
+  const MAX_BOOKS_PER_CALL = 10;        // HARD LOCKED 1-credit/market Odds API tier cap
+  const CACHE_TTL_MS = 15 * 60 * 1000;  // 15-minute 0-credit cache
+  const QUARANTINE_TTL_MS = 24 * 3600 * 1000;
+  const LOCAL_TELEMETRY_CAP = 400;
 
-  const BOOK_CATALOG = [
-    { key: 'pinnacle', abbr: 'PIN', label: 'Pinnacle (Sharp)', sharp: true, locked: true, defaultOn: true },
-    { key: 'leovegas', abbr: 'LV',  label: 'LeoVegas',         sharp: false, defaultOn: true },
-    { key: 'betvictor',abbr: 'BV',  label: 'BetVictor',        sharp: false, defaultOn: true },
-    { key: 'betway',   abbr: 'BW',  label: 'Betway',           sharp: false, defaultOn: true },
-    { key: 'sport888', abbr: '888', label: '888sport',         sharp: false, defaultOn: false },
-    { key: 'bwin',     abbr: 'BWIN',label: 'Bwin',             sharp: false, defaultOn: false },
-    { key: 'sportsinteraction_ca_on', abbr: 'SIA', label: 'Sports Interaction', sharp: false, defaultOn: false },
-    { key: 'betfair_ex_eu', abbr: 'BFX', label: 'Betfair Ex (Ref)', sharp: true, defaultOn: false },
-    { key: 'matchbook',     abbr: 'MB',  label: 'Matchbook (Ref)',  sharp: true, defaultOn: false }
-  ];
+  const BOOK_CATALOG = Object.freeze([
+    { key: 'pinnacle',      abbr: 'PIN',  label: 'Pinnacle (Sharp)', sharp: true,  locked: true, defaultOn: true },
+    { key: 'leovegas',      abbr: 'LV',   label: 'LeoVegas',         sharp: false, defaultOn: true },
+    { key: 'betvictor',     abbr: 'BV',   label: 'BetVictor',        sharp: false, defaultOn: true },
+    { key: 'betway',        abbr: 'BW',   label: 'Betway',           sharp: false, defaultOn: true },
+    { key: 'sport888',      abbr: '888',  label: '888sport',         sharp: false, defaultOn: false },
+    { key: 'bwin',          abbr: 'BWIN', label: 'Bwin',             sharp: false, defaultOn: false },
+    { key: 'betfair_ex_eu', abbr: 'BFX',  label: 'Betfair Ex (Ref)', sharp: true,  defaultOn: false },
+    { key: 'matchbook',     abbr: 'MB',   label: 'Matchbook (Ref)',  sharp: true,  defaultOn: false }
+  ]);
+
+  const SPORT_CATALOG = Object.freeze({
+    soccer_uefa_champs_league: { key: 'soccer_uefa_champs_league', label: 'UCL', soccer: true },
+    soccer_epl:                { key: 'soccer_epl',                label: 'EPL', soccer: true },
+    soccer_uefa_europa_league: { key: 'soccer_uefa_europa_league', label: 'UEL', soccer: true },
+    soccer_spain_la_liga:      { key: 'soccer_spain_la_liga',      label: 'LAL', soccer: true },
+    soccer_germany_bundesliga: { key: 'soccer_germany_bundesliga', label: 'BUN', soccer: true },
+    soccer_italy_serie_a:      { key: 'soccer_italy_serie_a',      label: 'SER', soccer: true },
+    soccer_france_ligue_one:   { key: 'soccer_france_ligue_one',   label: 'L1',  soccer: true },
+    icehockey_nhl:             { key: 'icehockey_nhl',             label: 'NHL', soccer: false },
+    basketball_nba:            { key: 'basketball_nba',            label: 'NBA', soccer: false },
+    americanfootball_nfl:      { key: 'americanfootball_nfl',      label: 'NFL', soccer: false },
+    baseball_mlb:              { key: 'baseball_mlb',              label: 'MLB', soccer: false }
+  });
 
   const BOOK_ABBR = {};
   const SHARP_KEYS = {};
-  BOOK_CATALOG.forEach(b => { BOOK_ABBR[b.key] = b.abbr; if (b.sharp) SHARP_KEYS[b.key] = true; });
+  const VALID_BOOK_KEYS = {};
+  BOOK_CATALOG.forEach(b => {
+    BOOK_ABBR[b.key] = b.abbr;
+    VALID_BOOK_KEYS[b.key] = true;
+    if (b.sharp) SHARP_KEYS[b.key] = true;
+  });
 
-  const PRESETS = {
-    afternoon_soccer: {
-      label: '☀️ Afternoon Soccer',
-      markets: ['h2h'],
-      soccerSyntheticAh: true,
-      sports: [
-        { key: 'soccer_uefa_champs_league', label: 'UCL', soccer: true },
-        { key: 'soccer_epl',                label: 'EPL', soccer: true },
-        { key: 'soccer_uefa_europa_league', label: 'UEL', soccer: true },
-        { key: 'soccer_spain_la_liga',      label: 'LAL', soccer: true },
-        { key: 'soccer_germany_bundesliga', label: 'BUN', soccer: true },
-        { key: 'soccer_italy_serie_a',      label: 'SER', soccer: true },
-        { key: 'soccer_france_ligue_one',   label: 'L1',  soccer: true }
-      ]
-    },
-    evening_ml: {
-      label: '🌙 Prime Evening ML',
-      markets: ['h2h'],
-      soccerSyntheticAh: false,
-      sports: [
-        { key: 'icehockey_nhl',        label: 'NHL', soccer: false },
-        { key: 'basketball_nba',       label: 'NBA', soccer: false },
-        { key: 'americanfootball_nfl', label: 'NFL', soccer: false },
-        { key: 'baseball_mlb',         label: 'MLB', soccer: false }
-      ]
-    },
-    low_hold_totals: {
-      label: '🎯 Low-Hold Totals (.5)',
-      markets: ['totals'],
-      soccerSyntheticAh: false,
-      sports: [
-        { key: 'icehockey_nhl',        label: 'NHL', soccer: false },
-        { key: 'basketball_nba',       label: 'NBA', soccer: false },
-        { key: 'americanfootball_nfl', label: 'NFL', soccer: false }
-      ]
-    },
-    evening_full: {
-      label: '⚖️ Evening Full (ML+.5Spd+.5Tot)',
-      markets: ['h2h', 'spreads', 'totals'],
-      soccerSyntheticAh: false,
-      sports: [
-        { key: 'icehockey_nhl',        label: 'NHL', soccer: false },
-        { key: 'basketball_nba',       label: 'NBA', soccer: false },
-        { key: 'americanfootball_nfl', label: 'NFL', soccer: false }
-      ]
-    },
-    next_up: {
-      label: '⚡ Next Up (1 cr)',
-      markets: ['h2h'],
-      upcoming: true,
-      soccerSyntheticAh: false,
-      sports: [{ key: 'upcoming', label: 'UPCOMING', soccer: false }]
+  const MARKET_ORDER = ['h2h', 'spreads', 'totals'];
+  const MARKET_LABELS = { h2h: 'ML', spreads: '.5 SPREAD', totals: '.5 TOTAL' };
+
+  const PRESET_META = Object.freeze({
+    afternoon_soccer: { label: '☀️ Afternoon Soccer', markets: ['h2h'], soccerSyntheticAh: true },
+    evening_ml:       { label: '🌙 Prime Evening ML', markets: ['h2h'], soccerSyntheticAh: false },
+    low_hold_totals:  { label: '🎯 Low-Hold Totals (.5)', markets: ['totals'], soccerSyntheticAh: false },
+    evening_full:     { label: '⚖️ Evening Full (ML+.5Spd+.5Tot)', markets: ['h2h', 'spreads', 'totals'], soccerSyntheticAh: false },
+    next_up:          { label: '⚡ Next Up (1 cr)', markets: ['h2h'], upcoming: true, soccerSyntheticAh: false }
+  });
+
+  const PROMO_MODES = Object.freeze({
+    lv_sc_50pct_100: { label: 'LV $100 50% 2nd Chance', type: 'sc', stake: 100, refundPct: 0.50, fbConv: 0.67, minDec: 1.80, maxDec: 5.00, twoLegPeak: true,  bonusVal: 0 },
+    lv_reload_150:   { label: 'LV $150->$50 Reload',    type: 'lh', stake: 150, refundPct: 0.00, fbConv: 0.68, minDec: 1.80, maxDec: 3.50, twoLegPeak: false, bonusVal: 34.00 },
+    bv_3x20_20:      { label: 'BV $20 Leg (3x$20->$20)',type: 'lh', stake: 20,  refundPct: 0.00, fbConv: 0.70, minDec: 1.75, maxDec: 3.50, twoLegPeak: false, bonusVal: 4.67 },
+    lv_sc_250:       { label: 'LV $250 100% 2-Leg SC',  type: 'sc', stake: 250, refundPct: 1.00, fbConv: 0.67, minDec: 1.80, maxDec: 5.00, twoLegPeak: true,  bonusVal: 0 },
+    ins_500_1tok:    { label: '$500 1-Tok Ins',         type: 'sc', stake: 500, refundPct: 1.00, fbConv: 0.68, minDec: 1.80, maxDec: 4.50, twoLegPeak: false, singleTok500: true, bonusVal: 0 },
+    lh_qual_50:      { label: 'Low-Hold $50',           type: 'lh', stake: 50,  refundPct: 0.00, fbConv: 0.70, minDec: 1.75, maxDec: 3.50, twoLegPeak: false, bonusVal: 17.50 }
+  });
+
+  // =========================================================================
+  // 2. EXTERNALIZED active_config SCHEMA & STRICT MIN/MAX VALIDATOR
+  // =========================================================================
+  const CONFIG_SCHEMA = Object.freeze({
+    pin_alt_ah_vig_factor:    { min: 1.015, max: 1.050, def: 1.031 },
+    hold_ceiling_sc_pct:      { min: 2.5,   max: 6.5,   def: 5.5 },
+    hold_ceiling_lh_pct:      { min: 2.0,   max: 5.5,   def: 4.5 },
+    hold_ceiling_watch_pct:   { min: 1.8,   max: 5.0,   def: 3.8 },
+    fb_soccer_worst_min_pct:  { min: 62.0,  max: 75.0,  def: 67.0 },
+    fb_soccer_hedged_min_pct: { min: 60.0,  max: 73.0,  def: 65.0 },
+    fb_2way_worst_min_pct:    { min: 60.0,  max: 74.0,  def: 65.0 },
+    fb_2way_hedged_min_pct:   { min: 58.0,  max: 72.0,  def: 63.0 },
+    fb_min_dec:               { min: 2.50,  max: 4.50,  def: 3.20 },
+    fb_max_dec:               { min: 5.50,  max: 12.00, def: 8.50 },
+    fb_unhedged_min_dec:      { min: 3.00,  max: 4.50,  def: 3.50 },
+    fb_unhedged_max_dec:      { min: 4.20,  max: 6.50,  def: 5.05 },
+    fb_unhedged_min_conv_pct: { min: 68.0,  max: 76.0,  def: 70.0 },
+    ev_soccer_min_pct:        { min: 1.0,   max: 4.0,   def: 1.5 },
+    ev_soccer_max_dec:        { min: 3.0,   max: 7.0,   def: 5.0 },
+    ev_2way_min_pct:          { min: 1.0,   max: 4.5,   def: 2.0 },
+    ev_2way_max_dec:          { min: 3.0,   max: 8.0,   def: 5.5 },
+    ev_tier4_min_pct:         { min: 2.0,   max: 6.0,   def: 3.0 },
+    ev_mult_band_min_dec:     { min: 1.45,  max: 1.85,  def: 1.66 },
+    ev_mult_band_max_dec:     { min: 2.10,  max: 3.00,  def: 2.50 },
+    min_minutes_to_start:     { min: 10,    max: 60,    def: 15, int: true },
+    max_stale_lag_min:        { min: 3,     max: 20,    def: 10, int: true },
+    soft_2way_overround_min:  { min: 0.97,  max: 1.01,  def: 0.99 },
+    soft_2way_overround_max:  { min: 1.15,  max: 1.35,  def: 1.25 },
+    default_horizon_hrs:      { min: 12,    max: 72,    def: 24, int: true }
+  });
+
+  function getDefaultStrategyConfig() {
+    const out = { config_version: 'v5.0-def' };
+    Object.keys(CONFIG_SCHEMA).forEach(k => { out[k] = CONFIG_SCHEMA[k].def; });
+    out.preset_league_priority = {
+      afternoon_soccer: ['soccer_uefa_champs_league','soccer_epl','soccer_uefa_europa_league','soccer_spain_la_liga','soccer_germany_bundesliga','soccer_italy_serie_a','soccer_france_ligue_one'],
+      evening_ml:       ['icehockey_nhl','basketball_nba','americanfootball_nfl','baseball_mlb'],
+      low_hold_totals:  ['icehockey_nhl','basketball_nba','americanfootball_nfl','baseball_mlb'],
+      evening_full:     ['icehockey_nhl','basketball_nba','americanfootball_nfl','baseball_mlb']
+    };
+    out.book_priority = ['pinnacle','leovegas','betvictor','betway','sport888','bwin','betfair_ex_eu','matchbook'];
+    return out;
+  }
+
+  // Strict validator: REJECTS any out-of-bounds, unknown-key, or cross-field invalid config
+  function validateStrategyConfig(candidate, baseCfg) {
+    const errors = [];
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+      return { valid: false, errors: ['Config payload must be a plain JSON object'], config: null };
     }
-  };
+    // Reject attempts to overwrite locked core fields
+    const forbidden = ['MIN_CREDITS_LOCK', 'min_credits_lock', 'MAX_BOOKS_PER_CALL', 'max_books_per_call', 'apiKey', 'api_key'];
+    forbidden.forEach(fk => {
+      if (Object.prototype.hasOwnProperty.call(candidate, fk)) {
+        errors.push('Forbidden locked core key: ' + fk);
+      }
+    });
 
-  const PROMO_MODES = {
-    lv_sc_250:     { label: 'LV $250 2-Leg SC',    type: 'sc',  stake: 250, fbConv: 0.67, minDec: 1.80, maxDec: 5.00, twoLegPeak: true,  bonusVal: 0 },
-    lv_reload_150: { label: 'LV $150->$50 Reload', type: 'lh',  stake: 150, fbConv: 0.68, minDec: 1.80, maxDec: 3.50, twoLegPeak: false, bonusVal: 34.00 },
-    ins_500_1tok:  { label: '$500 1-Tok Ins',      type: 'sc',  stake: 500, fbConv: 0.68, minDec: 1.80, maxDec: 4.50, twoLegPeak: false, singleTok500: true, bonusVal: 0 },
-    lh_qual_50:    { label: 'Low-Hold $50',        type: 'lh',  stake: 50,  fbConv: 0.70, minDec: 1.75, maxDec: 3.50, twoLegPeak: false, bonusVal: 17.50 }
-  };
+    const base = baseCfg ? JSON.parse(JSON.stringify(baseCfg)) : getDefaultStrategyConfig();
+    const merged = Object.assign({}, base);
+    const allowedExtra = { config_version: true, preset_league_priority: true, book_priority: true, rationale: true };
+
+    Object.keys(candidate).forEach(k => {
+      if (CONFIG_SCHEMA[k]) {
+        const spec = CONFIG_SCHEMA[k];
+        const v = Number(candidate[k]);
+        if (!Number.isFinite(v)) {
+          errors.push(k + ': must be finite number');
+        } else if (spec.int && Math.floor(v) !== v) {
+          errors.push(k + ': must be integer');
+        } else if (v < spec.min || v > spec.max) {
+          errors.push(k + ': ' + v + ' outside [' + spec.min + ', ' + spec.max + ']');
+        } else {
+          merged[k] = v;
+        }
+      } else if (k === 'preset_league_priority') {
+        const map = candidate[k];
+        if (!map || typeof map !== 'object' || Array.isArray(map)) {
+          errors.push('preset_league_priority: must be object');
+        } else {
+          const cleanMap = Object.assign({}, base.preset_league_priority);
+          Object.keys(map).forEach(pk => {
+            if (!PRESET_META[pk] || pk === 'next_up') {
+              errors.push('preset_league_priority: unknown preset ' + pk);
+              return;
+            }
+            const arr = map[pk];
+            if (!Array.isArray(arr) || arr.length === 0) {
+              errors.push('preset_league_priority.' + pk + ': non-empty array required');
+              return;
+            }
+            const validArr = arr.filter(sk => Boolean(SPORT_CATALOG[sk]));
+            if (validArr.length !== arr.length) {
+              errors.push('preset_league_priority.' + pk + ': contains invalid sport key');
+            } else {
+              cleanMap[pk] = validArr;
+            }
+          });
+          merged.preset_league_priority = cleanMap;
+        }
+      } else if (k === 'book_priority') {
+        const arr = candidate[k];
+        if (!Array.isArray(arr) || arr.length < 2 || arr.length > MAX_BOOKS_PER_CALL) {
+          errors.push('book_priority: must be 2..' + MAX_BOOKS_PER_CALL + ' valid books');
+        } else if (!arr.includes('pinnacle')) {
+          errors.push('book_priority: pinnacle is mandatory');
+        } else if (arr.some(bk => !VALID_BOOK_KEYS[bk])) {
+          errors.push('book_priority: contains unsupported bookmaker key');
+        } else {
+          merged.book_priority = arr.slice();
+        }
+      } else if (allowedExtra[k]) {
+        if (typeof candidate[k] === 'string' && candidate[k].length <= 320) {
+          merged[k] = candidate[k];
+        }
+      } else {
+        errors.push('Unknown config key rejected: ' + k);
+      }
+    });
+
+    // Cross-field structural invariants
+    if (merged.fb_min_dec >= merged.fb_max_dec - 1.0) errors.push('fb_min_dec must be <= fb_max_dec - 1.0');
+    if (merged.fb_unhedged_min_dec >= merged.fb_unhedged_max_dec - 0.5) errors.push('fb_unhedged_min_dec must be < fb_unhedged_max_dec - 0.5');
+    if (merged.ev_mult_band_min_dec >= merged.ev_mult_band_max_dec - 0.3) errors.push('ev_mult_band_min_dec must be < ev_mult_band_max_dec - 0.3');
+    if (merged.ev_tier4_min_pct < merged.ev_2way_min_pct) errors.push('ev_tier4_min_pct must be >= ev_2way_min_pct');
+    if (merged.hold_ceiling_watch_pct > merged.hold_ceiling_lh_pct) errors.push('hold_ceiling_watch_pct must be <= hold_ceiling_lh_pct');
+    if (merged.hold_ceiling_lh_pct > merged.hold_ceiling_sc_pct) errors.push('hold_ceiling_lh_pct must be <= hold_ceiling_sc_pct');
+
+    return { valid: errors.length === 0, errors, config: errors.length === 0 ? merged : null };
+  }
+
+  function getPresetSports(presetKey, sCfg) {
+    const meta = PRESET_META[presetKey];
+    if (!meta) return [];
+    if (meta.upcoming) return [{ key: 'upcoming', label: 'UPCOMING', soccer: false }];
+    const keys = (sCfg && sCfg.preset_league_priority && sCfg.preset_league_priority[presetKey]) || getDefaultStrategyConfig().preset_league_priority[presetKey] || [];
+    return keys.map(k => SPORT_CATALOG[k]).filter(Boolean);
+  }
 
   // =========================================================================
-  // 2. PERSISTENT STATE (localStorage)
+  // 3. PERSISTENT STATE, QUARANTINES & ROLLING TELEMETRY (localStorage)
   // =========================================================================
-  const LS_KEY = 'nb_odds_v43_state';
-  const LS_CACHE = 'nb_odds_v43_cache';
+  const LS_KEY = 'nb_odds_v50_state';
+  const LS_CACHE = 'nb_odds_v50_cache';
+  const LS_TELEM = 'nb_odds_v50_telemetry';
+
+  function sanitizeBooks(arr) {
+    const clean = (Array.isArray(arr) ? arr : []).filter(k => VALID_BOOK_KEYS[k]);
+    if (!clean.includes('pinnacle')) clean.unshift('pinnacle');
+    return clean.slice(0, MAX_BOOKS_PER_CALL);
+  }
 
   function defaultState() {
     return {
       apiKey: '',
+      brainUrl: '',
+      brainSecret: '',
       oddsFmt: 'US',
       preset: 'afternoon_soccer',
       promoBook: 'leovegas',
-      promoMode: 'lv_sc_250',
-      pinBal: 242.00,
-      horizonHrs: 36,
+      promoMode: 'lv_sc_50pct_100',
+      pinBal: 4.99,
+      pureHouseCash: 826.70,
+      strategyPhase: 'Phase 4',
+      horizonHrs: 24,
+      manualHorizonOverride: false,
       books: BOOK_CATALOG.filter(b => b.defaultOn).map(b => b.key),
-      creditsLeft: null
+      creditsLeft: null,
+      activeConfig: getDefaultStrategyConfig(),
+      challengerConfig: null,
+      quarantinedFeeds: {}, // { "NHL|betway|h2h": { untilMs, reason, vig } }
+      lastCloudSyncMs: 0,
+      lastCloudSyncNote: 'Standalone (Local Config)'
     };
   }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(LS_KEY);
-      if (!raw) {
-        // Auto-migrate API key / PinBal from v4.1 / v4.2 if present
-        const legacyKey = localStorage.getItem('odds_api_key') || localStorage.getItem('nb_odds_api_key') || '';
-        const st = defaultState();
-        if (legacyKey) st.apiKey = legacyKey;
+      if (raw) {
+        const st = Object.assign(defaultState(), JSON.parse(raw));
+        st.books = sanitizeBooks(st.books);
+        if (!PROMO_MODES[st.promoMode]) st.promoMode = 'lv_sc_50pct_100';
+        const valAct = validateStrategyConfig(st.activeConfig, getDefaultStrategyConfig());
+        st.activeConfig = valAct.valid ? valAct.config : getDefaultStrategyConfig();
+        if (st.challengerConfig) {
+          const valCh = validateStrategyConfig(st.challengerConfig, st.activeConfig);
+          st.challengerConfig = valCh.valid ? valCh.config : null;
+        }
         return st;
       }
-      const parsed = JSON.parse(raw);
-      const st = Object.assign(defaultState(), parsed);
-      if (!Array.isArray(st.books) || !st.books.includes('pinnacle')) {
-        st.books = ['pinnacle', ...(Array.isArray(st.books) ? st.books.filter(k => k !== 'pinnacle') : ['leovegas','betvictor','betway'])];
+      // Seamless migration from v4.4 or v4.3
+      const prevRaw = localStorage.getItem('nb_odds_v44_state') || localStorage.getItem('nb_odds_v43_state');
+      const st = defaultState();
+      if (prevRaw) {
+        const old = JSON.parse(prevRaw);
+        if (old.apiKey) st.apiKey = old.apiKey;
+        if (old.oddsFmt) st.oddsFmt = old.oddsFmt;
+        if (old.creditsLeft !== undefined) st.creditsLeft = old.creditsLeft;
+        if (old.books) st.books = sanitizeBooks(old.books);
+        if (old.promoBook) st.promoBook = old.promoBook;
+        if (old.promoMode && PROMO_MODES[old.promoMode]) st.promoMode = old.promoMode;
+        if (Number.isFinite(Number(old.pinBal))) st.pinBal = Number(old.pinBal);
       }
       return st;
     } catch (e) {
@@ -479,11 +674,44 @@
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
+  function pruneQuarantines(qMap, nowMs) {
+    const out = {};
+    const t = nowMs || Date.now();
+    Object.keys(qMap || {}).forEach(k => {
+      if (qMap[k] && qMap[k].untilMs > t) out[k] = qMap[k];
+    });
+    return out;
+  }
+
+  function loadTelemetry() {
+    try {
+      const d = JSON.parse(localStorage.getItem(LS_TELEM) || 'null');
+      if (d && Array.isArray(d.scans)) return d;
+    } catch (e) {}
+    return { scans: [], anomalies: [], shadowDeltas: [] };
+  }
+
+  function appendTelemetry(entry) {
+    try {
+      const t = loadTelemetry();
+      t.scans.push(entry.scanSummary);
+      if (t.scans.length > LOCAL_TELEMETRY_CAP) t.scans = t.scans.slice(-LOCAL_TELEMETRY_CAP);
+      (entry.anomalies || []).forEach(a => t.anomalies.push(a));
+      if (t.anomalies.length > LOCAL_TELEMETRY_CAP) t.anomalies = t.anomalies.slice(-LOCAL_TELEMETRY_CAP);
+      if (entry.shadowDelta) {
+        t.shadowDeltas.push(entry.shadowDelta);
+        if (t.shadowDeltas.length > LOCAL_TELEMETRY_CAP) t.shadowDeltas = t.shadowDeltas.slice(-LOCAL_TELEMETRY_CAP);
+      }
+      localStorage.setItem(LS_TELEM, JSON.stringify(t));
+    } catch (e) {}
+  }
+
   let state = loadState();
-  let lastScan = null; // { timestamp, preset, events, analysis, blindSpots, fromCache, isDemo }
+  state.quarantinedFeeds = pruneQuarantines(state.quarantinedFeeds);
+  let lastScan = null;
 
   // =========================================================================
-  // 3. MATH & DEVIGGING ENGINE (PURE FUNCTIONS — 100% UNIT-TESTABLE)
+  // 4. LOCKED CORE MATH & DEVIG ENGINE (PURE FUNCTIONS — 100% UNIT-TESTABLE)
   // =========================================================================
   function isExactHalfPoint(pt) {
     if (pt === null || pt === undefined || pt === '') return false;
@@ -491,7 +719,6 @@
     if (!Number.isFinite(n)) return false;
     const doubled = n * 2;
     const rounded = Math.round(doubled);
-    // Rejects .0 (rounded % 2 === 0) and .25/.75 (Math.abs(doubled - rounded) >= 0.49)
     return Math.abs(doubled - rounded) < 1e-6 && Math.abs(rounded % 2) === 1;
   }
 
@@ -538,7 +765,6 @@
   }
 
   function devigShin(decs) {
-    // Exact Shin (1993) insider-trading margin solver for n outcomes (2-way or 3-way)
     const qs = decs.map(d => 1 / d);
     const S = qs.reduce((a, b) => a + b, 0);
     if (S <= 1.0 + 1e-9) return qs.map(q => q / S);
@@ -559,17 +785,14 @@
     return shinProbs((lo + hi) / 2);
   }
 
-  function computeSyntheticSoccerPlusHalf(pinHomeDec, pinDrawDec, pinAwayDec, targetSide) {
-    // targetSide: 'home' (soft bets home ML -> Pin bets away+draw) or 'away' (soft bets away ML -> Pin bets home+draw)
+  function computeSyntheticSoccerPlusHalf(pinHomeDec, pinDrawDec, pinAwayDec, targetSide, vigFactor) {
+    const vf = Number.isFinite(Number(vigFactor)) ? Number(vigFactor) : CONFIG_SCHEMA.pin_alt_ah_vig_factor.def;
     const probs = devigMultiplicative([pinHomeDec, pinDrawDec, pinAwayDec]);
     const pOpp = (targetSide === 'home') ? probs[2] : probs[0];
     const pDraw = probs[1];
     const pOppOrDraw = pOpp + pDraw;
 
-    // 1) Calibrated 3.3% Pinnacle alt +0.5 AH estimate (matches live Barca +0.5 -258 on 1.0265 1X2)
-    const estAhDec = 1 / (pOppOrDraw * PIN_ALT_AH_VIG_FACTOR);
-
-    // 2) Exact executable Pinnacle 1X2 Dutch (betting Opp ML + Draw ML simultaneously)
+    const estAhDec = 1 / (pOppOrDraw * vf);
     const oppDec = (targetSide === 'home') ? pinAwayDec : pinHomeDec;
     const dutchDec = 1 / ((1 / oppDec) + (1 / pinDrawDec));
 
@@ -577,52 +800,89 @@
       pOppOrDraw,
       estAhDec,
       dutchDec,
-      // Conservative best executable / expected benchmark: use estAhDec for AH display, flag if Dutch beats it
       effectiveDec: Math.max(estAhDec, dutchDec),
       dutchBeatsAh: dutchDec > estAhDec + 0.002
     };
   }
 
-  function computeSecondChanceMetrics(softDec, pinOppDec, stake, fbConv, twoLegPeak, singleTok500) {
+  function computeSecondChanceMetrics(softDec, pinOppDec, stake, fbConv, twoLegPeak, singleTok500, refundPct) {
+    const rPct = (refundPct === undefined || refundPct === null) ? 1.0 : Number(refundPct);
     const overroundPct = ((1 / softDec) + (1 / pinOppDec) - 1) * 100;
-    const qualPin = round2(stake * (softDec - fbConv) / pinOppDec);
+    const qualPin = round2(stake * (softDec - (rPct * fbConv)) / pinOppDec);
     const lockProfit = round2(stake * (softDec - 1) - qualPin);
 
-    // Worst-case sequential liquidity check:
-    // If qualifier loses on soft book, Pinnacle grows by qualPin * (pinOppDec - 1).
-    // For LV $250 2-leg FB (typical combined ~3.60 -> peak sequential H1+H2 ~ $505), confirm post-loss Pin >= $505.
+    const fbTokenSize = stake * rPct;
     let minPinStart = qualPin;
     if (twoLegPeak) {
-      const peak2Leg = round2(stake * 2.02); // ~$505 for $250 LV 2-leg
+      const peak2Leg = round2(fbTokenSize * 2.02);
       const pinProfitOnSoftLoss = qualPin * (pinOppDec - 1);
-      const neededStart = peak2Leg - pinProfitOnSoftLoss;
-      minPinStart = round2(Math.max(qualPin, neededStart));
+      minPinStart = round2(Math.max(qualPin, peak2Leg - pinProfitOnSoftLoss));
     } else if (singleTok500) {
-      // Single-token $500 FB hedged at +300/-340 needs ~$1,159 post-loss Pin (or ~$921 at +250/-280)
-      const peakSingle = round2(stake * 2.318);
+      const peakSingle = round2(fbTokenSize * 2.318);
       const pinProfitOnSoftLoss = qualPin * (pinOppDec - 1);
       minPinStart = round2(Math.max(qualPin, peakSingle - pinProfitOnSoftLoss));
     }
 
-    return { overroundPct, qualPin, lockProfit, minPinStart };
+    return { overroundPct, qualPin, lockProfit, minPinStart, fbTokenSize };
   }
 
   function computeLowHoldMetrics(softDec, pinOppDec, stake, bonusVal) {
     const overroundPct = ((1 / softDec) + (1 / pinOppDec) - 1) * 100;
     const pinHedge = round2(stake * softDec / pinOppDec);
-    const qualCost = round2(stake * (softDec - 1) - pinHedge); // negative = vig cost
+    const qualCost = round2(stake * (softDec - 1) - pinHedge);
     const netPromo = round2(qualCost + (bonusVal || 0));
     return { overroundPct, pinHedge, qualCost, netPromo };
   }
 
+  function checkSoftTwoWaySanity(mkKey, softOut, allSoftOutcomes, sCfg) {
+    const minSum = sCfg ? sCfg.soft_2way_overround_min : 0.99;
+    const maxSum = sCfg ? sCfg.soft_2way_overround_max : 1.25;
+    if (!softOut || !(softOut.price > 1.01) || !Array.isArray(allSoftOutcomes)) {
+      return { valid: false, reason: 'invalid_price', overroundPct: null };
+    }
+    let opp = null;
+    for (let i = 0; i < allSoftOutcomes.length; i++) {
+      const cand = allSoftOutcomes[i];
+      if (!cand || cand === softOut || !(cand.price > 1.01)) continue;
+      if (mkKey === 'h2h') {
+        if (cand.name !== softOut.name) { opp = cand; break; }
+      } else if (mkKey === 'totals') {
+        if (cand.name !== softOut.name && Math.abs(Number(cand.point) - Number(softOut.point)) < 1e-6) { opp = cand; break; }
+      } else if (mkKey === 'spreads') {
+        if (cand.name !== softOut.name && Math.abs(Number(cand.point) + Number(softOut.point)) < 1e-6) { opp = cand; break; }
+      }
+    }
+    if (!opp) return { valid: false, reason: 'missing_opposite', overroundPct: null };
+    const sum = (1 / softOut.price) + (1 / opp.price);
+    const overroundPct = (sum - 1) * 100;
+    if (sum < minSum) return { valid: false, reason: 'impossible_neg_vig', overroundPct };
+    if (sum > maxSum) return { valid: false, reason: 'extreme_vig', overroundPct };
+    return { valid: true, overroundPct };
+  }
+
+  function isSoftMarketStale(pinMarket, softMarket, pinBook, softBook, maxLagMin) {
+    const lagMs = (Number(maxLagMin) || 10) * 60 * 1000;
+    const pinTs = Date.parse((pinMarket && pinMarket.last_update) || (pinBook && pinBook.last_update) || '');
+    const softTs = Date.parse((softMarket && softMarket.last_update) || (softBook && softBook.last_update) || '');
+    if (!Number.isFinite(pinTs) || !Number.isFinite(softTs)) return false;
+    return (pinTs - softTs) > lagMs;
+  }
+
   // =========================================================================
-  // 4. CORE ANALYSIS PIPELINE
+  // 5. CORE ANALYSIS PIPELINE (CONFIG-DRIVEN + QUARANTINE + RUNTIME AUDITOR)
   // =========================================================================
-  function analyzeEvents(events, presetKey, cfg) {
-    const preset = PRESETS[presetKey];
-    const promo = PROMO_MODES[cfg.promoMode] || PROMO_MODES.lv_sc_250;
-    const activePromoBook = cfg.promoBook; // e.g. 'leovegas' or 'ALL'
-    const pinBal = Number(cfg.pinBal) || 0;
+  function analyzeEvents(events, presetKey, runtimeCfg, strategyCfgOverride) {
+    const rawStrat = strategyCfgOverride || runtimeCfg.activeConfig || getDefaultStrategyConfig();
+    const val = validateStrategyConfig(rawStrat, getDefaultStrategyConfig());
+    const sCfg = val.valid ? val.config : getDefaultStrategyConfig();
+
+    const promo = PROMO_MODES[runtimeCfg.promoMode] || PROMO_MODES.lv_sc_50pct_100;
+    const activePromoBook = runtimeCfg.promoBook;
+    const pinBal = Number(runtimeCfg.pinBal) || 0;
+    const lhRefStake = (promo.type === 'lh') ? promo.stake : 150;
+    const lhRefBonus = (promo.type === 'lh') ? promo.bonusVal : 34.0;
+    const quarantined = pruneQuarantines(runtimeCfg.quarantinedFeeds || {});
+    const nowMs = Date.now();
 
     const promoPlays = [];
     const lowHoldPlays = [];
@@ -630,42 +890,73 @@
     const evPlays = [];
     const leanGames = [];
 
-    // Track per-league book coverage to detect UK/regional blind spots (e.g. LV 0/10 NHL)
     const leagueTotals = {};
-    const leagueBookHits = {};
+    const leagueBookValidHits = {};
+    const glitchMap = {};
+    const staleMap = {};
+    const quarantineBlocked = {};
+    const newlyQuarantined = {};
+
+    function recordGlitch(league, bookKey, mkKey, overroundPct) {
+      const k = league + '|' + bookKey + '|' + mkKey;
+      if (!glitchMap[k]) {
+        glitchMap[k] = {
+          league, bookKey, bookAbbr: BOOK_ABBR[bookKey] || bookKey.toUpperCase(),
+          market: mkKey, count: 0, sampleVig: overroundPct
+        };
+      }
+      glitchMap[k].count++;
+      // Auto-quarantine impossible negative-vig feeds (e.g. missing-Tie 3-way NHL feed) for 24h
+      newlyQuarantined[k] = { untilMs: nowMs + QUARANTINE_TTL_MS, reason: 'impossible_neg_vig', vig: round2(overroundPct) };
+    }
+
+    function recordStale(league, bookKey, mkKey) {
+      const k = league + '|' + bookKey + '|' + mkKey;
+      if (!staleMap[k]) {
+        staleMap[k] = { league, bookKey, bookAbbr: BOOK_ABBR[bookKey] || bookKey.toUpperCase(), market: mkKey, count: 0 };
+      }
+      staleMap[k].count++;
+    }
+
+    function recordQuarantineBlock(league, bookKey, mkKey) {
+      const k = league + '|' + bookKey + '|' + mkKey;
+      if (!quarantineBlocked[k]) {
+        quarantineBlocked[k] = { league, bookKey, bookAbbr: BOOK_ABBR[bookKey] || bookKey.toUpperCase(), market: mkKey, count: 0 };
+      }
+      quarantineBlocked[k].count++;
+    }
 
     for (let i = 0; i < events.length; i++) {
       const ev = events[i];
       const sportLbl = ev._sportLabel || 'SPORT';
       const isSoccer = Boolean(ev._isSoccer);
       leagueTotals[sportLbl] = (leagueTotals[sportLbl] || 0) + 1;
+      if (!leagueBookValidHits[sportLbl]) leagueBookValidHits[sportLbl] = {};
 
       const bms = (ev.bookmakers || []).filter(b => b && b.key);
-      bms.forEach(b => {
-        if (!leagueBookHits[sportLbl]) leagueBookHits[sportLbl] = {};
-        leagueBookHits[sportLbl][b.key] = (leagueBookHits[sportLbl][b.key] || 0) + 1;
-      });
-
       const pin = bms.find(b => b.key === 'pinnacle');
       if (!pin || !pin.markets) continue;
 
       const pinMarkets = {};
+      const pinMarketObjs = {};
       pin.markets.forEach(m => {
-        // Strictly ignore h2h_lay or any lay market
         if (!m || !m.key || m.key.indexOf('_lay') !== -1) return;
         pinMarkets[m.key] = m.outcomes || [];
+        pinMarketObjs[m.key] = m;
       });
 
       const gameLabel = ev.away_team + ' @ ' + ev.home_team;
       const startDate = new Date(ev.commence_time);
+      const startMs = startDate.getTime();
+      const minsToStart = Math.max(0, Math.round((startMs - nowMs) / 60000));
       const timeAst = formatAst(startDate);
+      const gameValidBookSet = {};
 
-      // Build Lean Board summary (filter extreme blowouts > 12.50 dec on 2-way unless soccer)
       const leanRow = {
         id: ev.id,
         sport: sportLbl,
         timeAst,
-        startMs: startDate.getTime(),
+        startMs,
         away: ev.away_team,
         home: ev.home_team,
         isSoccer,
@@ -685,32 +976,43 @@
           const pPow  = devigPower(dec3);
           const pShin = devigShin(dec3);
 
-          // Store lean table for 1X2
           leanRow.markets.h2h = {
             outcomes: [ev.home_team, 'Draw', ev.away_team],
             rows: { pinnacle: { [ev.home_team]: pH.price, Draw: pD.price, [ev.away_team]: pA.price } }
           };
 
           softBooks.forEach(sb => {
+            const qKey = sportLbl + '|' + sb.key + '|h2h';
+            if (quarantined[qKey]) { recordQuarantineBlock(sportLbl, sb.key, 'h2h'); return; }
             const mk = (sb.markets || []).find(m => m.key === 'h2h');
             if (!mk || !mk.outcomes || mk.outcomes.length !== 3) return;
+            if (isSoftMarketStale(pinMarketObjs.h2h, mk, pin, sb, sCfg.max_stale_lag_min)) {
+              recordStale(sportLbl, sb.key, 'h2h');
+              return;
+            }
             const sH = mk.outcomes.find(o => o.name === ev.home_team);
             const sA = mk.outcomes.find(o => o.name === ev.away_team);
             const sD = mk.outcomes.find(o => o.name === 'Draw');
-            if (!sH || !sA || !sD) return;
+            if (!sH || !sA || !sD || !(sH.price > 1.01 && sA.price > 1.01 && sD.price > 1.01)) return;
 
+            const sum3 = (1 / sH.price) + (1 / sD.price) + (1 / sA.price);
+            if (sum3 < sCfg.soft_2way_overround_min || sum3 > 1.30) {
+              recordGlitch(sportLbl, sb.key, 'h2h', (sum3 - 1) * 100);
+              return;
+            }
+
+            gameValidBookSet[sb.key] = true;
             leanRow.markets.h2h.rows[sb.key] = { [ev.home_team]: sH.price, Draw: sD.price, [ev.away_team]: sA.price };
 
             const sides = [
-              { idx: 0, sideKey: 'home', name: ev.home_team + ' ML (90m)', oppName: ev.away_team + ' +0.5 AH', softDec: sH.price, canAh: true },
-              { idx: 2, sideKey: 'away', name: ev.away_team + ' ML (90m)', oppName: ev.home_team + ' +0.5 AH', softDec: sA.price, canAh: true },
-              { idx: 1, sideKey: 'draw', name: 'Draw (90m)',              oppName: 'Home/Away 1X2 Dutch',     softDec: sD.price, canAh: false }
+              { idx: 0, sideKey: 'home', name: ev.home_team + ' ML (90m)', oppName: ev.away_team + ' +0.5 AH', softDec: sH.price, pinSameDec: pH.price, canAh: true },
+              { idx: 2, sideKey: 'away', name: ev.away_team + ' ML (90m)', oppName: ev.home_team + ' +0.5 AH', softDec: sA.price, pinSameDec: pA.price, canAh: true },
+              { idx: 1, sideKey: 'draw', name: 'Draw (90m)',              oppName: 'Home/Away 1X2 Dutch',     softDec: sD.price, pinSameDec: pD.price, canAh: false }
             ];
 
             sides.forEach(s => {
-              // 1) Synthetic Pinnacle +0.5 AH vs 1X2 Dutch (strictly for Home/Away 90m ML)
               if (s.canAh) {
-                const syn = computeSyntheticSoccerPlusHalf(pH.price, pD.price, pA.price, s.sideKey);
+                const syn = computeSyntheticSoccerPlusHalf(pH.price, pD.price, pA.price, s.sideKey, sCfg.pin_alt_ah_vig_factor);
                 const pinOppDec = syn.effectiveDec;
                 const pinTag = syn.dutchBeatsAh
                   ? 'PIN 1X2 Dutch ' + fmtBoth(syn.dutchDec) + ' (Est +0.5 ' + decToAmerican(syn.estAhDec) + ')'
@@ -719,95 +1021,85 @@
                 const matchesActiveBook = (activePromoBook === 'ALL' || sb.key === activePromoBook);
                 if (matchesActiveBook && s.softDec >= promo.minDec && s.softDec <= promo.maxDec) {
                   if (promo.type === 'sc') {
-                    const m = computeSecondChanceMetrics(s.softDec, pinOppDec, promo.stake, promo.fbConv, promo.twoLegPeak, promo.singleTok500);
-                    if (m.overroundPct <= 5.5) {
+                    const m = computeSecondChanceMetrics(s.softDec, pinOppDec, promo.stake, promo.fbConv, promo.twoLegPeak, promo.singleTok500, promo.refundPct);
+                    if (m.overroundPct <= sCfg.hold_ceiling_sc_pct) {
                       promoPlays.push({
-                        sortKey: m.lockProfit,
-                        sport: sportLbl, timeAst, game: gameLabel,
+                        section: '1_PROMO', eventId: ev.id, market: 'h2h_syn_ah', minsToStart, startMs,
+                        sortKey: m.lockProfit, sport: sportLbl, timeAst, game: gameLabel,
                         bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                        pick: s.name, softDec: s.softDec,
-                        pinLabel: pinTag, pinDec: pinOppDec,
-                        overroundPct: m.overroundPct,
-                        qualPin: m.qualPin, lockProfit: m.lockProfit,
-                        minPinStart: m.minPinStart,
+                        pick: s.name, softDec: s.softDec, pinRefDec: s.pinSameDec,
+                        pinLabel: pinTag, pinDec: pinOppDec, overroundPct: m.overroundPct,
+                        qualPin: m.qualPin, lockProfit: m.lockProfit, minPinStart: m.minPinStart,
                         pinTopUp: round2(Math.max(0, m.minPinStart - pinBal)),
-                        isEstimatedAh: true,
-                        dutchBeatsAh: syn.dutchBeatsAh
+                        isEstimatedAh: true, dutchBeatsAh: syn.dutchBeatsAh
                       });
                     }
                   } else {
                     const m = computeLowHoldMetrics(s.softDec, pinOppDec, promo.stake, promo.bonusVal);
-                    if (m.overroundPct <= 4.5) {
+                    if (m.overroundPct <= sCfg.hold_ceiling_lh_pct) {
                       promoPlays.push({
-                        sortKey: m.qualCost,
-                        sport: sportLbl, timeAst, game: gameLabel,
+                        section: '1_PROMO', eventId: ev.id, market: 'h2h_syn_ah', minsToStart, startMs,
+                        sortKey: m.qualCost, sport: sportLbl, timeAst, game: gameLabel,
                         bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                        pick: s.name, softDec: s.softDec,
-                        pinLabel: pinTag, pinDec: pinOppDec,
-                        overroundPct: m.overroundPct,
+                        pick: s.name, softDec: s.softDec, pinRefDec: s.pinSameDec,
+                        pinLabel: pinTag, pinDec: pinOppDec, overroundPct: m.overroundPct,
                         qualPin: m.pinHedge, lockProfit: m.netPromo, qualCost: m.qualCost,
-                        minPinStart: m.pinHedge,
-                        pinTopUp: round2(Math.max(0, m.pinHedge - pinBal)),
+                        minPinStart: m.pinHedge, pinTopUp: round2(Math.max(0, m.pinHedge - pinBal)),
                         isEstimatedAh: true, isLowHoldMode: true
                       });
                     }
                   }
                 }
 
-                // General Low-Hold Watch ($150 reload reference across selected books)
                 if (s.softDec >= 1.75 && s.softDec <= 2.80) {
-                  const lh = computeLowHoldMetrics(s.softDec, pinOppDec, 150, 34.0);
-                  if (lh.overroundPct <= 3.8) {
+                  const lh = computeLowHoldMetrics(s.softDec, pinOppDec, lhRefStake, lhRefBonus);
+                  if (lh.overroundPct <= sCfg.hold_ceiling_watch_pct) {
                     lowHoldPlays.push({
-                      sortKey: -lh.overroundPct,
-                      sport: sportLbl, timeAst, game: gameLabel,
+                      section: '2_LOWHOLD', eventId: ev.id, market: 'h2h_syn_ah', minsToStart, startMs,
+                      sortKey: -lh.overroundPct, sport: sportLbl, timeAst, game: gameLabel,
                       bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                      pick: s.name, softDec: s.softDec,
+                      pick: s.name, softDec: s.softDec, pinRefDec: s.pinSameDec,
                       pinLabel: pinTag, pinDec: pinOppDec,
-                      overroundPct: lh.overroundPct, qualCost150: lh.qualCost, pinHedge150: lh.pinHedge
+                      overroundPct: lh.overroundPct, qualCostRef: lh.qualCost, pinHedgeRef: lh.pinHedge, refStake: lhRefStake
                     });
                   }
                 }
               }
 
-              // 2) Free Bet (SNR) Conversion (3-way Power & Shin)
-              if (s.softDec >= 3.20 && s.softDec <= 8.50) {
+              // 3) Free Bet (SNR) Conversion (3-way Power & Shin)
+              if (s.softDec >= sCfg.fb_min_dec && s.softDec <= sCfg.fb_max_dec) {
                 const powConv = pPow[s.idx] * (s.softDec - 1) * 100;
                 const shinConv = pShin[s.idx] * (s.softDec - 1) * 100;
                 const worstConv = Math.min(powConv, shinConv);
-                // Hedged conversion vs synthetic +0.5 AH (or 1X2 Dutch for Draw)
-                let oppHedgeDec;
-                if (s.canAh) {
-                  oppHedgeDec = computeSyntheticSoccerPlusHalf(pH.price, pD.price, pA.price, s.sideKey).effectiveDec;
-                } else {
-                  oppHedgeDec = 1 / ((1 / pH.price) + (1 / pA.price));
-                }
+                const oppHedgeDec = s.canAh
+                  ? computeSyntheticSoccerPlusHalf(pH.price, pD.price, pA.price, s.sideKey, sCfg.pin_alt_ah_vig_factor).effectiveDec
+                  : (1 / ((1 / pH.price) + (1 / pA.price)));
                 const hedgedConv = (s.softDec - 1) * (1 - 1 / oppHedgeDec) * 100;
-                if (worstConv >= 67.0 || hedgedConv >= 65.0) {
-                  const inUnhedgedBand = s.softDec >= 3.50 && s.softDec <= 5.05 && worstConv >= 70.0;
+                if (worstConv >= sCfg.fb_soccer_worst_min_pct || hedgedConv >= sCfg.fb_soccer_hedged_min_pct) {
+                  const inUnhedgedBand = s.softDec >= sCfg.fb_unhedged_min_dec && s.softDec <= sCfg.fb_unhedged_max_dec && worstConv >= sCfg.fb_unhedged_min_conv_pct;
                   fbPlays.push({
-                    sortKey: worstConv,
-                    sport: sportLbl, timeAst, game: gameLabel,
+                    section: '3_FREEBET', eventId: ev.id, market: 'h2h', minsToStart, startMs,
+                    sortKey: worstConv, sport: sportLbl, timeAst, game: gameLabel,
                     bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                    pick: s.name, softDec: s.softDec,
+                    pick: s.name, softDec: s.softDec, pinRefDec: s.pinSameDec,
                     powConv, shinConv, worstConv, hedgedConv,
-                    policyBadge: inUnhedgedBand ? '🔥 UNHEDGED <=$25' : (hedgedConv >= 65.0 ? '🛡️ HEDGE >=$100' : 'WATCH')
+                    policyBadge: inUnhedgedBand ? '🔥 UNHEDGED <=$25' : (hedgedConv >= sCfg.fb_soccer_hedged_min_pct ? '🛡️ HEDGE >=$100' : 'WATCH')
                   });
                 }
               }
 
-              // 3) Unboosted +EV Radar (3-way Power/Shin conservative)
+              // 4) Unboosted +EV Radar (3-way Power conservative)
               const evPow = (pPow[s.idx] * s.softDec - 1) * 100;
               const evMult = (pMult[s.idx] * s.softDec - 1) * 100;
               const fairDec = 1 / pPow[s.idx];
-              if (evPow >= 1.5 && s.softDec <= 5.0) {
+              if (evPow >= sCfg.ev_soccer_min_pct && s.softDec <= sCfg.ev_soccer_max_dec) {
                 evPlays.push({
-                  sortKey: evPow,
-                  sport: sportLbl, timeAst, game: gameLabel,
+                  section: '4_EV', eventId: ev.id, market: 'h2h', minsToStart, startMs,
+                  sortKey: evPow, sport: sportLbl, timeAst, game: gameLabel,
                   bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                  pick: s.name, softDec: s.softDec, fairDec,
+                  pick: s.name, softDec: s.softDec, pinRefDec: s.pinSameDec, fairDec,
                   evPct: evPow, evMultPct: evMult,
-                  tierTag: evPow >= 3.0 ? 'TIER 4 +EV (>=3%)' : 'LEAN +EV'
+                  tierTag: evPow >= sCfg.ev_tier4_min_pct ? 'TIER 4 +EV (>=' + sCfg.ev_tier4_min_pct + '%)' : 'LEAN +EV'
                 });
               }
             });
@@ -821,25 +1113,33 @@
         const pinOuts = pinMarkets[mkKey];
         if (!pinOuts || pinOuts.length < 2) return;
 
-        // Group Pinnacle outcomes into valid 2-way pairs (strict .5 filter on spreads/totals)
         const pairs = extractTwoWayPairs(mkKey, pinOuts);
         if (!pairs.length) return;
 
-        // Pick Pinnacle's most balanced main line for Lean Board display
         const mainPair = pairs[0];
-        if (mkKey === 'h2h' || mkKey === 'totals' || mkKey === 'spreads') {
-          if (!leanRow.markets[mkKey]) {
-            leanRow.markets[mkKey] = {
-              point: mainPair.a.point,
-              outcomes: [formatOutcomeLabel(mkKey, mainPair.a), formatOutcomeLabel(mkKey, mainPair.b)],
-              rows: { pinnacle: { [formatOutcomeLabel(mkKey, mainPair.a)]: mainPair.a.price, [formatOutcomeLabel(mkKey, mainPair.b)]: mainPair.b.price } }
-            };
-          }
+        if (!leanRow.markets[mkKey]) {
+          const lblA = formatOutcomeLabel(mkKey, mainPair.a);
+          const lblB = formatOutcomeLabel(mkKey, mainPair.b);
+          leanRow.markets[mkKey] = {
+            point: mainPair.a.point,
+            outcomes: [lblA, lblB],
+            rows: { pinnacle: { [lblA]: mainPair.a.price, [lblB]: mainPair.b.price } }
+          };
         }
 
         softBooks.forEach(sb => {
+          const qKey = sportLbl + '|' + sb.key + '|' + mkKey;
+          if (quarantined[qKey]) { recordQuarantineBlock(sportLbl, sb.key, mkKey); return; }
+
           const mk = (sb.markets || []).find(m => m.key === mkKey);
           if (!mk || !mk.outcomes || mk.outcomes.length < 2) return;
+
+          if (isSoftMarketStale(pinMarketObjs[mkKey], mk, pin, sb, sCfg.max_stale_lag_min)) {
+            recordStale(sportLbl, sb.key, mkKey);
+            return;
+          }
+
+          let flaggedGlitchForMarket = false;
 
           mk.outcomes.forEach(softOut => {
             if (!softOut || !(softOut.price > 1.01)) return;
@@ -848,11 +1148,21 @@
             const matched = matchTwoWayPair(mkKey, softOut, pairs);
             if (!matched) return;
 
+            const sanity = checkSoftTwoWaySanity(mkKey, softOut, mk.outcomes, sCfg);
+            if (!sanity.valid) {
+              if (!flaggedGlitchForMarket && sanity.reason === 'impossible_neg_vig') {
+                recordGlitch(sportLbl, sb.key, mkKey, sanity.overroundPct);
+                flaggedGlitchForMarket = true;
+              }
+              return;
+            }
+
+            gameValidBookSet[sb.key] = true;
+
             const dSoft = softOut.price;
             const dPinSame = matched.same.price;
             const dPinOpp = matched.opp.price;
 
-            // Populate lean board if matching main line
             if (leanRow.markets[mkKey]) {
               const lbl = formatOutcomeLabel(mkKey, softOut);
               if (leanRow.markets[mkKey].outcomes.includes(lbl)) {
@@ -868,93 +1178,93 @@
             const pickLbl = formatOutcomeLabel(mkKey, softOut);
             const pinOppLbl = formatOutcomeLabel(mkKey, matched.opp);
 
-            // 1) Active Promo Book Section (Strict Filter!)
+            // 1) Active Promo Book Section (Strict Isolation)
             const matchesActiveBook = (activePromoBook === 'ALL' || sb.key === activePromoBook);
             if (matchesActiveBook && dSoft >= promo.minDec && dSoft <= promo.maxDec) {
               if (promo.type === 'sc') {
-                const m = computeSecondChanceMetrics(dSoft, dPinOpp, promo.stake, promo.fbConv, promo.twoLegPeak, promo.singleTok500);
-                if (m.overroundPct <= 5.5) {
+                const m = computeSecondChanceMetrics(dSoft, dPinOpp, promo.stake, promo.fbConv, promo.twoLegPeak, promo.singleTok500, promo.refundPct);
+                if (m.overroundPct <= sCfg.hold_ceiling_sc_pct) {
                   promoPlays.push({
-                    sortKey: m.lockProfit,
-                    sport: sportLbl, timeAst, game: gameLabel,
+                    section: '1_PROMO', eventId: ev.id, market: mkKey, minsToStart, startMs,
+                    sortKey: m.lockProfit, sport: sportLbl, timeAst, game: gameLabel,
                     bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                    pick: pickLbl, softDec: dSoft,
+                    pick: pickLbl, softDec: dSoft, pinRefDec: dPinSame,
                     pinLabel: 'PIN ' + pinOppLbl + ' ' + fmtBoth(dPinOpp), pinDec: dPinOpp,
-                    overroundPct: m.overroundPct,
-                    qualPin: m.qualPin, lockProfit: m.lockProfit,
-                    minPinStart: m.minPinStart,
-                    pinTopUp: round2(Math.max(0, m.minPinStart - pinBal)),
+                    overroundPct: m.overroundPct, qualPin: m.qualPin, lockProfit: m.lockProfit,
+                    minPinStart: m.minPinStart, pinTopUp: round2(Math.max(0, m.minPinStart - pinBal)),
                     isEstimatedAh: false
                   });
                 }
               } else {
                 const m = computeLowHoldMetrics(dSoft, dPinOpp, promo.stake, promo.bonusVal);
-                if (m.overroundPct <= 4.5) {
+                if (m.overroundPct <= sCfg.hold_ceiling_lh_pct) {
                   promoPlays.push({
-                    sortKey: m.qualCost,
-                    sport: sportLbl, timeAst, game: gameLabel,
+                    section: '1_PROMO', eventId: ev.id, market: mkKey, minsToStart, startMs,
+                    sortKey: m.qualCost, sport: sportLbl, timeAst, game: gameLabel,
                     bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                    pick: pickLbl, softDec: dSoft,
+                    pick: pickLbl, softDec: dSoft, pinRefDec: dPinSame,
                     pinLabel: 'PIN ' + pinOppLbl + ' ' + fmtBoth(dPinOpp), pinDec: dPinOpp,
-                    overroundPct: m.overroundPct,
-                    qualPin: m.pinHedge, lockProfit: m.netPromo, qualCost: m.qualCost,
-                    minPinStart: m.pinHedge,
-                    pinTopUp: round2(Math.max(0, m.pinHedge - pinBal)),
+                    overroundPct: m.overroundPct, qualPin: m.pinHedge, lockProfit: m.netPromo, qualCost: m.qualCost,
+                    minPinStart: m.pinHedge, pinTopUp: round2(Math.max(0, m.pinHedge - pinBal)),
                     isEstimatedAh: false, isLowHoldMode: true
                   });
                 }
               }
             }
 
-            // 2) Low-Hold Qualifier Radar ($150 ID.96388 & general reloads)
+            // 2) Low-Hold Qualifier Radar
             if (dSoft >= 1.75 && dSoft <= 2.60) {
-              const lh = computeLowHoldMetrics(dSoft, dPinOpp, 150, 34.0);
-              if (lh.overroundPct <= 3.8) {
+              const lh = computeLowHoldMetrics(dSoft, dPinOpp, lhRefStake, lhRefBonus);
+              if (lh.overroundPct <= sCfg.hold_ceiling_watch_pct) {
                 lowHoldPlays.push({
-                  sortKey: -lh.overroundPct,
-                  sport: sportLbl, timeAst, game: gameLabel,
+                  section: '2_LOWHOLD', eventId: ev.id, market: mkKey, minsToStart, startMs,
+                  sortKey: -lh.overroundPct, sport: sportLbl, timeAst, game: gameLabel,
                   bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                  pick: pickLbl, softDec: dSoft,
+                  pick: pickLbl, softDec: dSoft, pinRefDec: dPinSame,
                   pinLabel: 'PIN ' + pinOppLbl + ' ' + fmtBoth(dPinOpp), pinDec: dPinOpp,
-                  overroundPct: lh.overroundPct, qualCost150: lh.qualCost, pinHedge150: lh.pinHedge
+                  overroundPct: lh.overroundPct, qualCostRef: lh.qualCost, pinHedgeRef: lh.pinHedge, refStake: lhRefStake
                 });
               }
             }
 
             // 3) Free Bet (SNR) Conversions
-            if (dSoft >= 3.20 && dSoft <= 8.50) {
+            if (dSoft >= sCfg.fb_min_dec && dSoft <= sCfg.fb_max_dec) {
               const powConv = pPow * (dSoft - 1) * 100;
               const shinConv = pShin * (dSoft - 1) * 100;
               const worstConv = Math.min(powConv, shinConv);
               const hedgedConv = (dSoft - 1) * (1 - 1 / dPinOpp) * 100;
-              if (worstConv >= 65.0 || hedgedConv >= 63.0) {
-                const inUnhedgedBand = dSoft >= 3.50 && dSoft <= 5.05 && worstConv >= 70.0;
+              if (worstConv >= sCfg.fb_2way_worst_min_pct || hedgedConv >= sCfg.fb_2way_hedged_min_pct) {
+                const inUnhedgedBand = dSoft >= sCfg.fb_unhedged_min_dec && dSoft <= sCfg.fb_unhedged_max_dec && worstConv >= sCfg.fb_unhedged_min_conv_pct;
                 fbPlays.push({
-                  sortKey: worstConv,
-                  sport: sportLbl, timeAst, game: gameLabel,
+                  section: '3_FREEBET', eventId: ev.id, market: mkKey, minsToStart, startMs,
+                  sortKey: worstConv, sport: sportLbl, timeAst, game: gameLabel,
                   bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                  pick: pickLbl, softDec: dSoft,
+                  pick: pickLbl, softDec: dSoft, pinRefDec: dPinSame,
                   powConv, shinConv, worstConv, hedgedConv,
-                  policyBadge: inUnhedgedBand ? '🔥 UNHEDGED <=$25' : (hedgedConv >= 65.0 ? '🛡️ HEDGE >=$100' : 'WATCH')
+                  policyBadge: inUnhedgedBand ? '🔥 UNHEDGED <=$25' : (hedgedConv >= sCfg.fb_2way_hedged_min_pct ? '🛡️ HEDGE >=$100' : 'WATCH')
                 });
               }
             }
 
-            // 4) Unboosted +EV Radar (Multiplicative on -150..+150, Power on longer)
-            const pRef = (dPinSame >= 1.66 && dPinSame <= 2.50) ? pMult : pPow;
+            // 4) Unboosted +EV Radar (pMult vs pPow switching band from active_config)
+            const pRef = (dPinSame >= sCfg.ev_mult_band_min_dec && dPinSame <= sCfg.ev_mult_band_max_dec) ? pMult : pPow;
             const evPct = (pRef * dSoft - 1) * 100;
-            if (evPct >= 2.0 && dSoft <= 5.5) {
+            if (evPct >= sCfg.ev_2way_min_pct && dSoft <= sCfg.ev_2way_max_dec) {
               evPlays.push({
-                sortKey: evPct,
-                sport: sportLbl, timeAst, game: gameLabel,
+                section: '4_EV', eventId: ev.id, market: mkKey, minsToStart, startMs,
+                sortKey: evPct, sport: sportLbl, timeAst, game: gameLabel,
                 bookKey: sb.key, bookAbbr: BOOK_ABBR[sb.key] || sb.key.toUpperCase(),
-                pick: pickLbl, softDec: dSoft, fairDec: 1 / pRef,
+                pick: pickLbl, softDec: dSoft, pinRefDec: dPinSame, fairDec: 1 / pRef,
                 evPct,
-                tierTag: evPct >= 3.0 ? 'TIER 4 +EV (>=3%)' : 'LEAN +EV'
+                tierTag: evPct >= sCfg.ev_tier4_min_pct ? 'TIER 4 +EV (>=' + sCfg.ev_tier4_min_pct + '%)' : 'LEAN +EV'
               });
             }
           });
         });
+      });
+
+      Object.keys(gameValidBookSet).forEach(bk => {
+        leagueBookValidHits[sportLbl][bk] = (leagueBookValidHits[sportLbl][bk] || 0) + 1;
       });
 
       if (Object.keys(leanRow.markets).length > 0) {
@@ -962,32 +1272,89 @@
       }
     }
 
-    // Detect Feed Blind Spots (selected soft book returned 0 events in a scanned league)
     const blindSpots = [];
-    const selectedSoft = (cfg.books || []).filter(k => !SHARP_KEYS[k]);
+    const selectedSoft = (runtimeCfg.books || []).filter(k => !SHARP_KEYS[k]);
     Object.keys(leagueTotals).forEach(lg => {
       const total = leagueTotals[lg];
       selectedSoft.forEach(bk => {
-        const hits = (leagueBookHits[lg] && leagueBookHits[lg][bk]) || 0;
+        const hits = (leagueBookValidHits[lg] && leagueBookValidHits[lg][bk]) || 0;
         if (total > 0 && hits === 0) {
-          blindSpots.push({
-            league: lg,
-            bookKey: bk,
-            bookAbbr: BOOK_ABBR[bk] || bk.toUpperCase(),
-            total
-          });
+          blindSpots.push({ league: lg, bookKey: bk, bookAbbr: BOOK_ABBR[bk] || bk.toUpperCase(), total });
         }
       });
     });
 
-    return {
+    const result = {
+      configVersion: sCfg.config_version || 'v5.0-def',
       promoPlays: dedupeTop(promoPlays, 5),
       lowHoldPlays: dedupeTop(lowHoldPlays, 5),
       fbPlays: dedupeTop(fbPlays, 5),
       evPlays: dedupeTop(evPlays, 5),
       leanGames: leanGames.sort((a, b) => a.startMs - b.startMs),
       blindSpots,
-      leagueTotals
+      glitchFiltered: Object.values(glitchMap),
+      staleFiltered: Object.values(staleMap),
+      quarantineBlocked: Object.values(quarantineBlocked),
+      newlyQuarantined,
+      leagueTotals,
+      lhRefStake,
+      appliedConfig: sCfg
+    };
+
+    // Autonomous Runtime Self-Audit (catches dropped markets or isolation leaks on EVERY scan)
+    result.runtimeAuditAlerts = runRuntimeAudit(result, presetKey, runtimeCfg);
+    return result;
+  }
+
+  function runRuntimeAudit(analysis, presetKey, runtimeCfg) {
+    const alerts = [];
+    const promoBk = runtimeCfg.promoBook;
+    // 1. Strict Active Promo Book isolation invariant
+    if (promoBk && promoBk !== 'ALL') {
+      const leak = analysis.promoPlays.find(p => p.bookKey !== promoBk);
+      if (leak) alerts.push('CRITICAL_PROMO_ISOLATION_LEAK: ' + leak.bookKey);
+    }
+    // 2. Multi-market completeness check (blocks v4.3 silent credit-waste regression)
+    const meta = PRESET_META[presetKey];
+    if (meta && meta.markets.length > 1 && analysis.leanGames.length > 0) {
+      const hasMulti = analysis.leanGames.some(g => Object.keys(g.markets).length > 1);
+      if (!hasMulti) alerts.push('MULTI_MARKET_EMPTY: fetched ' + meta.markets.join(',') + ' but only 1 market populated');
+    }
+    // 3. Stale cloud sync warning if Brain URL linked (> 24h old)
+    if (runtimeCfg.brainUrl && runtimeCfg.lastCloudSyncMs && (Date.now() - runtimeCfg.lastCloudSyncMs) > 24 * 3600 * 1000) {
+      alerts.push('CLOUD_SYNC_STALE: tap ☁️ to refresh live Sheet balances & promos');
+    }
+    return alerts;
+  }
+
+  // Zero-extra-credit Shadow Mode evaluator (runs challenger_config on EXACT same payload)
+  function evaluateWithShadow(events, presetKey, runtimeCfg) {
+    const activeAnalysis = analyzeEvents(events, presetKey, runtimeCfg, runtimeCfg.activeConfig);
+    let shadowAnalysis = null;
+    let shadowSummary = null;
+    if (runtimeCfg.challengerConfig) {
+      const val = validateStrategyConfig(runtimeCfg.challengerConfig, runtimeCfg.activeConfig);
+      if (val.valid) {
+        // Isolated copy of runtimeCfg so shadow run NEVER mutates active state or quarantines
+        const shadowRuntime = Object.assign({}, runtimeCfg, { activeConfig: val.config });
+        shadowAnalysis = analyzeEvents(events, presetKey, shadowRuntime, val.config);
+        shadowSummary = {
+          challengerVersion: val.config.config_version || 'challenger',
+          activeCounts: countPlayBuckets(activeAnalysis),
+          challengerCounts: countPlayBuckets(shadowAnalysis)
+        };
+      }
+    }
+    return { activeAnalysis, shadowAnalysis, shadowSummary };
+  }
+
+  function countPlayBuckets(an) {
+    return {
+      promo: an.promoPlays.length,
+      lh: an.lowHoldPlays.length,
+      fb: an.fbPlays.length,
+      ev: an.evPlays.length,
+      total: an.promoPlays.length + an.lowHoldPlays.length + an.fbPlays.length + an.evPlays.length
     };
   }
 
@@ -1070,8 +1437,175 @@
     }
   }
 
+  function computeDailyPace(creditsLeft) {
+    if (creditsLeft === null || !Number.isFinite(creditsLeft)) return '--';
+    const now = new Date();
+    const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    const daysLeft = Math.max(1, daysInMonth - now.getDate() + 1);
+    const spendable = Math.max(0, creditsLeft - MIN_CREDITS_LOCK);
+    return (spendable / daysLeft).toFixed(1) + ' cr/d';
+  }
+
+  function getPresetMaxCredits(presetKey) {
+    const meta = PRESET_META[presetKey];
+    if (!meta) return 1;
+    if (meta.upcoming) return meta.markets.length;
+    return getPresetSports(presetKey, state.activeConfig).length * meta.markets.length;
+  }
+
   // =========================================================================
-  // 5. LIVE ODDS API v4 FETCHING (0-CREDIT /events PRE-CHECK + 15m CACHE)
+  // 6. CLOUD BRAIN 2-WAY SYNC (APPS SCRIPT WEB APP — CORS-SAFE text/plain)
+  // =========================================================================
+  async function syncFromCloudBrain(silent) {
+    if (!state.brainUrl) {
+      if (!silent) showBanner('info', 'No Cloud Brain URL set yet — running standalone with local validated config & auto-quarantine.');
+      return false;
+    }
+    const syncBtn = document.getElementById('syncBtn');
+    if (syncBtn) syncBtn.textContent = '⏳';
+    try {
+      const sep = state.brainUrl.indexOf('?') === -1 ? '?' : '&';
+      const url = state.brainUrl + sep + 'action=state&token=' + encodeURIComponent(state.brainSecret || '');
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      const resp = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if (!data || data.ok !== true) throw new Error((data && data.error) || 'Invalid brain payload');
+
+      // Apply live Sheet strategy state automatically (zero manual settings drift!)
+      if (data.strategyState) {
+        const ss = data.strategyState;
+        if (Number.isFinite(Number(ss.pinBal))) state.pinBal = Number(ss.pinBal);
+        if (Number.isFinite(Number(ss.pureHouseCash))) state.pureHouseCash = Number(ss.pureHouseCash);
+        if (ss.promoBook && (ss.promoBook === 'ALL' || VALID_BOOK_KEYS[ss.promoBook])) state.promoBook = ss.promoBook;
+        if (ss.promoMode && PROMO_MODES[ss.promoMode]) state.promoMode = ss.promoMode;
+        if (ss.strategyPhase) state.strategyPhase = String(ss.strategyPhase);
+      }
+
+      // Strictly validate remote active_config & challenger_config against locked schema
+      if (data.active_config) {
+        const vAct = validateStrategyConfig(data.active_config, getDefaultStrategyConfig());
+        if (vAct.valid) {
+          state.activeConfig = vAct.config;
+          if (!state.manualHorizonOverride && Number.isFinite(Number(vAct.config.default_horizon_hrs))) {
+            state.horizonHrs = Number(vAct.config.default_horizon_hrs);
+          }
+          if (Array.isArray(vAct.config.book_priority) && vAct.config.book_priority.length >= 2) {
+            const prio = vAct.config.book_priority;
+            state.books = sanitizeBooks(state.books).sort((a, b) => {
+              const ia = prio.indexOf(a); const ib = prio.indexOf(b);
+              return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            });
+          }
+        } else if (!silent) {
+          showBanner('err', 'Rejected invalid remote active_config: ' + vAct.errors.join('; '));
+        }
+      }
+      if (data.challenger_config) {
+        const vCh = validateStrategyConfig(data.challenger_config, state.activeConfig);
+        state.challengerConfig = vCh.valid ? vCh.config : null;
+      } else {
+        state.challengerConfig = null;
+      }
+
+      if (data.quarantined_feeds && typeof data.quarantined_feeds === 'object') {
+        state.quarantinedFeeds = pruneQuarantines(Object.assign({}, state.quarantinedFeeds, data.quarantined_feeds));
+      }
+
+      state.lastCloudSyncMs = Date.now();
+      state.lastCloudSyncNote = 'Synced ' + formatAst(new Date());
+      saveState();
+      syncSetupInputs();
+      updateHeader();
+      if (!silent) toast('Cloud Brain synced from Sheet!');
+      return true;
+    } catch (e) {
+      state.lastCloudSyncNote = 'Sync Offline (Fallback Active)';
+      updateHeader();
+      if (!silent) showBanner('warn', 'Cloud Brain sync skipped (' + e.message + ') — using local validated config.');
+      return false;
+    } finally {
+      if (syncBtn) syncBtn.textContent = '☁️';
+    }
+  }
+
+  function packFlaggedPlays(analysis, role, presetKey, creditsUsed, scanId) {
+    const out = [];
+    const pushRow = (p, metricVal) => {
+      out.push({
+        role, scanId: scanId || '', section: p.section, eventId: p.eventId, sport: p.sport,
+        startIso: new Date(p.startMs).toISOString(), game: p.game, market: p.market,
+        book: p.bookKey, pick: p.pick, softDec: round2(p.softDec),
+        pinRefDec: round2(p.pinRefDec || p.pinDec || 0), metric: round2(metricVal),
+        minsToStart: p.minsToStart, preset: presetKey, creditsUsed
+      });
+    };
+    analysis.promoPlays.forEach(p => pushRow(p, p.overroundPct));
+    analysis.lowHoldPlays.forEach(p => pushRow(p, p.overroundPct));
+    analysis.fbPlays.forEach(p => pushRow(p, p.worstConv));
+    analysis.evPlays.forEach(p => pushRow(p, p.evPct));
+    return out;
+  }
+
+  async function pushScanTelemetryToCloud(presetKey, creditsUsed, activeAnalysis, shadowAnalysis) {
+    const scanId = 'S' + Date.now();
+    // Pass shared scan creditsUsed & scanId to both roles so backend computes apples-to-apples picks-per-credit
+    const plays = packFlaggedPlays(activeAnalysis, 'active', presetKey, creditsUsed, scanId);
+    if (shadowAnalysis) {
+      packFlaggedPlays(shadowAnalysis, 'challenger', presetKey, creditsUsed, scanId).forEach(r => plays.push(r));
+    }
+    const anomalies = [];
+    activeAnalysis.blindSpots.forEach(b => anomalies.push({ type: 'blind_spot', league: b.league, book: b.bookKey, detail: '0/' + b.total }));
+    activeAnalysis.glitchFiltered.forEach(g => anomalies.push({ type: 'glitch_quarantined', league: g.league, book: g.bookKey, detail: g.market + ' vig=' + g.sampleVig.toFixed(1) + '%' }));
+    activeAnalysis.staleFiltered.forEach(s => anomalies.push({ type: 'stale_filtered', league: s.league, book: s.bookKey, detail: s.market + ' count=' + s.count }));
+    activeAnalysis.runtimeAuditAlerts.forEach(a => anomalies.push({ type: 'runtime_audit', league: 'ALL', book: 'SYSTEM', detail: a }));
+
+    // Save locally for 0-cost Weekly Audit export even without Cloud Brain
+    appendTelemetry({
+      scanSummary: {
+        ts: Date.now(), preset: presetKey, creditsUsed,
+        games: activeAnalysis.leanGames.length,
+        activeCounts: countPlayBuckets(activeAnalysis),
+        blindSpots: activeAnalysis.blindSpots.length,
+        glitches: activeAnalysis.glitchFiltered.length
+      },
+      anomalies,
+      shadowDelta: shadowAnalysis ? {
+        ts: Date.now(), preset: presetKey,
+        activeTotal: countPlayBuckets(activeAnalysis).total,
+        challengerTotal: countPlayBuckets(shadowAnalysis).total
+      } : null
+    });
+
+    if (!state.brainUrl) return;
+    try {
+      const payload = {
+        action: 'log_scan',
+        token: state.brainSecret || '',
+        timestamp: new Date().toISOString(),
+        creditsLeft: state.creditsLeft,
+        activeVersion: activeAnalysis.configVersion,
+        challengerVersion: shadowAnalysis ? shadowAnalysis.configVersion : '',
+        plays,
+        anomalies,
+        newlyQuarantined: activeAnalysis.newlyQuarantined
+      };
+      // CORS-safe simple POST (text/plain avoids unsupported GAS OPTIONS preflight)
+      await fetch(state.brainUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      // Non-blocking: telemetry already preserved locally
+    }
+  }
+
+  // =========================================================================
+  // 7. LIVE ODDS API v4 FETCHING (0-CREDIT /events PRE-CHECK + 15m CACHE)
   // =========================================================================
   async function checkCreditsZeroCost() {
     if (!state.apiKey) { showBanner('err', 'Paste and save your Odds API v4 key in 🔑 Setup first.'); return; }
@@ -1084,7 +1618,7 @@
         saveState();
         updateHeader();
       }
-      showBanner('ok', 'Key valid (0 credits spent). Remaining monthly credits: ' + (rem !== null ? rem : 'Unknown'));
+      showBanner('ok', 'Key valid (0 credits spent). Remaining: ' + (rem !== null ? rem : 'Unknown') + ' | Safe Pace: ' + computeDailyPace(state.creditsLeft));
     } catch (e) {
       showBanner('err', 'Credit check failed: ' + e.message);
     }
@@ -1118,8 +1652,8 @@
       showBanner('err', 'Enter your free The Odds API v4 key in 🔑 Setup (or tap 👁️ Demo for a 0-credit preview).');
       return;
     }
-    if (state.books.length > 10) {
-      showBanner('err', 'Uncheck books down to <= 10 inside 🔑 Setup so every request stays at 1 credit/market.');
+    if (state.books.length > MAX_BOOKS_PER_CALL) {
+      showBanner('err', 'LOCKED CAP: Uncheck books down to <= ' + MAX_BOOKS_PER_CALL + ' inside 🔑 Setup so every request stays at 1 credit/market.');
       return;
     }
     if (state.creditsLeft !== null && state.creditsLeft <= MIN_CREDITS_LOCK) {
@@ -1128,14 +1662,14 @@
     }
 
     const presetKey = state.preset;
-    const preset = PRESETS[presetKey];
+    const presetMeta = PRESET_META[presetKey];
     const cacheKey = getCacheKey(presetKey);
 
     if (!forceRefresh) {
       const cached = readCache(cacheKey);
       if (cached) {
-        const analysis = analyzeEvents(cached.events, presetKey, state);
-        lastScan = { timestamp: cached.ts, presetKey, events: cached.events, analysis, fromCache: true, isDemo: false };
+        const evalRes = evaluateWithShadow(cached.events, presetKey, state);
+        lastScan = { timestamp: cached.ts, presetKey, events: cached.events, analysis: evalRes.activeAnalysis, shadow: evalRes.shadowSummary, fromCache: true, isDemo: false };
         renderScan();
         showBanner('info', 'Loaded 15-min cache (0 credits used). Tap 🔄 Force if you want fresh live lines.');
         return;
@@ -1148,14 +1682,15 @@
 
     try {
       const nowMs = Date.now();
-      const minMs = nowMs + MIN_MINUTES_TO_START * 60 * 1000;
+      const minMs = nowMs + (state.activeConfig.min_minutes_to_start || 15) * 60 * 1000;
       const maxMs = nowMs + state.horizonHrs * 3600 * 1000;
       const booksParam = state.books.join(',');
-      const marketsParam = preset.markets.join(',');
+      const marketsParam = presetMeta.markets.join(',');
+      const sportsList = getPresetSports(presetKey, state.activeConfig);
       const collected = [];
       let creditsUsedThisRun = 0;
 
-      if (preset.upcoming) {
+      if (presetMeta.upcoming) {
         const url = 'https://api.the-odds-api.com/v4/sports/upcoming/odds/' +
           '?apiKey=' + encodeURIComponent(state.apiKey) +
           '&bookmakers=' + encodeURIComponent(booksParam) +
@@ -1165,7 +1700,7 @@
         const rem = resp.headers.get('x-requests-remaining');
         if (rem !== null) state.creditsLeft = Number(rem);
         if (!resp.ok) throw new Error('Upcoming HTTP ' + resp.status);
-        creditsUsedThisRun += preset.markets.length;
+        creditsUsedThisRun += presetMeta.markets.length;
         const data = await resp.json();
         data.forEach(ev => {
           const ms = Date.parse(ev.commence_time);
@@ -1176,14 +1711,12 @@
           }
         });
       } else {
-        for (let i = 0; i < preset.sports.length; i++) {
-          const sp = preset.sports[i];
-          // 1) 0-Credit /events pre-check so empty leagues cost 0 credits
+        for (let i = 0; i < sportsList.length; i++) {
+          const sp = sportsList[i];
           const evUrl = 'https://api.the-odds-api.com/v4/sports/' + sp.key + '/events' +
             '?apiKey=' + encodeURIComponent(state.apiKey);
           const evResp = await fetch(evUrl);
-          if (evResp.status === 404) continue;
-          if (!evResp.ok) continue;
+          if (evResp.status === 404 || !evResp.ok) continue;
           const evList = await evResp.json();
           const hasUpcoming = (evList || []).some(e => {
             const ms = Date.parse(e.commence_time);
@@ -1191,10 +1724,8 @@
           });
           if (!hasUpcoming) continue;
 
-          // Safety guard mid-loop
           if (state.creditsLeft !== null && state.creditsLeft <= MIN_CREDITS_LOCK) break;
 
-          // 2) Pull live /odds for active league only
           const oddUrl = 'https://api.the-odds-api.com/v4/sports/' + sp.key + '/odds/' +
             '?apiKey=' + encodeURIComponent(state.apiKey) +
             '&bookmakers=' + encodeURIComponent(booksParam) +
@@ -1204,7 +1735,7 @@
           const rem = oddResp.headers.get('x-requests-remaining');
           if (rem !== null) state.creditsLeft = Number(rem);
           if (!oddResp.ok) continue;
-          creditsUsedThisRun += preset.markets.length;
+          creditsUsedThisRun += presetMeta.markets.length;
           const games = await oddResp.json();
           (games || []).forEach(g => {
             const ms = Date.parse(g.commence_time);
@@ -1217,55 +1748,51 @@
         }
       }
 
+      const evalRes = evaluateWithShadow(collected, presetKey, state);
+      // Persist any newly auto-quarantined broken feeds
+      if (Object.keys(evalRes.activeAnalysis.newlyQuarantined).length > 0) {
+        state.quarantinedFeeds = pruneQuarantines(Object.assign({}, state.quarantinedFeeds, evalRes.activeAnalysis.newlyQuarantined));
+      }
       saveState();
       updateHeader();
       writeCache(cacheKey, collected);
-      const analysis = analyzeEvents(collected, presetKey, state);
-      lastScan = { timestamp: Date.now(), presetKey, events: collected, analysis, fromCache: false, isDemo: false };
+
+      lastScan = {
+        timestamp: Date.now(), presetKey, events: collected,
+        analysis: evalRes.activeAnalysis, shadow: evalRes.shadowSummary,
+        fromCache: false, isDemo: false
+      };
       renderScan();
-      showBanner('ok', 'Live scan complete — ' + collected.length + ' games checked (~' + creditsUsedThisRun + ' cr used). Verify final price in Canadian app slip before betting.');
+      // Non-blocking background log to local buffer + Google Sheet CLV Ledger
+      pushScanTelemetryToCloud(presetKey, creditsUsedThisRun, evalRes.activeAnalysis, evalRes.shadowAnalysis);
+      showBanner('ok', 'Live scan complete — ' + collected.length + ' games checked (~' + creditsUsedThisRun + ' cr used; shadow=0 cr). Verify final price in Canadian app slip before betting.');
     } catch (e) {
       showBanner('err', 'Scan error: ' + e.message);
     } finally {
       scanBtn.disabled = false;
-      scanBtn.textContent = '⚡ Scan Live Odds';
+      updateScanBtnLabel();
     }
   }
 
   // =========================================================================
-  // 6. 0-CREDIT DEMO DATA (SHOWCASES v4.3 PATCHES IMMEDIATELY)
+  // 8. 0-CREDIT DEMO (SHOWS SELF-HEALING, QUARANTINE & SHADOW MODE)
   // =========================================================================
   function runDemo() {
     clearBanners();
+    const nowIso = new Date().toISOString();
+    const staleIso = new Date(Date.now() - 14 * 60 * 1000).toISOString();
     const t4pm = new Date(Date.now() + 3 * 3600 * 1000).toISOString();
     const t8pm = new Date(Date.now() + 6 * 3600 * 1000).toISOString();
     let demoEvents;
     if (state.preset === 'afternoon_soccer') {
       demoEvents = [
         {
-          id: 'demo_ucl_1', commence_time: t4pm, _sportLabel: 'UCL', _isSoccer: true,
-          home_team: 'Arsenal', away_team: 'Real Madrid',
+          id: 'demo_uel_1', commence_time: t4pm, _sportLabel: 'UEL', _isSoccer: true,
+          home_team: 'Salzburg', away_team: 'Sparta Prague',
           bookmakers: [
-            { key: 'pinnacle', markets: [{ key: 'h2h', outcomes: [{ name:'Arsenal', price:2.20 },{ name:'Draw', price:4.07 },{ name:'Real Madrid', price:3.02 }] }] },
-            { key: 'leovegas', markets: [{ key: 'h2h', outcomes: [{ name:'Arsenal', price:2.10 },{ name:'Draw', price:3.75 },{ name:'Real Madrid', price:2.95 }] }] },
-            { key: 'betway',   markets: [{ key: 'h2h', outcomes: [{ name:'Arsenal', price:2.15 },{ name:'Draw', price:4.00 },{ name:'Real Madrid', price:2.90 }] }] }
-          ]
-        },
-        {
-          id: 'demo_ucl_2', commence_time: t4pm, _sportLabel: 'UCL', _isSoccer: true,
-          home_team: 'Barcelona', away_team: 'Manchester City',
-          bookmakers: [
-            { key: 'pinnacle', markets: [{ key: 'h2h', outcomes: [{ name:'Barcelona', price:2.07 },{ name:'Draw', price:4.26 },{ name:'Manchester City', price:3.24 }] }] },
-            { key: 'leovegas', markets: [{ key: 'h2h', outcomes: [{ name:'Barcelona', price:2.00 },{ name:'Draw', price:4.00 },{ name:'Manchester City', price:3.10 }] }] },
-            { key: 'betvictor',markets: [{ key: 'h2h', outcomes: [{ name:'Barcelona', price:1.83 },{ name:'Draw', price:4.00 },{ name:'Manchester City', price:2.70 }] }] }
-          ]
-        },
-        {
-          id: 'demo_ucl_3', commence_time: t4pm, _sportLabel: 'UCL', _isSoccer: true,
-          home_team: 'AS Roma', away_team: 'Sporting CP',
-          bookmakers: [
-            { key: 'pinnacle', markets: [{ key: 'h2h', outcomes: [{ name:'AS Roma', price:1.556 },{ name:'Draw', price:4.67 },{ name:'Sporting CP', price:5.53 }] }] },
-            { key: 'betvictor',markets: [{ key: 'h2h', outcomes: [{ name:'AS Roma', price:1.45 },{ name:'Draw', price:4.60 },{ name:'Sporting CP', price:4.33 }] }] }
+            { key: 'pinnacle', markets: [{ key: 'h2h', last_update: nowIso, outcomes: [{ name:'Salzburg', price:1.98 },{ name:'Draw', price:3.99 },{ name:'Sparta Prague', price:3.40 }] }] },
+            { key: 'leovegas', markets: [{ key: 'h2h', last_update: nowIso, outcomes: [{ name:'Salzburg', price:2.02 },{ name:'Draw', price:3.65 },{ name:'Sparta Prague', price:3.15 }] }] },
+            { key: 'betway',   markets: [{ key: 'h2h', last_update: nowIso, outcomes: [{ name:'Salzburg', price:1.95 },{ name:'Draw', price:4.00 },{ name:'Sparta Prague', price:3.25 }] }] }
           ]
         }
       ];
@@ -1273,47 +1800,40 @@
       demoEvents = [
         {
           id: 'demo_nhl_1', commence_time: t8pm, _sportLabel: 'NHL', _isSoccer: false,
-          home_team: 'Carolina Hurricanes', away_team: 'New York Rangers',
+          home_team: 'New Jersey Devils', away_team: 'Detroit Red Wings',
           bookmakers: [
             { key: 'pinnacle', markets: [
-              { key: 'h2h', outcomes: [{ name:'New York Rangers', price:4.36 },{ name:'Carolina Hurricanes', price:1.25 }] },
-              { key: 'totals', outcomes: [{ name:'Over', point:6.5, price:1.99 },{ name:'Under', point:6.5, price:1.901 }] }
-            ]},
-            { key: 'leovegas', markets: [
-              { key: 'totals', outcomes: [{ name:'Over', point:6.5, price:2.02 },{ name:'Under', point:6.5, price:1.80 }] }
+              { key: 'h2h', last_update: nowIso, outcomes: [{ name:'Detroit Red Wings', price:2.60 },{ name:'New Jersey Devils', price:1.56 }] },
+              { key: 'spreads', last_update: nowIso, outcomes: [{ name:'Detroit Red Wings', point:1.5, price:1.64 },{ name:'New Jersey Devils', point:-1.5, price:2.42 }] },
+              { key: 'totals', last_update: nowIso, outcomes: [{ name:'Over', point:5.5, price:1.80 },{ name:'Under', point:5.5, price:2.09 }] }
             ]},
             { key: 'betvictor', markets: [
-              { key: 'h2h', outcomes: [{ name:'New York Rangers', price:4.00 },{ name:'Carolina Hurricanes', price:1.25 }] }
-            ]}
-          ]
-        },
-        {
-          id: 'demo_nba_1', commence_time: t8pm, _sportLabel: 'NBA', _isSoccer: false,
-          home_team: 'Atlanta Hawks', away_team: 'Boston Celtics',
-          bookmakers: [
-            { key: 'pinnacle', markets: [
-              { key: 'h2h', outcomes: [{ name:'Boston Celtics', price:1.55 },{ name:'Atlanta Hawks', price:2.66 }] },
-              { key: 'totals', outcomes: [{ name:'Over', point:217.5, price:1.95 },{ name:'Under', point:217.5, price:1.93 }] }
-            ]},
-            { key: 'leovegas', markets: [
-              { key: 'h2h', outcomes: [{ name:'Boston Celtics', price:1.47 },{ name:'Atlanta Hawks', price:2.40 }] }
+              { key: 'h2h', last_update: nowIso, outcomes: [{ name:'Detroit Red Wings', price:2.55 },{ name:'New Jersey Devils', price:1.50 }] },
+              { key: 'spreads', last_update: nowIso, outcomes: [{ name:'Detroit Red Wings', point:1.5, price:1.60 },{ name:'New Jersey Devils', point:-1.5, price:2.30 }] },
+              { key: 'totals', last_update: nowIso, outcomes: [{ name:'Over', point:5.5, price:1.78 },{ name:'Under', point:5.5, price:2.05 }] }
             ]},
             { key: 'betway', markets: [
-              { key: 'h2h', outcomes: [{ name:'Boston Celtics', price:1.50 },{ name:'Atlanta Hawks', price:2.60 }] }
+              { key: 'h2h', last_update: nowIso, outcomes: [{ name:'Detroit Red Wings', price:3.40 },{ name:'New Jersey Devils', price:1.83 }] }
+            ]},
+            { key: 'leovegas', markets: [
+              { key: 'totals', last_update: staleIso, outcomes: [{ name:'Over', point:5.5, price:1.95 },{ name:'Under', point:5.5, price:1.90 }] }
             ]}
           ]
         }
       ];
     }
 
-    const analysis = analyzeEvents(demoEvents, state.preset, state);
-    lastScan = { timestamp: Date.now(), presetKey: state.preset, events: demoEvents, analysis, fromCache: false, isDemo: true };
+    const demoRuntime = Object.assign({}, state, {
+      challengerConfig: state.challengerConfig || validateStrategyConfig({ config_version: 'demo-chal', pin_alt_ah_vig_factor: 1.028, hold_ceiling_watch_pct: 3.4 }, state.activeConfig).config
+    });
+    const evalRes = evaluateWithShadow(demoEvents, state.preset, demoRuntime);
+    lastScan = { timestamp: Date.now(), presetKey: state.preset, events: demoEvents, analysis: evalRes.activeAnalysis, shadow: evalRes.shadowSummary, fromCache: false, isDemo: true };
     renderScan();
-    showBanner('info', '0-Credit Demo loaded. Notice strict Active Promo Book filtering & 3.3% synthetic +0.5 AH calibration.');
+    showBanner('info', '0-Credit Demo loaded (including 0-credit Shadow Mode comparison & Runtime Self-Audit).');
   }
 
   // =========================================================================
-  // 7. RENDERING & GEMINI 1-TAP COPY EXPORT
+  // 9. RENDERING, GEMINI COPY EXPORT & WEEKLY AUDIT EXPORT (0-COST FALLBACK)
   // =========================================================================
   function renderScan() {
     const root = document.getElementById('results');
@@ -1321,16 +1841,33 @@
     if (!lastScan) { root.innerHTML = ''; copyBtn.disabled = true; return; }
 
     copyBtn.disabled = false;
-    const { analysis } = lastScan;
-    const promo = PROMO_MODES[state.promoMode] || PROMO_MODES.lv_sc_250;
+    const { analysis, shadow } = lastScan;
+    const promo = PROMO_MODES[state.promoMode] || PROMO_MODES.lv_sc_50pct_100;
     const promoBkLabel = state.promoBook === 'ALL' ? 'ALL SOFT' : (BOOK_ABBR[state.promoBook] || state.promoBook.toUpperCase());
 
     let html = '';
 
-    // Regional Feed Blind-Spot Alerts
+    if (analysis.runtimeAuditAlerts && analysis.runtimeAuditAlerts.length > 0) {
+      html += `<div class="banner err">🔎 RUNTIME SELF-AUDIT: ${escapeHtml(analysis.runtimeAuditAlerts.join(' • '))}</div>`;
+    }
+    if (analysis.glitchFiltered.length > 0) {
+      const list = analysis.glitchFiltered.map(g => `${g.bookAbbr} ${g.league} ${g.market} (${g.sampleVig.toFixed(1)}% vig → 24h auto-quarantined)`).join(' • ');
+      html += `<div class="banner err">🛡️ AUTO-QUARANTINED GLITCH: ${escapeHtml(list)}</div>`;
+    }
+    if (analysis.quarantineBlocked.length > 0) {
+      const list = analysis.quarantineBlocked.map(q => `${q.bookAbbr} ${q.league} ${q.market} (${q.count}g)`).join(' • ');
+      html += `<div class="banner warn">🚫 QUARANTINE ACTIVE: ${escapeHtml(list)} (auto-skipped)</div>`;
+    }
+    if (analysis.staleFiltered.length > 0) {
+      const list = analysis.staleFiltered.map(s => `${s.bookAbbr} ${s.league} ${s.market} (${s.count}g >${analysis.appliedConfig.max_stale_lag_min}m lag)`).join(' • ');
+      html += `<div class="banner warn">⏱️ STALE/SUSPENDED FILTERED: ${escapeHtml(list)}</div>`;
+    }
     if (analysis.blindSpots.length > 0) {
       const list = analysis.blindSpots.map(b => `${b.bookAbbr} 0/${b.total} ${b.league}`).join(' • ');
       html += `<div class="banner warn">⚠️ FEED BLIND SPOT (UK/EU API): ${escapeHtml(list)} — check Canadian en-ca app manually if targeting that league.</div>`;
+    }
+    if (shadow) {
+      html += `<div class="banner purple">🧪 SHADOW MODE (0 Extra Cr): Active (${escapeHtml(analysis.configVersion)})=${shadow.activeCounts.total} picks vs Challenger (${escapeHtml(shadow.challengerVersion)})=${shadow.challengerCounts.total} picks</div>`;
     }
 
     // SECTION 1: STRICT ACTIVE PROMO BOOK
@@ -1341,7 +1878,7 @@
       </div>
       <div class="sec-body">`;
     if (analysis.promoPlays.length === 0) {
-      html += `<div class="empty">No matching ${escapeHtml(promoBkLabel)} lines under 5.5% overround. Check en-ca app or switch preset.</div>`;
+      html += `<div class="empty">No matching ${escapeHtml(promoBkLabel)} lines under ${promo.type === 'sc' ? analysis.appliedConfig.hold_ceiling_sc_pct : analysis.appliedConfig.hold_ceiling_lh_pct}% overround.</div>`;
     } else {
       analysis.promoPlays.forEach(p => {
         const holdCls = p.overroundPct <= 3.3 ? 'green' : (p.overroundPct <= 3.8 ? 'amber' : 'red');
@@ -1367,15 +1904,15 @@
     }
     html += `</div></div>`;
 
-    // SECTION 2: LOW-HOLD QUALIFIERS ($150 ID.96388 / RELOADS)
+    // SECTION 2: LOW-HOLD QUALIFIERS
     html += `<div class="sec">
       <div class="sec-hdr">
-        <span>2. LOW-HOLD QUALIFIERS (.5 / 2-Way — $150 Ref)</span>
+        <span>2. LOW-HOLD QUALIFIERS (.5 / 2-Way — $${analysis.lhRefStake} Ref)</span>
         <span>${analysis.lowHoldPlays.length} found</span>
       </div>
       <div class="sec-body">`;
     if (analysis.lowHoldPlays.length === 0) {
-      html += `<div class="empty">No <= 3.8% hold qualifiers found in this preset. Try 🎯 Low-Hold Totals (.5).</div>`;
+      html += `<div class="empty">No <= ${analysis.appliedConfig.hold_ceiling_watch_pct}% hold qualifiers found in this preset.</div>`;
     } else {
       analysis.lowHoldPlays.forEach(p => {
         const holdCls = p.overroundPct <= 2.8 ? 'green' : 'amber';
@@ -1388,15 +1925,15 @@
             <span class="badge ${holdCls}">Hold ${p.overroundPct.toFixed(2)}%</span>
           </div>
           <div class="play-metrics">
-            <span class="badge">Cost ($150): ${fmtMoneySigned(p.qualCost150)}</span>
-            <span class="badge blue">Pin Hedge: $${p.pinHedge150.toFixed(2)}</span>
+            <span class="badge">Cost ($${p.refStake}): ${fmtMoneySigned(p.qualCostRef)}</span>
+            <span class="badge blue">Pin Hedge: $${p.pinHedgeRef.toFixed(2)}</span>
           </div>
         </div>`;
       });
     }
     html += `</div></div>`;
 
-    // SECTION 3: FREE BETS (SNR — POWER & SHIN v4.3)
+    // SECTION 3: FREE BETS (SNR)
     html += `<div class="sec">
       <div class="sec-hdr">
         <span>3. FREE BETS (SNR — Power & Shin Devig)</span>
@@ -1404,7 +1941,7 @@
       </div>
       <div class="sec-body">`;
     if (analysis.fbPlays.length === 0) {
-      html += `<div class="empty">No >= 65% Free Bet conversions found in this window.</div>`;
+      html += `<div class="empty">No qualifying Free Bet conversions found in this window.</div>`;
     } else {
       analysis.fbPlays.forEach(p => {
         const cls = p.policyBadge.indexOf('UNHEDGED') !== -1 ? 'green' : (p.policyBadge.indexOf('HEDGE') !== -1 ? 'purple' : 'amber');
@@ -1425,7 +1962,7 @@
     }
     html += `</div></div>`;
 
-    // SECTION 4: +EV RADAR (TIER 4 >= +3.0%)
+    // SECTION 4: +EV RADAR
     if (analysis.evPlays.length > 0) {
       html += `<div class="sec">
         <div class="sec-hdr">
@@ -1440,18 +1977,18 @@
               <div class="play-title">[${escapeHtml(p.sport)}] ${escapeHtml(p.bookAbbr)} ${escapeHtml(p.pick)} ${fmtOdds(p.softDec)}</div>
               <div class="play-sub">${escapeHtml(p.game)} • ${escapeHtml(p.timeAst)} • Pin Fair ${fmtOdds(p.fairDec)}</div>
             </div>
-            <span class="badge ${p.evPct >= 3.0 ? 'green' : 'amber'}">+${p.evPct.toFixed(2)}% EV</span>
+            <span class="badge ${p.evPct >= analysis.appliedConfig.ev_tier4_min_pct ? 'green' : 'amber'}">+${p.evPct.toFixed(2)}% EV</span>
           </div>
         </div>`;
       });
       html += `</div></div>`;
     }
 
-    // SECTION 5: SMARTSTAKE-STYLE LEAN ODDS BOARD
+    // SECTION 5: LEAN ODDS BOARD (ALL FETCHED MARKETS)
     html += `<div class="sec">
       <div class="sec-hdr">
-        <span>5. LEAN ODDS BOARD (${analysis.leanGames.length} Games)</span>
-        <span>Tap to inspect</span>
+        <span>5. LEAN ODDS BOARD (${analysis.leanGames.length} Games • All Markets)</span>
+        <span>ML / .5 Spd / .5 Tot</span>
       </div>
       <div class="sec-body">`;
     if (analysis.leanGames.length === 0) {
@@ -1459,33 +1996,38 @@
     } else {
       const displayBooks = state.books.filter(k => k === 'pinnacle' || !SHARP_KEYS[k]);
       analysis.leanGames.forEach(g => {
-        const mkKey = g.markets.h2h ? 'h2h' : (g.markets.totals ? 'totals' : Object.keys(g.markets)[0]);
-        const mk = g.markets[mkKey];
-        if (!mk) return;
-        let tbl = `<table class="odds-tbl"><thead><tr><th>Outcome</th>`;
-        displayBooks.forEach(bk => { tbl += `<th>${BOOK_ABBR[bk] || bk}</th>`; });
-        tbl += `</tr></thead><tbody>`;
-        mk.outcomes.forEach(outLbl => {
-          let bestSoft = 0;
-          displayBooks.forEach(bk => {
-            if (bk !== 'pinnacle' && mk.rows[bk] && mk.rows[bk][outLbl] > bestSoft) bestSoft = mk.rows[bk][outLbl];
+        const presentMarkets = MARKET_ORDER.filter(k => g.markets[k]);
+        if (!presentMarkets.length) return;
+        let tablesHtml = '';
+        presentMarkets.forEach(mkKey => {
+          const mk = g.markets[mkKey];
+          if (presentMarkets.length > 1) {
+            tablesHtml += `<div class="mkt-subhdr">${MARKET_LABELS[mkKey] || mkKey.toUpperCase()}</div>`;
+          }
+          tablesHtml += `<table class="odds-tbl"><thead><tr><th>Outcome</th>`;
+          displayBooks.forEach(bk => { tablesHtml += `<th>${BOOK_ABBR[bk] || bk}</th>`; });
+          tablesHtml += `</tr></thead><tbody>`;
+          mk.outcomes.forEach(outLbl => {
+            let bestSoft = 0;
+            displayBooks.forEach(bk => {
+              if (bk !== 'pinnacle' && mk.rows[bk] && mk.rows[bk][outLbl] > bestSoft) bestSoft = mk.rows[bk][outLbl];
+            });
+            tablesHtml += `<tr><td>${escapeHtml(outLbl)}</td>`;
+            displayBooks.forEach(bk => {
+              const val = mk.rows[bk] && mk.rows[bk][outLbl];
+              const cls = bk === 'pinnacle' ? 'pin-cell' : (val && val === bestSoft ? 'best-cell' : '');
+              tablesHtml += `<td class="${cls}">${val ? fmtOdds(val) : '--'}</td>`;
+            });
+            tablesHtml += `</tr>`;
           });
-          tbl += `<tr><td>${escapeHtml(outLbl)}</td>`;
-          displayBooks.forEach(bk => {
-            const val = mk.rows[bk] && mk.rows[bk][outLbl];
-            const cls = bk === 'pinnacle' ? 'pin-cell' : (val && val === bestSoft ? 'best-cell' : '');
-            tbl += `<td class="${cls}">${val ? fmtOdds(val) : '--'}</td>`;
-          });
-          tbl += `</tr>`;
+          tablesHtml += `</tbody></table>`;
         });
-        tbl += `</tbody></table>`;
-
         html += `<div class="game-card">
           <div class="game-hdr">
             <strong>[${escapeHtml(g.sport)}] ${escapeHtml(g.away)} @ ${escapeHtml(g.home)}</strong>
             <span>${escapeHtml(g.timeAst)}</span>
           </div>
-          ${tbl}
+          ${tablesHtml}
         </div>`;
       });
     }
@@ -1494,24 +2036,36 @@
     root.innerHTML = html;
   }
 
-  function buildGeminiCopyText() {
-    if (!lastScan) return '';
-    const { analysis, presetKey, timestamp, isDemo } = lastScan;
-    const preset = PRESETS[presetKey];
-    const promo = PROMO_MODES[state.promoMode] || PROMO_MODES.lv_sc_250;
-    const promoBkLabel = state.promoBook === 'ALL' ? 'ALL' : (BOOK_ABBR[state.promoBook] || state.promoBook.toUpperCase());
-    const booksList = state.books.map(b => BOOK_ABBR[b] || b).join(',');
+  function buildGeminiCopyText(scanObj, cfgObj) {
+    const scan = scanObj || lastScan;
+    const cfg = cfgObj || state;
+    if (!scan) return '';
+    const { analysis, presetKey, timestamp, isDemo, shadow } = scan;
+    const preset = PRESET_META[presetKey];
+    const promo = PROMO_MODES[cfg.promoMode] || PROMO_MODES.lv_sc_50pct_100;
+    const promoBkLabel = cfg.promoBook === 'ALL' ? 'ALL' : (BOOK_ABBR[cfg.promoBook] || cfg.promoBook.toUpperCase());
+    const booksList = cfg.books.map(b => BOOK_ABBR[b] || b).join(',');
+    const t2Mid = Math.round((Number(cfg.pureHouseCash) || 0) * 0.03);
 
     const lines = [];
-    lines.push(`NB ODDS ${VERSION}${isDemo ? ' [DEMO]' : ''} | ${formatAst(new Date(timestamp))} | ${preset.label} | Credits: ${state.creditsLeft !== null ? state.creditsLeft : '--'} | PinBal: $${Number(state.pinBal).toFixed(2)} | Books: ${booksList} | PromoFilter: ${promoBkLabel}`);
+    lines.push(`NB ODDS ${VERSION}${isDemo ? ' [DEMO]' : ''} | ${formatAst(new Date(timestamp))} | ${preset.label} | Cfg: ${analysis.configVersion} | Cr: ${cfg.creditsLeft !== null ? cfg.creditsLeft : '--'} (${computeDailyPace(cfg.creditsLeft)}) | PinBal: $${Number(cfg.pinBal).toFixed(2)} | PureHouse: $${Number(cfg.pureHouseCash || 0).toFixed(2)} (T2 ~$${t2Mid}) | Books: ${booksList} | PromoFilter: ${promoBkLabel}`);
 
+    if (analysis.glitchFiltered.length > 0) {
+      lines.push('🛡️ AUTO-QUARANTINED GLITCH: ' + analysis.glitchFiltered.map(g => `${g.bookAbbr} ${g.league} ${g.market} (${g.sampleVig.toFixed(1)}% vig)`).join(' | '));
+    }
+    if (analysis.staleFiltered.length > 0) {
+      lines.push('⏱️ STALE FILTERED: ' + analysis.staleFiltered.map(s => `${s.bookAbbr} ${s.league} ${s.market} (${s.count}g)`).join(' | '));
+    }
     if (analysis.blindSpots.length > 0) {
       lines.push('⚠️ FEED BLIND SPOTS: ' + analysis.blindSpots.map(b => `${b.bookAbbr} 0/${b.total} ${b.league}`).join(' | '));
+    }
+    if (shadow) {
+      lines.push(`🧪 SHADOW DELTA (0 cr): Active=${shadow.activeCounts.total} vs Challenger(${shadow.challengerVersion})=${shadow.challengerCounts.total}`);
     }
 
     lines.push(`=== 1. ACTIVE PROMO (${promo.label} | ${promoBkLabel} ONLY) ===`);
     if (analysis.promoPlays.length === 0) {
-      lines.push(`- None <= 5.5% hold for ${promoBkLabel}`);
+      lines.push(`- None <= ${promo.type === 'sc' ? analysis.appliedConfig.hold_ceiling_sc_pct : analysis.appliedConfig.hold_ceiling_lh_pct}% hold for ${promoBkLabel}`);
     } else {
       analysis.promoPlays.forEach(p => {
         const resTxt = p.isLowHoldMode
@@ -1521,18 +2075,18 @@
       });
     }
 
-    lines.push('=== 2. LOW-HOLD QUALIFIERS ($150 Ref) ===');
+    lines.push(`=== 2. LOW-HOLD QUALIFIERS ($${analysis.lhRefStake} Ref) ===`);
     if (analysis.lowHoldPlays.length === 0) {
-      lines.push('- None <= 3.8% hold');
+      lines.push(`- None <= ${analysis.appliedConfig.hold_ceiling_watch_pct}% hold`);
     } else {
       analysis.lowHoldPlays.forEach(p => {
-        lines.push(`- [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.softDec)} vs ${p.pinLabel} | Hold ${p.overroundPct.toFixed(2)}% | Cost($150) ${fmtMoneySigned(p.qualCost150)}`);
+        lines.push(`- [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.softDec)} vs ${p.pinLabel} | Hold ${p.overroundPct.toFixed(2)}% | Cost($${p.refStake}) ${fmtMoneySigned(p.qualCostRef)}`);
       });
     }
 
-    lines.push('=== 3. FREE BETS (SNR v4.3 Pow/Shin) ===');
+    lines.push('=== 3. FREE BETS (SNR v5.0 Pow/Shin) ===');
     if (analysis.fbPlays.length === 0) {
-      lines.push('- None >= 65%');
+      lines.push('- None qualifying');
     } else {
       analysis.fbPlays.forEach(p => {
         lines.push(`- [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.softDec)} | Pow ${p.powConv.toFixed(1)}% / Shin ${p.shinConv.toFixed(1)}% | Hedged ${p.hedgedConv.toFixed(1)}% | ${p.policyBadge}`);
@@ -1547,27 +2101,64 @@
     }
 
     lines.push('=== LEAN BOARD ===');
-    const displayBooks = state.books.filter(k => k === 'pinnacle' || !SHARP_KEYS[k]);
+    const displayBooks = cfg.books.filter(k => k === 'pinnacle' || !SHARP_KEYS[k]);
     analysis.leanGames.forEach(g => {
-      const mkKey = g.markets.h2h ? 'h2h' : (g.markets.totals ? 'totals' : Object.keys(g.markets)[0]);
-      const mk = g.markets[mkKey];
-      if (!mk) return;
+      const presentMarkets = MARKET_ORDER.filter(k => g.markets[k]);
+      if (!presentMarkets.length) return;
       lines.push(`[${g.sport} | ${g.timeAst}] ${g.away} @ ${g.home}`);
-      mk.outcomes.forEach(oLbl => {
-        const parts = [];
-        displayBooks.forEach(bk => {
-          const v = mk.rows[bk] && mk.rows[bk][oLbl];
-          if (v) parts.push(`${BOOK_ABBR[bk] || bk} ${fmtBoth(v)}`);
+      presentMarkets.forEach(mkKey => {
+        const mk = g.markets[mkKey];
+        const tag = presentMarkets.length > 1 ? `(${MARKET_LABELS[mkKey]}) ` : '';
+        mk.outcomes.forEach(oLbl => {
+          const parts = [];
+          displayBooks.forEach(bk => {
+            const v = mk.rows[bk] && mk.rows[bk][oLbl];
+            if (v) parts.push(`${BOOK_ABBR[bk] || bk} ${fmtBoth(v)}`);
+          });
+          if (parts.length) lines.push(`  ${tag}${oLbl}: ` + parts.join(' | '));
         });
-        if (parts.length) lines.push(`  ${oLbl}: ` + parts.join(' | '));
       });
     });
 
     return lines.join('\n');
   }
 
+  // 1-Tap 0-Cost Manual Weekly Audit Payload for Gemini Chat
+  function buildWeeklyAuditText(cfgObj, telemObj) {
+    const cfg = cfgObj || state;
+    const t = telemObj || loadTelemetry();
+    const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+    const recentScans = (t.scans || []).filter(s => s.ts >= weekAgo);
+    const totalCr = recentScans.reduce((a, b) => a + (b.creditsUsed || 0), 0);
+    const totalPlays = recentScans.reduce((a, b) => a + ((b.activeCounts && b.activeCounts.total) || 0), 0);
+    const anomCounts = {};
+    (t.anomalies || []).forEach(a => {
+      const k = a.type + '|' + a.book + '|' + a.league;
+      anomCounts[k] = (anomCounts[k] || 0) + 1;
+    });
+    const payload = {
+      scanner_version: VERSION,
+      generated_ast: formatAst(new Date()),
+      strategy_phase: cfg.strategyPhase,
+      credits_left: cfg.creditsLeft,
+      locked_floor: MIN_CREDITS_LOCK,
+      rolling_7d: {
+        scans: recentScans.length,
+        credits_spent: totalCr,
+        flagged_plays: totalPlays,
+        plays_per_credit: totalCr > 0 ? round2(totalPlays / totalCr) : 0,
+        anomaly_counts: anomCounts,
+        active_quarantines: pruneQuarantines(cfg.quarantinedFeeds),
+        shadow_samples: (t.shadowDeltas || []).length
+      },
+      active_config: cfg.activeConfig,
+      challenger_config: cfg.challengerConfig
+    };
+    return 'NB ODDS v5.0 WEEKLY AUDIT (Paste into Gemini — optimize strictly on CLV%, plays/credit & anomaly rates; return bounded challenger_config JSON patch only):\n' + JSON.stringify(payload, null, 2);
+  }
+
   // =========================================================================
-  // 8. BUILT-IN 0-CREDIT SELF-TEST SUITE (12 ASSERTIONS)
+  // 10. BUILT-IN 0-CREDIT REGRESSION SUITE (22 ASSERTIONS)
   // =========================================================================
   function runSelfTests() {
     const log = [];
@@ -1576,30 +2167,30 @@
       log.push('PASS: ' + name);
     }
 
-    // 1) Strict .5-only filter rejects .0, .25, .75 and accepts .5
+    // 1–2) Strict .5-only filter
     ok('HalfPoint_Accept5.5', isExactHalfPoint(5.5) && isExactHalfPoint(-1.5) && isExactHalfPoint(0.5));
     ok('HalfPoint_RejectPushAndQuarter', !isExactHalfPoint(6.0) && !isExactHalfPoint(-3.0) && !isExactHalfPoint(0.25) && !isExactHalfPoint(-0.75) && !isExactHalfPoint(0));
 
-    // 2) Power & Shin 2-way devig sum to 1.000000 and apply favorite-longshot bias
+    // 3–4) Power & Shin 2-way devig
     const p2Pow = devigPower([4.09, 1.27]);
     const p2Shin = devigShin([4.09, 1.27]);
     const p2Mult = devigMultiplicative([4.09, 1.27]);
     ok('Devig2WaySum1', Math.abs(p2Pow[0] + p2Pow[1] - 1) < 1e-6 && Math.abs(p2Shin[0] + p2Shin[1] - 1) < 1e-6);
-    ok('Devig2WayFLB', p2Pow[0] < p2Mult[0] && p2Shin[0] < p2Mult[0], 'longshot prob must be lower under Power/Shin');
+    ok('Devig2WayFLB', p2Pow[0] < p2Mult[0] && p2Shin[0] < p2Mult[0]);
 
-    // 3) 3-way Soccer Roma vs Sporting (-180/+367/+453 -> Draw +360 must clear >= 72% Pow & Shin)
+    // 5–6) 3-way Soccer Roma vs Sporting
     const p3Pow = devigPower([1.5556, 4.67, 5.53]);
     const p3Shin = devigShin([1.5556, 4.67, 5.53]);
     ok('Devig3WaySum1', Math.abs(p3Pow[0]+p3Pow[1]+p3Pow[2]-1) < 1e-6 && Math.abs(p3Shin[0]+p3Shin[1]+p3Shin[2]-1) < 1e-6);
     const romaDrawPow = p3Pow[1] * 3.60 * 100;
-    ok('RomaDrawConvMatch', romaDrawPow > 71.5 && romaDrawPow < 73.5, 'got=' + romaDrawPow.toFixed(2));
+    ok('RomaDrawConvMatch', romaDrawPow > 71.5 && romaDrawPow < 73.5);
 
-    // 4) Synthetic Pinnacle +0.5 AH (3.3% vig) vs 1X2 Dutch calibration on Barca/City (2.07 / 4.26 / 3.24)
-    const synBarca = computeSyntheticSoccerPlusHalf(2.07, 4.26, 3.24, 'away');
-    ok('BarcaEstAhNearMinus258', Math.abs(synBarca.estAhDec - 1.3876) < 0.008, 'estAhDec=' + synBarca.estAhDec.toFixed(4));
-    ok('BarcaDutchNearMinus254', Math.abs(synBarca.dutchDec - 1.3931) < 0.004 && synBarca.dutchBeatsAh, 'dutch=' + synBarca.dutchDec.toFixed(4));
+    // 7–8) Synthetic Pinnacle +0.5 AH (1.031) vs 1X2 Dutch
+    const synBarca = computeSyntheticSoccerPlusHalf(2.07, 4.26, 3.24, 'away', 1.031);
+    ok('BarcaEstAhNearMinus258', Math.abs(synBarca.estAhDec - 1.3876) < 0.008);
+    ok('BarcaDutchNearMinus254', Math.abs(synBarca.dutchDec - 1.3931) < 0.004 && synBarca.dutchBeatsAh);
 
-    // 5) Strict Promo Book Filter: When LV selected, BW must NOT appear in promoPlays!
+    // 9) Strict Promo Book Isolation
     const mockEv = [{
       id: 't1', commence_time: new Date(Date.now() + 7200000).toISOString(), _sportLabel: 'NBA', _isSoccer: false,
       home_team: 'Memphis Grizzlies', away_team: 'San Antonio Spurs',
@@ -1610,32 +2201,120 @@
       ]
     }];
     const resLV = analyzeEvents(mockEv, 'evening_ml', { promoBook: 'leovegas', promoMode: 'lv_sc_250', pinBal: 242, books: ['pinnacle','leovegas','betway'] });
-    ok('StrictPromoBookIsolation', resLV.promoPlays.every(p => p.bookKey === 'leovegas'), 'leaked non-LV book');
+    ok('StrictPromoBookIsolation', resLV.promoPlays.every(p => p.bookKey === 'leovegas'));
 
-    // 6) Feed Blind-Spot detector catches LV 0/1 NHL
-    const mockNhlNoLv = [{
+    // 10) Accurate Blind-Spot Detector (ignores non-.5 push-only totals)
+    const mockNhlPushOnly = [{
       id: 't2', commence_time: new Date(Date.now() + 7200000).toISOString(), _sportLabel: 'NHL', _isSoccer: false,
-      home_team: 'Pittsburgh Penguins', away_team: 'Chicago Blackhawks',
+      home_team: 'New Jersey Devils', away_team: 'Detroit Red Wings',
       bookmakers: [
-        { key: 'pinnacle', markets: [{ key: 'h2h', outcomes: [{ name:'Pittsburgh Penguins', price:1.46 },{ name:'Chicago Blackhawks', price:2.92 }] }] }
+        { key: 'pinnacle', markets: [{ key: 'h2h', outcomes: [{ name:'New Jersey Devils', price:1.56 },{ name:'Detroit Red Wings', price:2.60 }] }] },
+        { key: 'leovegas', markets: [{ key: 'totals', outcomes: [{ name:'Over', point:6.0, price:1.95 },{ name:'Under', point:6.0, price:1.90 }] }] }
       ]
     }];
-    const resBlind = analyzeEvents(mockNhlNoLv, 'evening_ml', { promoBook: 'leovegas', promoMode: 'lv_sc_250', pinBal: 242, books: ['pinnacle','leovegas'] });
-    ok('BlindSpotDetected', resBlind.blindSpots.length === 1 && resBlind.blindSpots[0].bookKey === 'leovegas' && resBlind.blindSpots[0].league === 'NHL');
+    const resBlind = analyzeEvents(mockNhlPushOnly, 'evening_full', { promoBook: 'leovegas', promoMode: 'lv_sc_50pct_100', pinBal: 4.99, books: ['pinnacle','leovegas'] });
+    ok('BlindSpotDetectedEvenWithPushOnly', resBlind.blindSpots.length === 1 && resBlind.blindSpots[0].bookKey === 'leovegas');
 
-    // 7) LV $150 -> $50 Reload (ID.96388) Low-Hold NHL Total math (NYR/CAR O6.5 2.02 vs Pin U6.5 -111 = 1.9009)
+    // 11–12) Low-Hold & 2-Leg Liquidity
     const lhTot = computeLowHoldMetrics(2.02, 1.9009, 150, 34.0);
-    ok('LowHoldTotalsID96388', lhTot.overroundPct > 2.0 && lhTot.overroundPct < 2.3 && lhTot.qualCost > -6.8 && lhTot.qualCost < -5.8, 'hold=' + lhTot.overroundPct.toFixed(2));
-
-    // 8) 2-Leg Free Bet Peak Liquidity Check (LV $250 @ 3.10 vs Pin 1.408 -> qualPin ~$431, minPinStart ~$431)
-    const sc2 = computeSecondChanceMetrics(3.10, 1.4085, 250, 0.67, true, false);
+    ok('LowHoldTotalsID96388', lhTot.overroundPct > 2.0 && lhTot.overroundPct < 2.3 && lhTot.qualCost > -6.8 && lhTot.qualCost < -5.8);
+    const sc2 = computeSecondChanceMetrics(3.10, 1.4085, 250, 0.67, true, false, 1.0);
     ok('TwoLegLiquidityMath', Math.abs(sc2.qualPin - 431.31) < 0.5 && Math.abs(sc2.lockProfit - 93.69) < 0.5);
 
-    return 'ALL ' + log.length + '/12 SELF-TESTS PASSED (0 API Credits Used)\n\n' + log.join('\n');
+    // 13) Betway 3-way NHL Glitch Auto-Quarantine
+    const mockBwGlitch = [{
+      id: 't3', commence_time: new Date(Date.now() + 7200000).toISOString(), _sportLabel: 'NHL', _isSoccer: false,
+      home_team: 'Dallas Stars', away_team: 'Toronto Maple Leafs',
+      bookmakers: [
+        { key: 'pinnacle', markets: [{ key: 'h2h', outcomes: [{ name:'Toronto Maple Leafs', price:2.61 },{ name:'Dallas Stars', price:1.56 }] }] },
+        { key: 'betway',   markets: [{ key: 'h2h', outcomes: [{ name:'Toronto Maple Leafs', price:3.40 },{ name:'Dallas Stars', price:1.83 }] }] }
+      ]
+    }];
+    const resGlitch = analyzeEvents(mockBwGlitch, 'evening_ml', { promoBook: 'ALL', promoMode: 'lv_reload_150', pinBal: 4.99, books: ['pinnacle','betway'] });
+    ok('GlitchFilter_AndAutoQuarantine', resGlitch.evPlays.length === 0 && resGlitch.glitchFiltered.length === 1 && Boolean(resGlitch.newlyQuarantined['NHL|betway|h2h']));
+
+    // 14) Stale Market Filter (>10m lag)
+    const tNow = new Date();
+    const t12mAgo = new Date(tNow.getTime() - 12 * 60 * 1000).toISOString();
+    const t1mAgo  = new Date(tNow.getTime() -  1 * 60 * 1000).toISOString();
+    const mockStale = [{
+      id: 't4', commence_time: new Date(Date.now() + 7200000).toISOString(), _sportLabel: 'NHL', _isSoccer: false,
+      home_team: 'Dallas Stars', away_team: 'Toronto Maple Leafs',
+      bookmakers: [
+        { key: 'pinnacle',  markets: [{ key: 'h2h', last_update: tNow.toISOString(), outcomes: [{ name:'Toronto Maple Leafs', price:2.61 },{ name:'Dallas Stars', price:1.56 }] }] },
+        { key: 'leovegas',  markets: [{ key: 'h2h', last_update: t12mAgo, outcomes: [{ name:'Toronto Maple Leafs', price:2.90 },{ name:'Dallas Stars', price:1.50 }] }] },
+        { key: 'betvictor', markets: [{ key: 'h2h', last_update: t1mAgo,  outcomes: [{ name:'Toronto Maple Leafs', price:2.55 },{ name:'Dallas Stars', price:1.54 }] }] }
+      ]
+    }];
+    const resStale = analyzeEvents(mockStale, 'evening_ml', { promoBook: 'ALL', promoMode: 'lv_reload_150', pinBal: 4.99, books: ['pinnacle','leovegas','betvictor'] });
+    ok('StaleMarketFilter_LastUpdateLag', resStale.staleFiltered.length === 1 && !resStale.leanGames[0].markets.h2h.rows.leovegas && Boolean(resStale.leanGames[0].markets.h2h.rows.betvictor));
+
+    // 15) Partial 50% Second Chance Math
+    const sc50 = computeSecondChanceMetrics(2.40, 1.64, 100, 0.67, true, false, 0.50);
+    ok('PartialRefund50Pct_Math', Math.abs(sc50.qualPin - 125.91) < 0.05 && Math.abs(sc50.lockProfit - 14.09) < 0.05);
+
+    // 16) Multi-Market Lean Board & Gemini Copy
+    const mockMulti = [{
+      id: 't5', commence_time: new Date(Date.now() + 7200000).toISOString(), _sportLabel: 'NHL', _isSoccer: false,
+      home_team: 'New Jersey Devils', away_team: 'Detroit Red Wings',
+      bookmakers: [
+        { key: 'pinnacle', markets: [
+          { key: 'h2h', outcomes: [{ name:'Detroit Red Wings', price:2.60 },{ name:'New Jersey Devils', price:1.56 }] },
+          { key: 'spreads', outcomes: [{ name:'Detroit Red Wings', point:1.5, price:1.64 },{ name:'New Jersey Devils', point:-1.5, price:2.42 }] },
+          { key: 'totals', outcomes: [{ name:'Over', point:5.5, price:1.80 },{ name:'Under', point:5.5, price:2.09 }] }
+        ]},
+        { key: 'betvictor', markets: [
+          { key: 'h2h', outcomes: [{ name:'Detroit Red Wings', price:2.55 },{ name:'New Jersey Devils', price:1.50 }] },
+          { key: 'spreads', outcomes: [{ name:'Detroit Red Wings', point:1.5, price:1.60 },{ name:'New Jersey Devils', point:-1.5, price:2.30 }] },
+          { key: 'totals', outcomes: [{ name:'Over', point:5.5, price:1.78 },{ name:'Under', point:5.5, price:2.05 }] }
+        ]}
+      ]
+    }];
+    const cfgMulti = { promoBook: 'betvictor', promoMode: 'bv_3x20_20', pinBal: 4.99, pureHouseCash: 826.70, books: ['pinnacle','betvictor'], creditsLeft: 475, activeConfig: getDefaultStrategyConfig() };
+    const resMulti = analyzeEvents(mockMulti, 'evening_full', cfgMulti);
+    const copyMulti = buildGeminiCopyText({ timestamp: Date.now(), presetKey: 'evening_full', events: mockMulti, analysis: resMulti, isDemo: false }, cfgMulti);
+    ok('MultiMarket_LeanBoardAndCopy', copyMulti.indexOf('(ML)') !== -1 && copyMulti.indexOf('(.5 SPREAD)') !== -1 && copyMulti.indexOf('(.5 TOTAL)') !== -1);
+
+    // 17) v5.0 Config Schema Rejects Out-of-Bounds & Locked Core Tampering
+    const bad1 = validateStrategyConfig({ pin_alt_ah_vig_factor: 1.090 });
+    const bad2 = validateStrategyConfig({ min_minutes_to_start: 5 });
+    const bad3 = validateStrategyConfig({ MIN_CREDITS_LOCK: 10 });
+    ok('ConfigSchema_RejectOutOfBoundsAndLocked', !bad1.valid && !bad2.valid && !bad3.valid);
+
+    // 18) v5.0 Config Schema Cross-Field Invariant Check
+    const badCross = validateStrategyConfig({ hold_ceiling_watch_pct: 4.8, hold_ceiling_lh_pct: 3.5 });
+    const goodPatch = validateStrategyConfig({ pin_alt_ah_vig_factor: 1.028, hold_ceiling_watch_pct: 3.2 });
+    ok('ConfigSchema_CrossFieldAndValidPatch', !badCross.valid && goodPatch.valid && goodPatch.config.pin_alt_ah_vig_factor === 1.028);
+
+    // 19) v5.0 Shadow Mode Zero-Extra-Credit & State Isolation
+    const baseRun = Object.assign({}, cfgMulti, { challengerConfig: validateStrategyConfig({ config_version: 'chal-strict', hold_ceiling_watch_pct: 2.0 }, cfgMulti.activeConfig).config });
+    const sh = evaluateWithShadow(mockMulti, 'evening_full', baseRun);
+    ok('ShadowMode_IsolatedEvaluation', Boolean(sh.activeAnalysis) && Boolean(sh.shadowAnalysis) && sh.activeAnalysis.appliedConfig.hold_ceiling_watch_pct === 3.8 && sh.shadowAnalysis.appliedConfig.hold_ceiling_watch_pct === 2.0);
+
+    // 20) v5.0 Active Feed Quarantine Blocks Known Broken Feed Cleanly
+    const qRun = Object.assign({}, cfgMulti, { books: ['pinnacle','betway'], quarantinedFeeds: { 'NHL|betway|h2h': { untilMs: Date.now() + 60000, reason: 'impossible_neg_vig' } } });
+    const resQ = analyzeEvents(mockBwGlitch, 'evening_ml', qRun);
+    ok('ActiveQuarantine_BlocksFeed', resQ.quarantineBlocked.length === 1 && resQ.glitchFiltered.length === 0 && resQ.evPlays.length === 0);
+
+    // 21) v5.0 Weekly Audit JSON Export Validity
+    const auditStr = buildWeeklyAuditText(cfgMulti, { scans: [], anomalies: [], shadowDeltas: [] });
+    const jsonPart = auditStr.slice(auditStr.indexOf('{'));
+    const parsedAudit = JSON.parse(jsonPart);
+    ok('WeeklyAuditExport_ValidJson', parsedAudit.locked_floor === 120 && parsedAudit.active_config.pin_alt_ah_vig_factor === 1.031);
+
+    // 22) v5.0 Locked Core Constants Immutable
+    ok('LockedCore_FloorAndBookCap', MIN_CREDITS_LOCK === 120 && MAX_BOOKS_PER_CALL === 10);
+
+    // 23) v5.0.1 Apples-to-Apples Shadow Credit Attribution
+    const pAct = packFlaggedPlays(sh.activeAnalysis, 'active', 'evening_full', 9, 'S_TEST');
+    const pChal = packFlaggedPlays(sh.shadowAnalysis, 'challenger', 'evening_full', 9, 'S_TEST');
+    ok('ShadowCreditAttribution_ApplesToApples', pAct.every(r => r.scanId === 'S_TEST' && r.creditsUsed === 9) && pChal.every(r => r.scanId === 'S_TEST' && r.creditsUsed === 9));
+
+    return 'ALL ' + log.length + '/23 REGRESSION SELF-TESTS PASSED (0 API Credits Used)\n\n' + log.join('\n');
   }
 
   // =========================================================================
-  // 9. UI WIRING & HELPERS
+  // 11. UI WIRING & HELPERS
   // =========================================================================
   function escapeHtml(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1655,7 +2334,30 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2000);
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  async function copyToClipboard(txt, msg) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast(msg);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(msg);
+    }
+  }
+
+  function updateScanBtnLabel() {
+    const maxCr = getPresetMaxCredits(state.preset);
+    const btn = document.getElementById('scanBtn');
+    if (btn && !btn.disabled) {
+      btn.textContent = '⚡ Scan Live Odds (≤' + maxCr + ' cr)';
+    }
   }
 
   function updateHeader() {
@@ -1667,10 +2369,18 @@
       pill.textContent = 'Cr: ' + state.creditsLeft;
       pill.className = 'pill ' + (state.creditsLeft <= MIN_CREDITS_LOCK ? 'bad' : (state.creditsLeft <= 180 ? 'warn' : 'good'));
     }
+    const t2Mid = Math.round((Number(state.pureHouseCash) || 0) * 0.03);
     document.getElementById('fmtBtn').textContent = state.oddsFmt;
     document.getElementById('metaPromoBook').textContent = state.promoBook === 'ALL' ? 'ALL' : (BOOK_ABBR[state.promoBook] || state.promoBook);
-    document.getElementById('metaPromoMode').textContent = (PROMO_MODES[state.promoMode] || PROMO_MODES.lv_sc_250).label;
+    document.getElementById('metaPromoMode').textContent = (PROMO_MODES[state.promoMode] || PROMO_MODES.lv_sc_50pct_100).label;
     document.getElementById('metaPinBal').textContent = '$' + Number(state.pinBal).toFixed(2);
+    document.getElementById('metaTier2').textContent = '$' + t2Mid;
+    document.getElementById('metaPace').textContent = computeDailyPace(state.creditsLeft);
+    document.getElementById('metaSyncStatus').textContent = state.lastCloudSyncNote || 'Standalone';
+    document.getElementById('metaCfgVer').textContent = (state.activeConfig && state.activeConfig.config_version) || 'v5.0-def';
+    document.getElementById('metaShadowStatus').textContent = state.challengerConfig ? ('ON (' + (state.challengerConfig.config_version || 'chal') + ')') : 'Off';
+    document.getElementById('metaQuarantineCount').textContent = String(Object.keys(pruneQuarantines(state.quarantinedFeeds)).length);
+    updateScanBtnLabel();
   }
 
   function renderBookChips() {
@@ -1687,30 +2397,36 @@
       if (b.locked) inp.disabled = true;
       inp.addEventListener('change', () => {
         const chosen = Array.from(wrap.querySelectorAll('input:checked')).map(x => x.value);
-        document.getElementById('bookCapNote').textContent = chosen.length + '/10 bookmakers selected (' + (chosen.length <= 10 ? '1 credit/market ✓' : '⚠️ >10 DOUBLES CREDIT COST!') + ')';
+        document.getElementById('bookCapNote').textContent = chosen.length + '/' + MAX_BOOKS_PER_CALL + ' bookmakers selected (' + (chosen.length <= MAX_BOOKS_PER_CALL ? '1 credit/market ✓' : '⚠️ >10 BLOCKED!') + ')';
       });
       lbl.appendChild(inp);
       lbl.appendChild(document.createTextNode(' ' + b.abbr + ' — ' + b.label));
       wrap.appendChild(lbl);
     });
-    document.getElementById('bookCapNote').textContent = state.books.length + '/10 bookmakers selected (1 credit/market ✓)';
+    document.getElementById('bookCapNote').textContent = state.books.length + '/' + MAX_BOOKS_PER_CALL + ' bookmakers selected (1 credit/market ✓)';
   }
 
   function syncSetupInputs() {
     document.getElementById('apiKeyInput').value = state.apiKey || '';
+    document.getElementById('brainUrlInput').value = state.brainUrl || '';
+    document.getElementById('brainSecretInput').value = state.brainSecret || '';
     document.getElementById('promoBookSelect').value = state.promoBook;
     document.getElementById('promoModeSelect').value = state.promoMode;
     document.getElementById('pinBalInput').value = Number(state.pinBal).toFixed(2);
+    document.getElementById('houseCashInput').value = Number(state.pureHouseCash || 0).toFixed(2);
     document.getElementById('horizonInput').value = String(state.horizonHrs);
+    document.getElementById('challengerJsonInput').value = state.challengerConfig ? JSON.stringify(state.challengerConfig) : '';
     renderBookChips();
   }
 
-  // Wire events
+  // Event Listeners
   document.getElementById('setupBtn').addEventListener('click', () => {
     const d = document.getElementById('setupDrawer');
     d.classList.toggle('open');
     document.getElementById('setupBtn').classList.toggle('active', d.classList.contains('open'));
   });
+
+  document.getElementById('syncBtn').addEventListener('click', () => syncFromCloudBrain(false));
 
   document.getElementById('fmtBtn').addEventListener('click', () => {
     state.oddsFmt = state.oddsFmt === 'US' ? 'DEC' : 'US';
@@ -1720,26 +2436,59 @@
   });
 
   document.getElementById('saveSetupBtn').addEventListener('click', () => {
+    clearBanners();
     state.apiKey = document.getElementById('apiKeyInput').value.trim();
+    state.brainUrl = document.getElementById('brainUrlInput').value.trim();
+    state.brainSecret = document.getElementById('brainSecretInput').value.trim();
     state.promoBook = document.getElementById('promoBookSelect').value;
     state.promoMode = document.getElementById('promoModeSelect').value;
     state.pinBal = Math.max(0, Number(document.getElementById('pinBalInput').value) || 0);
-    state.horizonHrs = Number(document.getElementById('horizonInput').value) || 36;
+    state.pureHouseCash = Math.max(0, Number(document.getElementById('houseCashInput').value) || 0);
+    const newH = Number(document.getElementById('horizonInput').value) || 24;
+    if (newH !== state.horizonHrs) state.manualHorizonOverride = true;
+    state.horizonHrs = newH;
+
+    const chRaw = document.getElementById('challengerJsonInput').value.trim();
+    if (!chRaw) {
+      state.challengerConfig = null;
+    } else {
+      try {
+        const parsed = JSON.parse(chRaw);
+        const vCh = validateStrategyConfig(parsed, state.activeConfig);
+        if (!vCh.valid) {
+          showBanner('err', 'Rejected Challenger JSON: ' + vCh.errors.join('; '));
+          return;
+        }
+        state.challengerConfig = vCh.config;
+      } catch (e) {
+        showBanner('err', 'Malformed Challenger JSON: ' + e.message);
+        return;
+      }
+    }
+
     const chosen = Array.from(document.querySelectorAll('#bookChips input:checked')).map(x => x.value);
-    if (!chosen.includes('pinnacle')) chosen.unshift('pinnacle');
-    state.books = chosen;
+    state.books = sanitizeBooks(chosen);
     saveState();
     updateHeader();
     document.getElementById('setupDrawer').classList.remove('open');
     document.getElementById('setupBtn').classList.remove('active');
     if (lastScan) {
-      lastScan.analysis = analyzeEvents(lastScan.events, lastScan.presetKey, state);
+      const evRes = evaluateWithShadow(lastScan.events, lastScan.presetKey, state);
+      lastScan.analysis = evRes.activeAnalysis;
+      lastScan.shadow = evRes.shadowSummary;
       renderScan();
     }
-    toast('Settings saved!');
+    toast('v5.0 Settings saved!');
+    if (state.brainUrl) syncFromCloudBrain(true);
   });
 
   document.getElementById('checkCreditsBtn').addEventListener('click', checkCreditsZeroCost);
+  document.getElementById('clearQuarantineBtn').addEventListener('click', () => {
+    state.quarantinedFeeds = {};
+    saveState();
+    updateHeader();
+    toast('Feed quarantines cleared');
+  });
   document.getElementById('clearCacheBtn').addEventListener('click', () => {
     try { localStorage.removeItem(LS_CACHE); } catch (e) {}
     toast('15-min cache cleared');
@@ -1751,28 +2500,19 @@
       btn.classList.add('selected');
       state.preset = btn.getAttribute('data-preset');
       saveState();
+      updateScanBtnLabel();
     });
   });
 
   document.getElementById('scanBtn').addEventListener('click', () => runLiveScan(false));
   document.getElementById('forceBtn').addEventListener('click', () => runLiveScan(true));
   document.getElementById('demoBtn').addEventListener('click', runDemo);
-
-  document.getElementById('copyBtn').addEventListener('click', async () => {
+  document.getElementById('copyBtn').addEventListener('click', () => {
     const txt = buildGeminiCopyText();
-    if (!txt) return;
-    try {
-      await navigator.clipboard.writeText(txt);
-      toast('Copied v4.3 board for Gemini!');
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      toast('Copied v4.3 board for Gemini!');
-    }
+    if (txt) copyToClipboard(txt, 'Copied v5.0 board for Gemini!');
+  });
+  document.getElementById('auditCopyBtn').addEventListener('click', () => {
+    copyToClipboard(buildWeeklyAuditText(), 'Copied Weekly Audit for Gemini!');
   });
 
   document.getElementById('testBtn').addEventListener('click', () => {
@@ -1787,12 +2527,13 @@
     document.getElementById('testModal').classList.remove('open');
   });
 
-  // Init
+  // Init & Silent Startup Cloud Sync
   syncSetupInputs();
   updateHeader();
   document.querySelectorAll('#presetGrid .preset-btn').forEach(b => {
     b.classList.toggle('selected', b.getAttribute('data-preset') === state.preset);
   });
+  if (state.brainUrl) syncFromCloudBrain(true);
 })();
 </script>
 </body>
