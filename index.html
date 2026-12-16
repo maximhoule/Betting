@@ -1,566 +1,676 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#0b1120" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NB ODDS v5.1 — Universal Promo &amp; Sharp Scanner</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1220">
+<title>NB ODDS v5.2 — Sharp Promo & EV Scanner</title>
 <style>
   :root {
-    --bg: #0b1120;
-    --card: #111827;
-    --card2: #1e293b;
-    --border: #263349;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
+    --bg: #0b1220;
+    --card: #121c2e;
+    --card2: #172338;
+    --border: #24344f;
+    --text: #e6edf7;
+    --muted: #8fa3bf;
     --green: #10b981;
-    --green-bg: rgba(16, 185, 129, 0.14);
+    --green-bg: rgba(16,185,129,0.14);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.16);
     --amber: #f59e0b;
-    --amber-bg: rgba(245, 158, 11, 0.14);
+    --amber-bg: rgba(245,158,11,0.15);
     --red: #ef4444;
-    --red-bg: rgba(239, 68, 68, 0.14);
-    --blue: #38bdf8;
-    --blue-bg: rgba(56, 189, 248, 0.14);
-    --purple: #a78bfa;
-    --purple-bg: rgba(167, 139, 250, 0.15);
+    --red-bg: rgba(239,68,68,0.15);
+    --purple: #a855f7;
+    --purple-bg: rgba(168,85,247,0.15);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; padding: 0 0 92px 0;
+    margin: 0; padding: 0 0 88px 0;
     background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    font-size: 13px; line-height: 1.4;
+    font-size: 14px; line-height: 1.4;
   }
+  a { color: inherit; text-decoration: none; }
   .topbar {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(8px);
+    background: rgba(11,18,32,0.95); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 8px 10px;
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
-  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .brand { font-weight: 800; font-size: 14px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; }
-  .ver-pill { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.35); border-radius: 999px; font-size: 10px; padding: 1px 6px; font-weight: 700; }
-  .top-actions { display: flex; align-items: center; gap: 5px; }
+  .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .brand-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ver-badge {
+    background: linear-gradient(135deg,#10b981,#059669);
+    color: #04130d; font-weight: 800; font-size: 12px;
+    padding: 2px 7px; border-radius: 6px; letter-spacing: 0.3px;
+  }
+  .meta-line { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .icon-btn {
-    background: var(--card2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 5px 8px; font-size: 12px; font-weight: 600;
-    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 6px 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
   }
+  .icon-btn.ext { background: rgba(59,130,246,0.14); border-color: rgba(59,130,246,0.4); color: #93c5fd; }
   .icon-btn:active { transform: scale(0.97); }
-  .icon-btn.b365 { background: #14532d; border-color: #22c55e; color: #dcfce7; font-size: 11px; }
-  .meta-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 6px; margin-top: 6px; font-size: 11px; color: var(--muted);
-  }
-  .cr-pill { font-weight: 700; color: var(--green); }
-  .cr-pill.warn { color: var(--amber); }
-  .cr-pill.danger { color: var(--red); }
 
-  .wrap { max-width: 780px; margin: 0 auto; padding: 10px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 8px; text-align: center;
+  }
+  .kpi-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+  .kpi-val.ok { color: var(--green); }
+  .kpi-val.warn { color: var(--amber); }
+  .kpi-val.bad { color: var(--red); }
 
   .panel {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px; margin-bottom: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
   }
-  .panel-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+  .panel-title {
+    font-size: 11px; font-weight: 800; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
-    background: var(--card2); color: var(--muted); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
-    user-select: none;
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .chip.active { background: var(--blue-bg); color: var(--blue); border-color: rgba(56,189,248,0.55); }
-  .chip.active-green { background: var(--green-bg); color: var(--green); border-color: rgba(16,185,129,0.55); }
-  .chip.active-purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(167,139,250,0.55); }
+  .chip.active-green { background: var(--green-bg); border-color: var(--green); color: #6ee7b7; }
+  .chip.active-blue { background: var(--blue-bg); border-color: var(--blue); color: #93c5fd; }
+  .chip.active-purple { background: var(--purple-bg); border-color: var(--purple); color: #d8b4fe; }
+  .chip.locked { opacity: 0.85; cursor: default; }
 
-  .promo-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px;
-  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
   .field { display: flex; flex-direction: column; gap: 3px; }
-  .field label { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .field label { font-size: 11px; color: var(--muted); font-weight: 600; }
   .field input, .field select {
-    background: #0f172a; color: var(--text); border: 1px solid var(--border);
-    border-radius: 7px; padding: 6px 7px; font-size: 12px; font-weight: 600; width: 100%;
+    background: #0b1322; border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 7px 9px; font-size: 13px; font-weight: 700; width: 100%;
   }
   .field input:focus, .field select:focus { outline: none; border-color: var(--blue); }
 
-  .preset-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .preset-btn {
-    background: var(--card2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 9px; padding: 8px 8px; text-align: left; cursor: pointer;
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 9px 10px; text-align: left; cursor: pointer;
+    display: flex; flex-direction: column; gap: 2px;
   }
   .preset-btn.active { background: var(--green-bg); border-color: var(--green); }
-  .preset-name { font-weight: 700; font-size: 12px; display: block; }
-  .preset-sub { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
+  .preset-name { font-size: 12px; font-weight: 800; }
+  .preset-sub { font-size: 10px; color: var(--muted); }
 
-  .action-row { display: flex; gap: 6px; margin-top: 8px; }
-  .scan-btn {
-    flex: 1; background: linear-gradient(135deg, #059669, #10b981); color: #022c22;
-    border: none; border-radius: 10px; padding: 11px 12px; font-weight: 800; font-size: 13px;
-    cursor: pointer;
+  .action-row { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-top: 8px; }
+  .btn-primary {
+    background: linear-gradient(135deg,#10b981,#059669); color: #04130d;
+    border: none; border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 900;
+    cursor: pointer; text-align: center;
   }
-  .scan-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .demo-btn {
-    background: var(--card2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 11px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sec {
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 10px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .btn-blue {
+    background: linear-gradient(135deg,#3b82f6,#2563eb); color: #fff;
+    border: none; border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
 
   .banner {
-    border-radius: 9px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; font-weight: 600;
-    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700;
+    border: 1px solid transparent; display: flex; flex-direction: column; gap: 3px;
   }
-  .banner.info { background: var(--blue-bg); border: 1px solid rgba(56,189,248,0.4); color: #bae6fd; }
-  .banner.warn { background: var(--amber-bg); border: 1px solid rgba(245,158,11,0.4); color: #fde68a; }
-  .banner.danger { background: var(--red-bg); border: 1px solid rgba(239,68,68,0.4); color: #fecaca; }
+  .banner.red { background: var(--red-bg); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  .banner.amber { background: var(--amber-bg); border-color: rgba(245,158,11,0.45); color: #fcd34d; }
+  .banner.green { background: var(--green-bg); border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+  .banner.blue { background: var(--blue-bg); border-color: rgba(59,130,246,0.45); color: #93c5fd; }
 
-  .sec { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
+  .sec { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
   .sec-hdr {
-    background: #162033; padding: 8px 10px; font-weight: 800; font-size: 11.5px;
-    display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border);
+    background: var(--card2); padding: 8px 12px; border-bottom: 1px solid var(--border);
+    font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; align-items: center;
   }
   .sec-body { padding: 8px; display: flex; flex-direction: column; gap: 7px; }
-  .empty { color: var(--muted); font-size: 12px; padding: 6px 4px; text-align: center; }
-
   .play-card {
-    background: #0f172a; border: 1px solid var(--border); border-radius: 9px; padding: 8px 9px;
+    background: #0d1626; border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 6px;
   }
-  .play-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
-  .play-title { font-weight: 700; font-size: 12.5px; color: var(--text); }
+  .play-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .play-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
   .play-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .play-metrics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .play-metrics { display: flex; flex-wrap: wrap; gap: 5px; }
   .badge {
-    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
-    background: var(--card2); color: var(--text); border: 1px solid var(--border); white-space: nowrap;
+    font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px;
+    background: #1a2740; color: #cbd5e1; white-space: nowrap;
   }
-  .badge.green { background: var(--green-bg); color: var(--green); border-color: rgba(16,185,129,0.4); }
-  .badge.amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245,158,11,0.4); }
-  .badge.red { background: var(--red-bg); color: var(--red); border-color: rgba(239,68,68,0.4); }
-  .badge.blue { background: var(--blue-bg); color: var(--blue); border-color: rgba(56,189,248,0.4); }
-  .badge.purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(167,139,250,0.4); }
+  .badge.green { background: var(--green-bg); color: #6ee7b7; }
+  .badge.blue { background: var(--blue-bg); color: #93c5fd; }
+  .badge.amber { background: var(--amber-bg); color: #fcd34d; }
+  .badge.red { background: var(--red-bg); color: #fca5a5; }
+  .badge.purple { background: var(--purple-bg); color: #d8b4fe; }
+  .empty { padding: 10px 8px; font-size: 12px; color: var(--muted); text-align: center; }
 
   .lean-game {
-    background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px;
+    background: #0d1626; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
   }
-  .lean-hdr { font-weight: 700; font-size: 12px; display: flex; justify-content: space-between; color: #e2e8f0; margin-bottom: 4px; }
-  .lean-line { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; overflow-x: auto; white-space: nowrap; }
-  .lean-line b { color: var(--text); }
-  .best-px { color: var(--green); font-weight: 700; }
+  .lean-hdr { font-size: 12px; font-weight: 800; color: #e2e8f0; margin-bottom: 5px; }
+  .lean-mkt { margin-top: 5px; }
+  .lean-mkt-lbl { font-size: 10px; font-weight: 800; color: #93c5fd; text-transform: uppercase; margin-bottom: 3px; }
+  .lean-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .lean-tbl th, .lean-tbl td { padding: 3px 5px; border-bottom: 1px solid #1d2b44; text-align: right; }
+  .lean-tbl th:first-child, .lean-tbl td:first-child { text-align: left; font-weight: 700; color: var(--muted); }
+  .lean-tbl tr.pin-row td { color: #fde68a; font-weight: 800; }
 
-  .sticky-footer {
+  .dock {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-    background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(8px);
-    border-top: 1px solid var(--border); padding: 8px 10px;
-    display: flex; gap: 6px; justify-content: center;
+    background: rgba(11,18,32,0.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border); padding: 8px 12px;
+    display: flex; justify-content: center; gap: 8px;
   }
-  .copy-btn {
-    flex: 1; max-width: 520px; background: #2563eb; color: #fff; border: none;
-    border-radius: 10px; padding: 11px 12px; font-weight: 800; font-size: 13px; cursor: pointer;
-  }
-  .copy-btn:active { transform: scale(0.98); }
+  .dock-inner { width: 100%; max-width: 760px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 
-  .modal-backdrop {
-    position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 23, 0.8);
-    display: none; align-items: center; justify-content: center; padding: 12px;
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2,6,18,0.82); z-index: 60;
+    display: none; align-items: flex-end; justify-content: center; padding: 10px;
   }
-  .modal-backdrop.open { display: flex; }
+  @media (min-width: 600px) { .modal-bg { align-items: center; } }
+  .modal-bg.open { display: flex; }
   .modal {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; padding: 14px;
+    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .modal-hdr h3 { margin: 0; font-size: 14px; }
-  .setup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .setup-full { grid-column: 1 / -1; }
-  .test-item { font-size: 11.5px; padding: 4px 6px; border-radius: 6px; margin-bottom: 3px; font-family: ui-monospace, monospace; }
-  .test-item.pass { background: var(--green-bg); color: #a7f3d0; }
-  .test-item.fail { background: var(--red-bg); color: #fecaca; }
-
+  .modal-hdr { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 15px; }
+  .close-btn {
+    background: var(--card2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 5px 10px; font-weight: 800; cursor: pointer;
+  }
+  .test-item { font-size: 12px; padding: 5px 8px; border-radius: 7px; background: #0d1626; display: flex; justify-content: space-between; gap: 8px; }
+  .test-pass { color: #6ee7b7; font-weight: 800; }
+  .test-fail { color: #fca5a5; font-weight: 800; }
   .toast {
-    position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
-    background: #10b981; color: #022c22; font-weight: 800; font-size: 12px;
-    padding: 8px 14px; border-radius: 999px; z-index: 70; display: none;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+    background: #10b981; color: #04130d; font-weight: 900; font-size: 12px;
+    padding: 8px 14px; border-radius: 999px; z-index: 80; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease;
   }
-  .toast.show { display: block; }
+  .toast.show { opacity: 1; }
   .hidden { display: none !important; }
-  .small-link { background: none; border: none; color: var(--blue); font-size: 11px; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
+  .small-note { font-size: 11px; color: var(--muted); }
+  .calc-out { background: #0b1322; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 5px; }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="top-row">
-    <div class="brand">
-      NB ODDS <span class="ver-pill">v5.1</span>
+  <div class="brand">
+    <div class="brand-row">
+      <span class="ver-badge">NB ODDS v5.2</span>
+      <span id="hdrMode" style="font-size:12px;font-weight:800;color:#e2e8f0;">Ready</span>
     </div>
-    <div class="top-actions">
-      <a class="icon-btn b365" href="https://www.crazyninjaodds.com/site/tools/free-bet-converter.aspx" target="_blank" rel="noopener">bet365 ↗</a>
-      <button class="icon-btn" id="btnFmt" title="Toggle American / Decimal">US</button>
-      <button class="icon-btn" id="btnTests" title="Run 0-Credit Self-Tests">🧪</button>
-      <button class="icon-btn" id="btnSetup" title="API Key &amp; Balances">🔑</button>
-    </div>
+    <div class="meta-line" id="hdrMeta">AST • 0 cr used this session</div>
   </div>
-  <div class="meta-bar">
-    <span id="lblStatus">Ready • Standalone (0 Backend Cost)</span>
-    <span id="lblCredits" class="cr-pill">Cr: -- (--/d)</span>
+  <div class="top-actions">
+    <a class="icon-btn ext" href="https://www.smartstake.app/explore" target="_blank" rel="noopener noreferrer" title="Open SmartStake Explore ($0/mo — DAZN Bet & bet365)">📊 SmartStake</a>
+    <button class="icon-btn" id="btnCalc" title="Manual DAZN / bet365 / Boost Hedge Calculator">🧮</button>
+    <button class="icon-btn" id="btnTests" title="Run 26-Point 0-Credit Self-Tests">🧪</button>
+    <button class="icon-btn" id="btnSetup" title="Setup, API Key & Books">🔑</button>
   </div>
 </div>
 
 <div class="wrap">
-  <div id="banners"></div>
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-lbl">PinBal</div>
+      <div class="kpi-val" id="kpiPin">$39.85</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">House / T2</div>
+      <div class="kpi-val" id="kpiHouse">$836 / $25</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Credits</div>
+      <div class="kpi-val ok" id="kpiCr">--</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Daily Pace</div>
+      <div class="kpi-val" id="kpiPace">--/d</div>
+    </div>
+  </div>
 
-  <!-- QUICK PROMO & BOOK BAR (NO NEED TO OPEN SETUP TO SWITCH PROMOS!) -->
+  <!-- 1. ACTIVE PROMO & BOOK -->
   <div class="panel">
     <div class="panel-title">
-      <span>1. Active Promo &amp; Book (Any Offer — Fully Custom)</span>
-      <span id="lblBalances" style="color:var(--blue);font-weight:700;">Pin: $101.33 • House: $763.89</span>
+      <span>1. Active Promo & Book</span>
+      <span id="promoSummaryTag" style="color:#6ee7b7;"></span>
+    </div>
+    <div class="chip-row" id="promoTypeChips">
+      <button class="chip" data-mode="dazn_500">DAZN $500 No Sweat</button>
+      <button class="chip" data-mode="sc">No Sweat / 2nd Chance</button>
+      <button class="chip" data-mode="lh">Low-Hold / Rollover</button>
+      <button class="chip" data-mode="fb">Single Free Bet (SNR)</button>
+      <button class="chip" data-mode="std">Standard / Parlay +EV</button>
     </div>
 
-    <div class="chips" id="promoModeChips">
-      <div class="chip" data-mode="lh">Low-Hold / Rollover</div>
-      <div class="chip" data-mode="sc">No Sweat / 2nd Chance</div>
-      <div class="chip" data-mode="fb2">2-Leg Free Bet</div>
-      <div class="chip" data-mode="fb1">Single Free Bet / Credit</div>
-    </div>
+    <div class="chip-row" id="promoBookChips" style="margin-top:7px;"></div>
 
-    <div class="chips" id="promoBookChips" style="margin-top:6px;">
-      <div class="chip" data-pbook="ALL">All Books</div>
-      <div class="chip" data-pbook="betvictor">BV</div>
-      <div class="chip" data-pbook="leovegas">LV</div>
-      <div class="chip" data-pbook="betway">BW</div>
-      <div class="chip" data-pbook="bwin">BWIN</div>
-      <div class="chip" data-pbook="sport888">888</div>
-    </div>
-
-    <div class="promo-grid" id="promoParamsGrid">
-      <div class="field">
-        <label id="lblParamStake">Bet / Token Stake ($)</label>
-        <input type="number" id="inPromoStake" step="1" min="1" value="50" />
+    <div class="grid-4" id="promoParamGrid">
+      <div class="field" id="wrapStake">
+        <label id="lblStake">Cash Stake ($)</label>
+        <input type="number" id="inStake" step="1" min="1">
       </div>
-      <div class="field" id="wrapParamMinOdds">
+      <div class="field" id="wrapMinDec">
         <label>Min Odds (Dec)</label>
-        <input type="number" id="inPromoMinDec" step="0.05" min="1.20" max="5.00" value="1.75" />
+        <input type="number" id="inMinDec" step="0.05" min="1.05">
       </div>
-      <div class="field" id="wrapParamBonus">
-        <label id="lblParamBonus">Expected Bonus ($)</label>
-        <input type="number" id="inPromoBonus" step="1" min="0" value="35" />
+      <div class="field" id="wrapRefundPct">
+        <label>Refund % (50/100)</label>
+        <input type="number" id="inRefundPct" step="5" min="10" max="100">
       </div>
-      <div class="field hidden" id="wrapParamRefund">
-        <label>Refund % (50 or 100)</label>
-        <input type="number" id="inPromoRefundPct" step="5" min="10" max="100" value="100" />
-      </div>
-      <div class="field hidden" id="wrapParamConv">
-        <label>FB Conv % (est)</label>
-        <input type="number" id="inPromoConvPct" step="1" min="50" max="85" value="68" />
-      </div>
-      <div class="field hidden" id="wrapParamStagger">
-        <label>Min Gap Between Legs (h)</label>
-        <input type="number" id="inPromoStaggerHrs" step="0.5" min="2" max="12" value="3" />
+      <div class="field" id="wrapFbConv">
+        <label id="lblFbConv">FB Conv % (est)</label>
+        <input type="number" id="inFbConv" step="1" min="40" max="90">
       </div>
     </div>
   </div>
 
-  <!-- PRESETS & SCAN CONTROLS -->
+  <!-- 2. CREDIT-SMART SCAN WINDOW -->
   <div class="panel">
     <div class="panel-title">
-      <span>2. Credit-Smart Scan Window (0-Cr /events Pre-Check)</span>
-      <span id="lblCacheInfo" style="color:var(--muted);">15m cache ON</span>
+      <span>2. Credit-Smart Scan Window</span>
+      <span id="horizonLabel" style="color:#93c5fd;">Horizon: 24h</span>
     </div>
-    <div class="preset-row" id="presetGrid">
+    <div class="preset-grid" id="presetGrid">
       <button class="preset-btn" data-preset="quick_ml">
         <span class="preset-name">⚡ Quick ML (Default)</span>
-        <span class="preset-sub">NFL/NBA/NHL/EPL ML • ≤4 cr</span>
-      </button>
-      <button class="preset-btn" data-preset="soccer">
-        <span class="preset-name">☀️ Afternoon Soccer</span>
-        <span class="preset-sub">EPL/UCL/Big5 1X2 + Syn +0.5 • 1-5 cr</span>
-      </button>
-      <button class="preset-btn" data-preset="totals">
-        <span class="preset-name">🎯 Low-Hold .5 Totals</span>
-        <span class="preset-sub">NFL/NBA/NHL .5 Totals • ≤3 cr</span>
+        <span class="preset-sub">NBA, NHL, NFL, MLB • h2h only • ≤4 cr</span>
       </button>
       <button class="preset-btn" data-preset="evening_full">
         <span class="preset-name">⚖️ Evening Full (3-Mkt)</span>
-        <span class="preset-sub">NFL/NBA/NHL ML+.5Spd+.5Tot • ≤9 cr</span>
+        <span class="preset-sub">ML + .5 Spreads + .5 Totals • ≤12 cr</span>
       </button>
-      <button class="preset-btn" data-preset="next_up" style="grid-column:1 / -1;">
-        <span class="preset-name">🚀 Next-Up Pulse (Ultra Cheap)</span>
-        <span class="preset-sub">Next 8 upcoming games across all Tier-A sports (ML only) • 1 cr flat</span>
+      <button class="preset-btn" data-preset="totals_only">
+        <span class="preset-name">🎯 Low-Hold Totals (.5)</span>
+        <span class="preset-sub">NBA, NHL, NFL, MLB • totals only • ≤4 cr</span>
       </button>
+      <button class="preset-btn" data-preset="afternoon_soccer">
+        <span class="preset-name">☀️ Afternoon Soccer</span>
+        <span class="preset-sub">EPL/UCL/UEL/Big 5 • 1X2 Dutch + Est +0.5 AH</span>
+      </button>
+    </div>
+
+    <div id="reserveLockBox" class="banner red hidden" style="margin-top:8px;">
+      <div>🔒 Engine 3 Reserve Lock Active (≤ 120 credits left). Live scans paused to protect your NHL robot.</div>
+      <label style="display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;margin-top:3px;">
+        <input type="checkbox" id="chkUnlockOnce"> Manually unlock 1 scan (I accept Engine 3 risk)
+      </label>
     </div>
 
     <div class="action-row">
-      <button class="scan-btn" id="btnScan">⚡ Scan Live Odds (≤4 cr)</button>
-      <button class="demo-btn" id="btnDemo">👁️ Demo (0 cr)</button>
+      <button class="btn-primary" id="btnScan">⚡ Scan Live Odds</button>
+      <button class="btn-sec" id="btnForce" title="Bypass 15-min cache">↻ Force</button>
+      <button class="btn-sec" id="btnDemo" title="0-credit realistic demo">👁️ Demo</button>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px;color:var(--muted);">
-      <span id="lblActiveBooks">Books: PIN, BV, LV, BW, BWIN, 888 (6/10)</span>
-      <button class="small-link hidden" id="btnForceRefresh">↻ Force Fresh Scan</button>
-    </div>
+    <div class="small-note" id="cacheNote" style="margin-top:6px;">Uses 0-credit /events pre-check + 15-min local cache • Hard cap ≤10 books (1 region billing).</div>
   </div>
 
-  <!-- RESULTS CONTAINER -->
-  <div id="resultsRoot">
+  <!-- BANNERS -->
+  <div id="bannerArea" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+  <!-- RESULTS -->
+  <div id="resultsArea" style="display:flex;flex-direction:column;gap:10px;">
     <div class="panel" style="text-align:center;color:var(--muted);padding:18px 12px;">
-      Pick your <b>Promo Mode</b> + <b>Book</b> above, then tap <b>⚡ Scan Live Odds</b> (or tap <b>👁️ Demo</b> for a 0-credit preview).
+      Tap <strong>⚡ Scan Live Odds</strong> above, or tap <strong>👁️ Demo</strong> (0 cr) to preview all v5.2 guards, or open <strong>📊 SmartStake</strong> + <strong>🧮</strong> for live DAZN Bet &amp; bet365 lines.
     </div>
   </div>
 </div>
 
-<!-- STICKY COPY FOOTER -->
-<div class="sticky-footer">
-  <button class="copy-btn" id="btnCopy">📋 Copy Optimal + Lean Board for Gemini</button>
+<!-- STICKY BOTTOM DOCK -->
+<div class="dock">
+  <div class="dock-inner">
+    <button class="btn-blue" id="btnCopyGemini">📋 Copy Optimal + Lean Board for Gemini</button>
+    <button class="btn-sec" id="btnOddsFmt">US</button>
+  </div>
 </div>
 
 <!-- SETUP MODAL -->
-<div class="modal-backdrop" id="modalSetup">
+<div class="modal-bg" id="modalSetup">
   <div class="modal">
     <div class="modal-hdr">
-      <h3>🔑 Setup — API Key, Balances &amp; Books</h3>
-      <button class="icon-btn" id="btnCloseSetup">✕</button>
+      <span>🔑 NB ODDS v5.2 Setup</span>
+      <button class="close-btn" data-close="modalSetup">✕</button>
     </div>
-    <div class="setup-grid">
-      <div class="field setup-full">
-        <label>The Odds API v4 Key (Stored Locally on Phone Only)</label>
-        <input type="password" id="inApiKey" placeholder="Paste API key..." autocomplete="off" />
+    <div class="field">
+      <label>The Odds API v4 Key (500 Free Credits / Mo)</label>
+      <div style="display:flex;gap:6px;">
+        <input type="password" id="setApiKey" placeholder="Paste API key">
+        <button class="btn-sec" id="btnToggleKey" style="padding:6px 10px;">Show</button>
+        <button class="btn-sec" id="btnCheckCr" style="padding:6px 10px;">0cr Check</button>
       </div>
+    </div>
+    <div class="grid-3">
       <div class="field">
-        <label>Live Pinnacle Cash ($)</label>
-        <input type="number" id="inPinBal" step="0.01" min="0" value="101.33" />
+        <label>PinBal (Live Pinnacle $)</label>
+        <input type="number" id="setPinBal" step="0.01" min="0">
       </div>
       <div class="field">
         <label>Pure House Cash ($)</label>
-        <input type="number" id="inPureHouse" step="0.01" min="0" value="763.89" />
+        <input type="number" id="setPureHouse" step="0.01" min="0">
       </div>
       <div class="field">
-        <label>Lookahead Horizon (Hours)</label>
-        <select id="inHorizon">
+        <label>Lookahead Horizon</label>
+        <select id="setHorizon">
           <option value="12">12 Hours</option>
-          <option value="24" selected>24 Hours</option>
+          <option value="24">24 Hours</option>
           <option value="48">48 Hours</option>
           <option value="72">72 Hours</option>
         </select>
       </div>
-      <div class="field">
-        <label>Engine 3 Credit Reserve Lock</label>
-        <input type="number" id="inReserveLock" value="120" disabled />
+    </div>
+
+    <div>
+      <div class="panel-title" style="margin-bottom:5px;">
+        <span>Bookmakers (Hard Cap ≤ 10 = 1-Region Billing)</span>
+        <span id="bookCountLbl" style="color:#6ee7b7;">6 / 10</span>
       </div>
-      <div class="field setup-full">
-        <label>Active Books in API Call (Max 10 = 1 Region = 0 Extra Credits)</label>
-        <div class="chips" id="setupBookToggles" style="margin-top:4px;"></div>
+      <div class="chip-row" id="setupBookChips"></div>
+      <div class="small-note" style="margin-top:5px;">
+        <strong>v5.2 Fix:</strong> Bwin uses live <code>bwin_de</code> key. DAZN Bet &amp; bet365 are not on free Odds API — use top <strong>📊 SmartStake</strong> ($0/mo) + <strong>🧮</strong> calculator. SIA is optional (ON/paid-tier test).
       </div>
     </div>
-    <div style="display:flex;gap:6px;margin-top:12px;">
-      <button class="scan-btn" id="btnSaveSetup" style="padding:9px;">💾 Save Settings</button>
-      <button class="demo-btn" id="btnCheckCredits" style="padding:9px;">🔍 Check Credits (0 cr)</button>
-    </div>
-    <div style="margin-top:8px;font-size:11px;color:var(--muted);">
-      Note: Canadian <b>bet365</b> &amp; <b>DAZN Bet</b> are not in The Odds API free tier. Use the top-right <b>bet365 ↗</b> shortcut or paste live slip odds directly in Gemini chat.
+
+    <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;">
+      <a class="icon-btn ext" href="https://www.crazyninjaodds.com/site/tools/free-bet-converter.aspx" target="_blank" rel="noopener noreferrer">🥷 Crazy Ninja Odds (bet365)</a>
+      <button class="btn-primary" id="btnSaveSetup" style="padding:9px 18px;">Save Settings</button>
     </div>
   </div>
 </div>
 
-<!-- SELF-TEST MODAL -->
-<div class="modal-backdrop" id="modalTests">
+<!-- MANUAL HEDGE & BOOST CALCULATOR MODAL (FOR DAZN BET & BET365) -->
+<div class="modal-bg" id="modalCalc">
   <div class="modal">
     <div class="modal-hdr">
-      <h3>🧪 Built-In 0-Credit Self-Test Suite</h3>
-      <button class="icon-btn" id="btnCloseTests">✕</button>
+      <span>🧮 Manual Hedge &amp; Boost Calc (DAZN / bet365)</span>
+      <button class="close-btn" data-close="modalCalc">✕</button>
     </div>
-    <div id="testSummary" style="font-weight:800;margin-bottom:8px;"></div>
-    <div id="testList"></div>
+    <div class="small-note">Grab live DAZN Bet / bet365 + Pinnacle prices from <strong>📊 SmartStake Explore</strong> ($0/mo) and calculate exact penny hedges or boost EV here.</div>
+    <div class="chip-row" id="calcModeChips">
+      <button class="chip active-green" data-cmode="ns">No Sweat / 2nd Chance</button>
+      <button class="chip" data-cmode="lh">Low-Hold / Rollover</button>
+      <button class="chip" data-cmode="fb">Free Bet (SNR)</button>
+      <button class="chip" data-cmode="boost">Profit Boost EV</button>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label id="cLblSoft">Soft Book Odds (US or Dec, e.g. +200 or 3.00)</label>
+        <input type="text" id="cSoftOdds" value="+200">
+      </div>
+      <div class="field">
+        <label id="cLblPinOpp">Pinnacle Opposing Odds (e.g. -225)</label>
+        <input type="text" id="cPinOpp" value="-225">
+      </div>
+      <div class="field">
+        <label id="cLblStake">Stake ($) or FB Size ($)</label>
+        <input type="number" id="cStake" value="500" step="1">
+      </div>
+      <div class="field">
+        <label id="cLblExtra">Refund % / Boost % / Pin Same Side</label>
+        <input type="text" id="cExtra" value="100">
+      </div>
+    </div>
+    <div class="grid-2" id="calcRowExtra2">
+      <div class="field">
+        <label>Est FB Conversion % (for No Sweat)</label>
+        <input type="number" id="cFbConv" value="69" step="1">
+      </div>
+      <div class="field">
+        <label>Pinnacle Same-Side Odds (optional for EV)</label>
+        <input type="text" id="cPinSame" value="+205">
+      </div>
+    </div>
+    <div class="calc-out" id="calcOutput">Enter odds above to calculate.</div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- SELF-TESTS MODAL -->
+<div class="modal-bg" id="modalTests">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span>🧪 v5.2 Deterministic Self-Audit (0 Credits)</span>
+      <button class="close-btn" data-close="modalTests">✕</button>
+    </div>
+    <div id="testSummary" class="banner green">Running...</div>
+    <div id="testList" style="display:flex;flex-direction:column;gap:5px;"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
 
 <script>
-(function() {
+(() => {
   'use strict';
 
   // =========================================================================
-  // 1. CONSTANTS, BOOKS, LEAGUES & PRESETS
+  // 1. CONSTANTS, ROSTER & ENGINE CONFIG
   // =========================================================================
-  const VERSION = '5.1';
+  const VERSION = '5.2';
+  const LS_KEY = 'nb_odds_v52_state';
+  const LS_CACHE = 'nb_odds_v52_cache';
+  const LEGACY_KEYS = ['nb_odds_v51_state','nb_odds_v501_state','nb_odds_v50_state','nb_odds_v44_state','nb_odds_v43_state','nb_odds_v42_state','nb_odds_v41_state'];
   const MIN_CREDITS_LOCK = 120;
-  const MIN_MINS_TO_START = 15;
-  const STALE_LAG_MS = 10 * 60 * 1000;
   const CACHE_TTL_MS = 15 * 60 * 1000;
-  const QUARANTINE_TTL_MS = 24 * 60 * 60 * 1000;
-  const SYN_PIN_AH_VIG = 1.031; // Calibrated to live Pinnacle soccer +0.5 AH margin
+  const MAX_BOOKS = 10;
+  const PIN_ALT_AH_VIG_FACTOR = 1.031; // Calibrated to live Pinnacle alt +0.5 AH margin (~3.1%-3.3%)
+  const MAX_STALE_MIN = 10;
 
   const BOOK_CATALOG = [
-    { key: 'pinnacle',  abbr: 'PIN',  name: 'Pinnacle (Sharp)', pinned: true },
-    { key: 'betvictor', abbr: 'BV',   name: 'BetVictor' },
-    { key: 'leovegas',  abbr: 'LV',   name: 'LeoVegas' },
-    { key: 'betway',    abbr: 'BW',   name: 'Betway' },
-    { key: 'bwin',      abbr: 'BWIN', name: 'Bwin' },
-    { key: 'sport888',  abbr: '888',  name: '888sport' }
+    { key: 'pinnacle',                abbr: 'PIN',  name: 'Pinnacle (Sharp)',   locked: true,  defaultOn: true  },
+    { key: 'leovegas',                abbr: 'LV',   name: 'LeoVegas',           locked: false, defaultOn: true  },
+    { key: 'betvictor',               abbr: 'BV',   name: 'BetVictor',          locked: false, defaultOn: true  },
+    { key: 'betway',                  abbr: 'BW',   name: 'Betway',             locked: false, defaultOn: true  },
+    { key: 'bwin_de',                 abbr: 'BWIN', name: 'Bwin (DE live)',     locked: false, defaultOn: true  },
+    { key: 'sport888',                abbr: '888',  name: '888sport',           locked: false, defaultOn: true  },
+    { key: 'sportsinteraction_ca_on', abbr: 'SIA',  name: 'SIA (ON/Paid?)',     locked: false, defaultOn: false },
+    { key: 'unibet_eu',               abbr: 'UNI',  name: 'Unibet (Kambi ref)', locked: false, defaultOn: false },
+    { key: 'betonlineag',             abbr: 'BOL',  name: 'BetOnline (Ref)',    locked: false, defaultOn: false }
   ];
-  const BOOK_MAP = {};
-  BOOK_CATALOG.forEach(b => { BOOK_MAP[b.key] = b; });
-
-  const TIER_A_LEAGUES = {
-    americanfootball_nfl:    { abbr: 'NFL', soccer: false },
-    basketball_nba:          { abbr: 'NBA', soccer: false },
-    icehockey_nhl:           { abbr: 'NHL', soccer: false },
-    baseball_mlb:            { abbr: 'MLB', soccer: false },
-    soccer_epl:              { abbr: 'EPL', soccer: true  },
-    soccer_uefa_champs_league:{ abbr: 'UCL', soccer: true },
-    soccer_uefa_europa_league:{ abbr: 'UEL', soccer: true },
-    soccer_spain_la_liga:    { abbr: 'LAL', soccer: true  },
-    soccer_germany_bundesliga:{ abbr: 'BUN', soccer: true },
-    soccer_italy_serie_a:    { abbr: 'SER', soccer: true  }
-  };
+  const BOOK_MAP = Object.fromEntries(BOOK_CATALOG.map(b => [b.key, b]));
 
   const PRESETS = {
     quick_ml: {
       label: '⚡ Quick ML (Default)',
-      sports: ['americanfootball_nfl', 'basketball_nba', 'icehockey_nhl', 'baseball_mlb', 'soccer_epl'],
       markets: ['h2h'],
-      maxCr: 4
-    },
-    soccer: {
-      label: '☀️ Afternoon Soccer',
-      sports: ['soccer_epl', 'soccer_uefa_champs_league', 'soccer_uefa_europa_league', 'soccer_spain_la_liga', 'soccer_germany_bundesliga', 'soccer_italy_serie_a'],
-      markets: ['h2h'],
-      maxCr: 6
-    },
-    totals: {
-      label: '🎯 Low-Hold .5 Totals',
-      sports: ['americanfootball_nfl', 'basketball_nba', 'icehockey_nhl', 'baseball_mlb'],
-      markets: ['totals'],
-      maxCr: 3
+      sports: [
+        { key: 'basketball_nba',     label: 'NBA', isSoccer: false },
+        { key: 'icehockey_nhl',      label: 'NHL', isSoccer: false },
+        { key: 'americanfootball_nfl', label: 'NFL', isSoccer: false },
+        { key: 'baseball_mlb',       label: 'MLB', isSoccer: false }
+      ]
     },
     evening_full: {
       label: '⚖️ Evening Full (ML+.5Spd+.5Tot)',
-      sports: ['americanfootball_nfl', 'basketball_nba', 'icehockey_nhl', 'baseball_mlb'],
       markets: ['h2h', 'spreads', 'totals'],
-      maxCr: 9
+      sports: [
+        { key: 'basketball_nba',     label: 'NBA', isSoccer: false },
+        { key: 'icehockey_nhl',      label: 'NHL', isSoccer: false },
+        { key: 'americanfootball_nfl', label: 'NFL', isSoccer: false },
+        { key: 'baseball_mlb',       label: 'MLB', isSoccer: false }
+      ]
     },
-    next_up: {
-      label: '🚀 Next-Up Pulse (1 cr)',
-      sports: ['upcoming'],
+    totals_only: {
+      label: '🎯 Low-Hold Totals (.5)',
+      markets: ['totals'],
+      sports: [
+        { key: 'basketball_nba',     label: 'NBA', isSoccer: false },
+        { key: 'icehockey_nhl',      label: 'NHL', isSoccer: false },
+        { key: 'americanfootball_nfl', label: 'NFL', isSoccer: false },
+        { key: 'baseball_mlb',       label: 'MLB', isSoccer: false }
+      ]
+    },
+    afternoon_soccer: {
+      label: '☀️ Afternoon Soccer',
       markets: ['h2h'],
-      maxCr: 1
+      sports: [
+        { key: 'soccer_epl',                    label: 'EPL', isSoccer: true },
+        { key: 'soccer_uefa_champs_league',     label: 'UCL', isSoccer: true },
+        { key: 'soccer_uefa_europa_league',     label: 'UEL', isSoccer: true },
+        { key: 'soccer_spain_la_liga',          label: 'LAL', isSoccer: true },
+        { key: 'soccer_germany_bundesliga',     label: 'BUN', isSoccer: true },
+        { key: 'soccer_italy_serie_a',          label: 'SER', isSoccer: true },
+        { key: 'soccer_france_ligue_one',       label: 'L1',  isSoccer: true }
+      ]
     }
   };
 
   // =========================================================================
-  // 2. PERSISTENT STATE + SEAMLESS AUTO-MIGRATION FROM v4.3/v4.4/v5.0/v5.0.1
+  // 2. STATE & SEAMLESS AUTO-MIGRATION (v4.1 -> v5.1 -> v5.2)
   // =========================================================================
-  const LS_KEY = 'nb_odds_v51_state';
-  const LS_CACHE = 'nb_odds_v51_cache';
-  const LS_QUARANTINE = 'nb_odds_v51_quarantine';
-
   function defaultState() {
     return {
       apiKey: '',
       oddsFmt: 'US',
-      pinBal: 101.33,
-      pureHouse: 763.89,
+      pinBal: 39.85,
+      pureHouse: 836.02,
       horizonHrs: 24,
-      preset: 'quick_ml',
-      promoMode: 'fb1',      // 'lh' | 'sc' | 'fb2' | 'fb1'
-      promoBook: 'betvictor', // 'ALL' or book key
-      promoStake: 50,
-      promoMinDec: 1.75,
-      promoBonus: 35,
-      promoRefundPct: 100,
-      promoConvPct: 68,
-      promoStaggerHrs: 3,
-      books: ['pinnacle', 'betvictor', 'leovegas', 'betway', 'bwin', 'sport888'],
       creditsLeft: null,
-      lastSyncAst: null
+      books: BOOK_CATALOG.filter(b => b.defaultOn).map(b => b.key),
+      promoMode: 'std',       // dazn_500 | sc | lh | fb | std
+      promoBook: 'betway',    // 'ALL' or book key
+      stake: 25,
+      minDec: 1.50,
+      refundPct: 100,
+      fbConv: 69,
+      preset: 'evening_full'
     };
   }
 
-  function sanitizeBooks(list) {
-    const valid = new Set(BOOK_CATALOG.map(b => b.key));
-    const out = ['pinnacle'];
-    (list || []).forEach(k => {
-      if (k !== 'pinnacle' && valid.has(k) && !out.includes(k) && out.length < 10) out.push(k);
-    });
-    return out;
+  function migrateBookKey(k) {
+    if (!k) return null;
+    const s = String(k).trim().toLowerCase();
+    if (s === 'bwin' || s === 'bwin_eu') return 'bwin_de';
+    if (s === 'sportsinteraction') return 'sportsinteraction_ca_on';
+    if (BOOK_MAP[s]) return s;
+    return null;
   }
 
-  function migrateLegacyState() {
-    const legacyKeys = ['nb_odds_v501_state', 'nb_odds_v50_state', 'nb_odds_v44_state', 'nb_odds_v43_state', 'nb_odds_v42_state', 'nb_odds_v41_state'];
-    for (let i = 0; i < legacyKeys.length; i++) {
-      try {
-        const raw = localStorage.getItem(legacyKeys[i]);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.apiKey) return parsed;
-        }
-      } catch (e) {}
+  function sanitizeBooks(list) {
+    const out = ['pinnacle'];
+    const arr = Array.isArray(list) ? list : [];
+    for (const raw of arr) {
+      const m = migrateBookKey(raw);
+      if (m && !out.includes(m) && out.length < MAX_BOOKS) out.push(m);
     }
-    return null;
+    if (out.length === 1) {
+      for (const b of BOOK_CATALOG) {
+        if (b.defaultOn && !out.includes(b.key)) out.push(b.key);
+      }
+    }
+    return out;
   }
 
   function loadState() {
     const base = defaultState();
     try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (raw) {
-        const saved = JSON.parse(raw);
-        const merged = Object.assign({}, base, saved);
-        merged.books = sanitizeBooks(merged.books);
-        return merged;
+      const saved = localStorage.getItem(LS_KEY);
+      if (saved) {
+        const p = JSON.parse(saved);
+        return {
+          ...base,
+          ...p,
+          books: sanitizeBooks(p.books),
+          pinBal: Number.isFinite(Number(p.pinBal)) ? Number(p.pinBal) : base.pinBal,
+          pureHouse: Number.isFinite(Number(p.pureHouse)) ? Number(p.pureHouse) : base.pureHouse,
+          horizonHrs: Number(p.horizonHrs) || base.horizonHrs
+        };
       }
-      const legacy = migrateLegacyState();
-      if (legacy) {
-        if (legacy.apiKey) base.apiKey = legacy.apiKey;
-        if (legacy.oddsFmt) base.oddsFmt = legacy.oddsFmt;
-        if (typeof legacy.creditsLeft === 'number') base.creditsLeft = legacy.creditsLeft;
-        if (typeof legacy.pinBal === 'number' && legacy.pinBal > 0) base.pinBal = legacy.pinBal;
-        if (typeof legacy.pureHouse === 'number' && legacy.pureHouse > 0) base.pureHouse = legacy.pureHouse;
-        if (typeof legacy.pureHouseCash === 'number' && legacy.pureHouseCash > 0) base.pureHouse = legacy.pureHouseCash;
-        if (Array.isArray(legacy.books) && legacy.books.length > 1) {
-          const combined = legacy.books.concat(['bwin', 'sport888']);
-          base.books = sanitizeBooks(combined);
+      // Seamless migration from v5.1 / v5.0.1 / v5.0 / v4.4 / v4.3
+      const candidateKeys = [...LEGACY_KEYS];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && /nb_odds/i.test(k) && /state/i.test(k) && !candidateKeys.includes(k)) {
+          candidateKeys.push(k);
+        }
+      }
+      for (const lk of candidateKeys) {
+        const raw = localStorage.getItem(lk);
+        if (!raw) continue;
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          const migrated = {
+            ...base,
+            apiKey: p.apiKey || base.apiKey,
+            oddsFmt: p.oddsFmt === 'DEC' ? 'DEC' : 'US',
+            creditsLeft: (p.creditsLeft !== undefined && p.creditsLeft !== null) ? Number(p.creditsLeft) : null,
+            books: sanitizeBooks([...(Array.isArray(p.books) ? p.books : base.books), 'bwin_de']),
+            pinBal: Number.isFinite(Number(p.pinBal)) ? Number(p.pinBal) : base.pinBal,
+            pureHouse: Number.isFinite(Number(p.pureHouse || p.pureHouseCash)) ? Number(p.pureHouse || p.pureHouseCash) : base.pureHouse,
+            horizonHrs: Number(p.horizonHrs || p.horizon) || 24
+          };
+          localStorage.setItem(LS_KEY, JSON.stringify(migrated));
+          return migrated;
         }
       }
     } catch (e) {}
     return base;
   }
 
+  let state = loadState();
+  let lastBundles = null;
+  let lastScanNowMs = 0;
+  let lastAnalysis = null;
+  let lastMeta = { stampAst: '--', presetLabel: '', creditsUsed: 0, fromCache: false };
+  let calcMode = 'ns';
+
+  function recomputeAndRender() {
+    if (lastBundles) {
+      lastAnalysis = analyzeEvents(lastBundles, lastScanNowMs || Date.now());
+      renderResults();
+    } else {
+      updateHeader();
+    }
+  }
+
   function saveState() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  function loadQuarantine() {
-    try {
-      const raw = localStorage.getItem(LS_QUARANTINE);
-      const obj = raw ? JSON.parse(raw) : {};
-      const now = Date.now();
-      const clean = {};
-      Object.keys(obj).forEach(k => { if (obj[k] && obj[k].until > now) clean[k] = obj[k]; });
-      return clean;
-    } catch (e) { return {}; }
-  }
-
-  function saveQuarantine(q) {
-    try { localStorage.setItem(LS_QUARANTINE, JSON.stringify(q)); } catch (e) {}
-  }
-
-  let state = loadState();
-  let lastScanData = null; // { events, presetKey, stampAst, isDemo, fromCache }
-
   // =========================================================================
-  // 3. QUANTITATIVE MATH & STRICT DATA GUARDRAILS
+  // 3. DETERMINISTIC QUANT MATH (ZERO-PUSH, POWER/SHIN, DUTCH, HEDGE, KELLY)
   // =========================================================================
-  function round2(v) { return Math.round((v + 1e-12) * 100) / 100; }
+  function round2(v) { return Math.round((Number(v) + 1e-12) * 100) / 100; }
 
   function isExactHalfPoint(pt) {
     const n = Number(pt);
     if (!Number.isFinite(n)) return false;
-    const doubled = n * 2;
-    if (Math.abs(doubled - Math.round(doubled)) > 1e-6) return false; // rejects .25, .75
-    return Math.abs(Math.round(doubled)) % 2 === 1; // rejects .0 integers
+    const frac = Math.abs(n - Math.trunc(n));
+    return Math.abs(frac - 0.5) < 1e-6;
+  }
+
+  function parseFlexibleOdds(str) {
+    if (str === null || str === undefined) return NaN;
+    const s = String(str).trim();
+    if (!s) return NaN;
+    const v = Number(s);
+    if (!Number.isFinite(v)) return NaN;
+    if (s.startsWith('+') || v >= 100) return 1 + v / 100;
+    if (v <= -100) return 1 + 100 / Math.abs(v);
+    if (v > 1.001 && v < 100) return v;
+    return NaN;
   }
 
   function decToAmerican(dec) {
@@ -575,1331 +685,1331 @@
   }
 
   function fmtBoth(dec) {
-    return decToAmerican(dec) + ' (' + dec.toFixed(2) + ')';
+    if (!Number.isFinite(dec) || dec <= 1.0001) return '--';
+    return `${decToAmerican(dec)} (${dec.toFixed(2)})`;
   }
 
-  function fmtSigned(val) {
-    const r = round2(val);
+  function fmtMoneySigned(v) {
+    const r = round2(v);
     return (r >= 0 ? '+$' : '-$') + Math.abs(r).toFixed(2);
   }
 
-  function devigMultiplicative(decs) {
-    const qs = decs.map(d => 1 / d);
-    const sum = qs.reduce((a, b) => a + b, 0);
-    return qs.map(q => q / sum);
+  function devigMultiplicative(decList) {
+    const inv = decList.map(d => 1 / d);
+    const s = inv.reduce((a, b) => a + b, 0);
+    return inv.map(q => q / s);
   }
 
-  function devigPower(decs) {
-    const qs = decs.map(d => 1 / d);
-    const sum = qs.reduce((a, b) => a + b, 0);
-    if (sum <= 1.0) return qs.map(q => q / sum);
-    let lo = 1.0, hi = 10.0;
+  function devigPower(decList) {
+    const inv = decList.map(d => 1 / d);
+    const s = inv.reduce((a, b) => a + b, 0);
+    if (s <= 1.0) return inv.map(q => q / s);
+    let lo = 1.0, hi = 12.0;
     for (let i = 0; i < 60; i++) {
       const mid = (lo + hi) / 2;
-      let s = 0;
-      for (let j = 0; j < qs.length; j++) s += Math.pow(qs[j], mid);
-      if (s > 1.0) lo = mid; else hi = mid;
+      let sum = 0;
+      for (const q of inv) sum += Math.pow(q, mid);
+      if (sum > 1.0) lo = mid; else hi = mid;
     }
     const k = (lo + hi) / 2;
-    return qs.map(q => Math.pow(q, k));
+    return inv.map(q => Math.pow(q, k));
   }
 
-  function devigShin(decs) {
-    const qs = decs.map(d => 1 / d);
-    const sum = qs.reduce((a, b) => a + b, 0);
-    if (sum <= 1.0) return qs.map(q => q / sum);
-    let lo = 0.0, hi = 0.999;
+  function devigShin(decList) {
+    const inv = decList.map(d => 1 / d);
+    const s = inv.reduce((a, b) => a + b, 0);
+    if (s <= 1.0) return inv.map(q => q / s);
+    let lo = 0.0, hi = 0.5;
     for (let i = 0; i < 60; i++) {
       const z = (lo + hi) / 2;
-      let pSum = 0;
-      for (let j = 0; j < qs.length; j++) {
-        const disc = Math.max(0, z * z + 4 * (1 - z) * (qs[j] * qs[j]) / sum);
-        pSum += (Math.sqrt(disc) - z) / (2 * (1 - z));
+      let sum = 0;
+      for (const q of inv) {
+        sum += (Math.sqrt(z * z + 4 * (1 - z) * (q * q) / s) - z) / (2 * (1 - z));
       }
-      if (pSum > 1.0) lo = z; else hi = z;
+      if (sum > 1.0) lo = z; else hi = z;
     }
     const z = (lo + hi) / 2;
-    return qs.map(q => {
-      const disc = Math.max(0, z * z + 4 * (1 - z) * (q * q) / sum);
-      return (Math.sqrt(disc) - z) / (2 * (1 - z));
-    });
+    return inv.map(q => (Math.sqrt(z * z + 4 * (1 - z) * (q * q) / s) - z) / (2 * (1 - z)));
   }
 
-  function checkSoftSanity(decs, isThreeWay) {
-    if (!decs || decs.length < (isThreeWay ? 3 : 2)) return { ok: false, reason: 'incomplete' };
-    let sum = 0;
-    for (let i = 0; i < decs.length; i++) {
-      if (!(decs[i] > 1.01 && decs[i] < 150)) return { ok: false, reason: 'bad_price' };
-      sum += 1 / decs[i];
+  function checkSoftMarketSanity(outcomes, isThreeWay) {
+    if (!Array.isArray(outcomes) || outcomes.length !== (isThreeWay ? 3 : 2)) {
+      return { ok: false, reason: 'bad_len', overroundPct: 0 };
     }
-    const overPct = (sum - 1) * 100;
+    let sum = 0;
+    for (const o of outcomes) {
+      if (!Number.isFinite(o.price) || o.price <= 1.01) return { ok: false, reason: 'bad_price', overroundPct: 0 };
+      sum += 1 / o.price;
+    }
     const maxSum = isThreeWay ? 1.30 : 1.25;
-    if (sum < 0.99) return { ok: false, reason: 'impossible_neg_vig', overroundPct: overPct };
-    if (sum > maxSum) return { ok: false, reason: 'extreme_vig', overroundPct: overPct };
-    return { ok: true, overroundPct: overPct };
+    const overroundPct = (sum - 1) * 100;
+    if (sum < 0.99) return { ok: false, reason: 'impossible_neg_vig', overroundPct };
+    if (sum > maxSum) return { ok: false, reason: 'extreme_vig', overroundPct };
+    return { ok: true, reason: 'ok', overroundPct };
   }
 
-  function isMarketStale(softUpdateIso, pinUpdateIso) {
-    if (!softUpdateIso || !pinUpdateIso) return false;
-    const sMs = Date.parse(softUpdateIso);
-    const pMs = Date.parse(pinUpdateIso);
-    if (isNaN(sMs) || isNaN(pMs)) return false;
-    return (pMs - sMs) > STALE_LAG_MS;
+  function isSoftMarketStale(softLastUpdate, pinLastUpdate) {
+    if (!softLastUpdate || !pinLastUpdate) return false;
+    const tSoft = Date.parse(softLastUpdate);
+    const tPin = Date.parse(pinLastUpdate);
+    if (!Number.isFinite(tSoft) || !Number.isFinite(tPin)) return false;
+    return (tPin - tSoft) > MAX_STALE_MIN * 60 * 1000;
   }
 
-  function computeSynSoccerPlusHalf(dPinTarget, dPinOpp, dPinDraw) {
-    const fair = devigPower([dPinTarget, dPinOpp, dPinDraw]);
-    const pOppOrDraw = fair[1] + fair[2];
-    const synAhDec = Math.max(1.02, 1 / (pOppOrDraw * SYN_PIN_AH_VIG));
-    // Also check exact 1X2 Dutch effective decimal odds across Opp + Draw
-    const dutchDec = 1 / (1 / dPinOpp + 1 / dPinDraw);
-    const bestOppDec = Math.max(synAhDec, dutchDec);
-    const viaDutch = dutchDec > synAhDec;
-    return { synAhDec, dutchDec, bestOppDec, viaDutch, pTargetFair: fair[0] };
+  function computeSyntheticSoccerHedge(pinSameDec, pinOther1Dec, pinOther2Dec) {
+    // 1) Exact Pinnacle 1X2 Dutch (2 bets on Pinnacle)
+    const dutchInv = (1 / pinOther1Dec) + (1 / pinOther2Dec);
+    const dutchDec = 1 / dutchInv;
+    // 2) Calibrated synthetic Pinnacle +0.5 AH (1 bet on Pinnacle, using 1.031 vig factor)
+    const probs = devigMultiplicative([pinSameDec, pinOther1Dec, pinOther2Dec]);
+    const pOppFair = probs[1] + probs[2];
+    const estPlusHalfDec = 1 / (pOppFair * PIN_ALT_AH_VIG_FACTOR);
+    // Pick the better hedge price between Dutch and Est +0.5 AH
+    const useDutch = dutchDec >= estPlusHalfDec;
+    return {
+      dutchDec,
+      estPlusHalfDec,
+      bestDec: useDutch ? dutchDec : estPlusHalfDec,
+      method: useDutch ? '1X2 Dutch' : 'Est +0.5 AH'
+    };
   }
 
-  function computeLowHoldMetrics(stake, dSoft, dPinOpp, bonusVal) {
+  function computeNoSweatMetrics(stake, dSoft, dPinOpp, refundFrac, fbConvFrac) {
+    const R = refundFrac * fbConvFrac; // Effective value per $1 stake if soft bet loses
+    const pinHedge = round2(stake * (dSoft - R) / dPinOpp);
+    const lockedProfit = round2(stake * (dSoft - 1) - pinHedge);
+    const holdPct = (1 / dSoft + 1 / dPinOpp - 1) * 100;
+    // Worst-case post-loss liquidity check for single FB @ +300/-330 (1.3030)
+    const fbToken = round2(stake * refundFrac);
+    const worstFbHedge300 = round2((fbToken * 3.0) / (1 + 100 / 330));
+    const postLossPinReturn = round2(pinHedge * dPinOpp);
+    return {
+      pinHedge,
+      lockedProfit,
+      holdPct,
+      fbToken,
+      worstFbHedge300,
+      postLossPinReturn
+    };
+  }
+
+  function computeLowHoldMetrics(stake, dSoft, dPinOpp) {
     const pinHedge = round2(stake * dSoft / dPinOpp);
     const qualCost = round2(stake * (dSoft - 1) - pinHedge);
     const holdPct = (1 / dSoft + 1 / dPinOpp - 1) * 100;
-    const estNet = round2(qualCost + bonusVal);
-    return { pinHedge, qualCost, holdPct, estNet };
+    return { pinHedge, qualCost, holdPct };
   }
 
-  function computeNoSweatMetrics(stake, refundPct, fbConvPct, dSoft, dPinOpp) {
-    const r = refundPct / 100;
-    const c = fbConvPct / 100;
-    const fbValue = stake * r * c;
-    const pinHedge = round2((stake * dSoft - fbValue) / dPinOpp);
-    const lockedProfit = round2(stake * (dSoft - 1) - pinHedge);
-    const holdPct = (1 / dSoft + 1 / dPinOpp - 1) * 100;
-    // Peak Liquidity Check: If qualifier loses, you receive (stake * r) Free Bet.
-    // On a typical +300 / -340 1-token Free Bet hedge, Pin needs ~2.32x the FB face value.
-    const estFbHedgePeak = round2(stake * r * 2.32);
-    const pinAfterQualLoss = round2(pinHedge * dPinOpp); // You win Pin hedge if qual loses!
-    const minPinStart = round2(Math.max(pinHedge, estFbHedgePeak - (pinAfterQualLoss - pinHedge)));
-    return { pinHedge, lockedProfit, holdPct, estFbHedgePeak, minPinStart };
-  }
-
-  function computeSingleFbMetrics(fbStake, dSoft, dPinOpp, pPow, pShin, pureHouse) {
+  function computeFreeBetMetrics(fbStake, dSoft, dPinOpp, pPow, pShin) {
     const pinHedge = round2(fbStake * (dSoft - 1) / dPinOpp);
     const lockedCash = round2(fbStake * (dSoft - 1) - pinHedge);
-    const hedgedPct = (lockedCash / fbStake) * 100;
-    const powPct = pPow * (dSoft - 1) * 100;
-    const shinPct = pShin * (dSoft - 1) * 100;
-    const worstPct = Math.min(powPct, shinPct);
-    const isSmall = fbStake <= 25 || fbStake <= pureHouse * 0.04;
-    let policy = '🛡️ HEDGE ON PIN';
-    if (isSmall && worstPct >= 70.0 && dSoft >= 3.45 && dSoft <= 5.20) {
-      policy = '🔥 UNHEDGED (<= $25)';
-    } else if (fbStake > 15 && fbStake < 100 && worstPct >= 70.0) {
-      policy = '✂️ SPLIT 2-4x OR HEDGE';
-    }
-    return { pinHedge, lockedCash, hedgedPct, powPct, shinPct, worstPct, policy };
+    const hedgedConvPct = (lockedCash / fbStake) * 100;
+    const powConvPct = pPow * (dSoft - 1) * 100;
+    const shinConvPct = pShin * (dSoft - 1) * 100;
+    const worstConvPct = Math.min(powConvPct, shinConvPct);
+    return { pinHedge, lockedCash, hedgedConvPct, powConvPct, shinConvPct, worstConvPct };
   }
 
-  function computeTwoLegFbMetrics(fbStake, leg1, leg2, pinBal) {
-    // leg1 and leg2: { dSoft, dPinOpp, game, startMs, pick, pinOppLbl, sport, bookAbbr }
-    const parlayDec = leg1.dSoft * leg2.dSoft;
-    const parlayPayout = fbStake * (parlayDec - 1);
-    // Sequential hedge math:
-    // If Leg 1 wins, we hedge Leg 2 on Pinnacle: H2 = parlayPayout / leg2.dPinOpp
-    // Net after Leg 2 if Leg 1 wins = parlayPayout - H2
-    // So Leg 1 hedge H1 equalizes Leg 1 Loss (H1*(dPinOpp1-1)) with Leg 1 Win (parlayPayout - H2 - H1)
-    // => H1 * leg1.dPinOpp = parlayPayout - H2 => H1 = (parlayPayout - H2) / leg1.dPinOpp
-    const H2 = round2(parlayPayout / leg2.dPinOpp);
-    const H1 = round2((parlayPayout - H2) / leg1.dPinOpp);
-    const lockedCash = round2(H1 * (leg1.dPinOpp - 1));
-    const convPct = (lockedCash / fbStake) * 100;
-    const peakPinNeeded = round2(H1 + H2); // Worst case: Leg 1 wins -> H1 lost, must place H2
-    const fitsPinBal = pinBal >= peakPinNeeded;
-    return { parlayDec, parlayPayout: round2(parlayPayout), H1, H2, lockedCash, convPct, peakPinNeeded, fitsPinBal };
+  function computeBoostEvMetrics(dSoft, boostPct, dPinSame, dPinOpp, pureHouse) {
+    const dBoost = 1 + (dSoft - 1) * (1 + boostPct / 100);
+    const pFair = devigMultiplicative([dPinSame, dPinOpp])[0];
+    const ev = pFair * dBoost - 1;
+    const fullKelly = ev > 0 ? ev / (dBoost - 1) : 0;
+    const qk = Math.round(0.25 * fullKelly * pureHouse);
+    const hk = Math.round(0.50 * fullKelly * pureHouse);
+    const t2Cap = Math.round(0.035 * pureHouse);
+    return { dBoost, pFair, evPct: ev * 100, qk, hk, t2Cap };
   }
 
   // =========================================================================
-  // 4. EVENT ANALYSIS ENGINE (STRICT .5, GLITCH BLOCK, STALE FILTER, 2-LEG PAIR)
+  // 4. EVENT ANALYZER (STRICT .5 FILTER, GLITCH QUARANTINE, BLIND SPOTS)
   // =========================================================================
   function formatOutcomeLabel(mkKey, out) {
-    if (mkKey === 'h2h') return out.name + ' ML';
+    if (mkKey === 'h2h') return out.name;
     const pt = Number(out.point);
     const sign = (mkKey === 'spreads' && pt > 0) ? '+' : '';
-    return out.name + ' ' + sign + pt;
+    return `${out.name} ${sign}${pt}`;
   }
 
-  function matchTwoWayOutcome(mkKey, softOut, pinOuts) {
-    if (!pinOuts || pinOuts.length !== 2) return null;
+  function matchTwoWayPair(mkKey, softOut, pinOutcomes) {
+    if (!Array.isArray(pinOutcomes) || pinOutcomes.length !== 2) return null;
     if (mkKey === 'h2h') {
-      const same = pinOuts.find(o => o.name === softOut.name);
-      const opp = pinOuts.find(o => o.name !== softOut.name);
+      const same = pinOutcomes.find(o => o.name === softOut.name);
+      const opp  = pinOutcomes.find(o => o.name !== softOut.name);
       return (same && opp) ? { same, opp } : null;
     }
     if (!isExactHalfPoint(softOut.point)) return null;
     const pt = Number(softOut.point);
-    let same = null, opp = null;
-    for (let i = 0; i < pinOuts.length; i++) {
-      const p = pinOuts[i];
-      if (!isExactHalfPoint(p.point)) continue;
-      const ppt = Number(p.point);
-      if (mkKey === 'spreads') {
-        if (p.name === softOut.name && Math.abs(ppt - pt) < 1e-6) same = p;
-        if (p.name !== softOut.name && Math.abs(ppt + pt) < 1e-6) opp = p;
-      } else if (mkKey === 'totals') {
-        if (p.name === softOut.name && Math.abs(ppt - pt) < 1e-6) same = p;
-        if (p.name !== softOut.name && Math.abs(ppt - pt) < 1e-6) opp = p;
-      }
+    if (mkKey === 'spreads') {
+      const same = pinOutcomes.find(o => o.name === softOut.name && Math.abs(Number(o.point) - pt) < 1e-6);
+      const opp  = pinOutcomes.find(o => o.name !== softOut.name && Math.abs(Number(o.point) + pt) < 1e-6);
+      return (same && opp) ? { same, opp } : null;
     }
-    return (same && opp) ? { same, opp } : null;
+    if (mkKey === 'totals') {
+      const same = pinOutcomes.find(o => o.name === softOut.name && Math.abs(Number(o.point) - pt) < 1e-6);
+      const opp  = pinOutcomes.find(o => o.name !== softOut.name && Math.abs(Number(o.point) - pt) < 1e-6);
+      return (same && opp) ? { same, opp } : null;
+    }
+    return null;
   }
 
-  function formatAstTime(iso) {
+  function formatAst(iso) {
     try {
-      return new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'America/Halifax', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true
-      }).format(new Date(iso)) + ' AST';
+      const d = new Date(iso);
+      return d.toLocaleString('en-CA', {
+        timeZone: 'America/Halifax',
+        weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true
+      }) + ' AST';
     } catch (e) { return iso; }
   }
 
-  function dedupeByGame(list, limit) {
+  function dedupeTop(arr, limit, sortFn) {
+    const copy = [...arr].sort(sortFn);
     const seen = new Set();
     const out = [];
-    for (let i = 0; i < list.length && out.length < limit; i++) {
-      const k = list[i].gameKey || list[i].game;
+    for (const item of copy) {
+      const k = `${item.game}|${item.bookKey}|${item.market}`;
       if (seen.has(k)) continue;
       seen.add(k);
-      out.push(list[i]);
+      out.push(item);
+      if (out.length >= limit) break;
     }
     return out;
   }
 
-  function analyzeEvents(events, nowMs) {
-    const minStartMs = nowMs + MIN_MINS_TO_START * 60 * 1000;
+  function analyzeEvents(sportBundles, nowMs, overrideBooks) {
+    const minStartMs = nowMs + 15 * 60 * 1000;
     const maxStartMs = nowMs + state.horizonHrs * 3600 * 1000;
-    const quarantine = loadQuarantine();
-    let quarantineChanged = false;
+    const activeBooks = Array.isArray(overrideBooks) ? overrideBooks : state.books;
+    const softBooksEnabled = activeBooks.filter(k => k !== 'pinnacle');
 
     const glitches = [];
-    const staleCount = { n: 0 };
-    const leagueCounts = {}; // sportAbbr -> { total, byBook: { key: count } }
-    const activePromoPlays = [];
-    const lowHoldAll = [];
+    const staleAlerts = [];
+    const blindSpots = [];
+    const promoPlays = [];
+    const lowHoldPlays = [];
     const fbPlays = [];
     const evPlays = [];
-    const twoLegPool = []; // Clean 2-way / soccer legs for 2-Leg Free Bet pairer
     const leanBoard = [];
 
-    const softBooksEnabled = state.books.filter(k => k !== 'pinnacle');
+    const glitchKeys = new Set();
+    const staleKeys = new Set();
+    let totalGames = 0;
 
-    events.forEach(ev => {
-      const leagueMeta = TIER_A_LEAGUES[ev.sport_key];
-      if (!leagueMeta) return;
-      const startMs = Date.parse(ev.commence_time);
-      if (isNaN(startMs) || startMs < minStartMs || startMs > maxStartMs) return;
+    const activeBookFilter = state.promoBook; // 'ALL' or specific key
+    const mode = state.promoMode;
+    const stake = Math.max(1, Number(state.stake) || 25);
+    const minDec = Math.max(1.05, Number(state.minDec) || 1.50);
+    const refundFrac = Math.min(1, Math.max(0.1, (Number(state.refundPct) || 100) / 100));
+    const fbConvFrac = Math.min(0.9, Math.max(0.4, (Number(state.fbConv) || 69) / 100));
 
-      const pinBook = (ev.bookmakers || []).find(b => b.key === 'pinnacle');
-      if (!pinBook || !pinBook.markets || !pinBook.markets.length) return;
+    for (const bundle of sportBundles) {
+      const { sportLabel, isSoccer, events } = bundle;
+      const validBookHits = Object.fromEntries(softBooksEnabled.map(k => [k, 0]));
+      let leagueGames = 0;
 
-      const sportAbbr = leagueMeta.abbr;
-      if (!leagueCounts[sportAbbr]) {
-        leagueCounts[sportAbbr] = { total: 0, byBook: {} };
-        softBooksEnabled.forEach(bk => { leagueCounts[sportAbbr].byBook[bk] = 0; });
-      }
-      leagueCounts[sportAbbr].total++;
+      for (const ev of (events || [])) {
+        const startMs = Date.parse(ev.commence_time);
+        if (!Number.isFinite(startMs) || startMs < minStartMs || startMs > maxStartMs) continue;
 
-      const gameLabel = (ev.away_team || '') + ' @ ' + (ev.home_team || '');
-      const timeAst = formatAstTime(ev.commence_time);
-      const pinMarkets = {};
-      pinBook.markets.forEach(m => {
-        if (m.key === 'h2h_lay') return;
-        pinMarkets[m.key] = m;
-      });
+        const pinBk = (ev.bookmakers || []).find(b => b.key === 'pinnacle');
+        if (!pinBk || !pinBk.markets || !pinBk.markets.length) continue;
 
-      const leanRow = {
-        sport: sportAbbr, timeAst, startMs, game: gameLabel, markets: {}
-      };
-      const gameValidBookSet = {};
+        leagueGames++;
+        totalGames++;
+        const game = `${ev.away_team} @ ${ev.home_team}`;
+        const timeAst = formatAst(ev.commence_time);
 
-      // Pre-register Pinnacle lines into Lean Board
-      Object.keys(pinMarkets).forEach(mkKey => {
-        const pm = pinMarkets[mkKey];
-        const outs = pm.outcomes || [];
-        if (mkKey === 'h2h' && leagueMeta.soccer && outs.length === 3) {
-          leanRow.markets[mkKey] = {
-            outcomes: outs.map(o => o.name + ' (90m)'),
-            rows: { pinnacle: {} }
-          };
-          outs.forEach(o => { leanRow.markets[mkKey].rows.pinnacle[o.name + ' (90m)'] = o.price; });
-        } else if (outs.length === 2) {
-          if (mkKey !== 'h2h' && (!isExactHalfPoint(outs[0].point) || !isExactHalfPoint(outs[1].point))) return;
-          leanRow.markets[mkKey] = {
-            outcomes: outs.map(o => formatOutcomeLabel(mkKey, o)),
-            rows: { pinnacle: {} }
-          };
-          outs.forEach(o => { leanRow.markets[mkKey].rows.pinnacle[formatOutcomeLabel(mkKey, o)] = o.price; });
-        }
-      });
+        const pinMkts = {};
+        for (const m of pinBk.markets) pinMkts[m.key] = m;
 
-      (ev.bookmakers || []).forEach(sb => {
-        if (!sb || sb.key === 'pinnacle' || !BOOK_MAP[sb.key] || !state.books.includes(sb.key)) return;
-        const bookAbbr = BOOK_MAP[sb.key].abbr;
-
-        (sb.markets || []).forEach(sm => {
-          const mkKey = sm.key;
-          if (mkKey === 'h2h_lay') return;
-          const pm = pinMarkets[mkKey];
-          if (!pm) return;
-
-          const qKey = sb.key + '|' + sportAbbr + '|' + mkKey;
-          if (quarantine[qKey] && quarantine[qKey].until > nowMs) return;
-
-          if (isMarketStale(sm.last_update, pm.last_update)) {
-            staleCount.n++;
-            return;
+        const leanRow = { sport: sportLabel, timeAst, game, markets: {} };
+        for (const m of pinBk.markets) {
+          if (m.key === 'h2h' && ((isSoccer && m.outcomes.length === 3) || (!isSoccer && m.outcomes.length === 2))) {
+            leanRow.markets.h2h = {
+              outcomes: m.outcomes.map(o => formatOutcomeLabel('h2h', o)),
+              rows: { pinnacle: Object.fromEntries(m.outcomes.map(o => [formatOutcomeLabel('h2h', o), o.price])) }
+            };
+          } else if ((m.key === 'spreads' || m.key === 'totals') && m.outcomes.length === 2 && m.outcomes.every(o => isExactHalfPoint(o.point))) {
+            leanRow.markets[m.key] = {
+              outcomes: m.outcomes.map(o => formatOutcomeLabel(m.key, o)),
+              rows: { pinnacle: Object.fromEntries(m.outcomes.map(o => [formatOutcomeLabel(m.key, o), o.price])) }
+            };
           }
+        }
 
-          const sOuts = sm.outcomes || [];
-          const pOuts = pm.outcomes || [];
+        const gameValidSet = new Set();
 
-          // --- CASE A: 3-WAY TIER-1 SOCCER (90-Min ML vs Synthetic Pin +0.5 AH / 1X2 Dutch) ---
-          if (mkKey === 'h2h' && leagueMeta.soccer && sOuts.length === 3 && pOuts.length === 3) {
-            const sanity = checkSoftSanity(sOuts.map(o => o.price), true);
-            if (!sanity.ok) {
-              if (sanity.reason === 'impossible_neg_vig') {
-                glitches.push({ bookAbbr, sportAbbr, mkKey, overPct: sanity.overroundPct });
-                quarantine[qKey] = { until: nowMs + QUARANTINE_TTL_MS };
-                quarantineChanged = true;
+        for (const sb of (ev.bookmakers || [])) {
+          if (!sb || sb.key === 'pinnacle' || !softBooksEnabled.includes(sb.key)) continue;
+          const bMeta = BOOK_MAP[sb.key] || { abbr: sb.key.toUpperCase() };
+
+          for (const mk of (sb.markets || [])) {
+            const pinMk = pinMkts[mk.key];
+            if (!pinMk) continue;
+
+            if (isSoccer && mk.key === 'h2h') {
+              const sanity = checkSoftMarketSanity(mk.outcomes, true);
+              if (!sanity.ok) {
+                if (sanity.reason === 'impossible_neg_vig') {
+                  const gk = `${bMeta.abbr}|${sportLabel}|${mk.key}`;
+                  if (!glitchKeys.has(gk)) {
+                    glitchKeys.add(gk);
+                    glitches.push(`${bMeta.abbr} ${sportLabel} ${mk.key} (${sanity.overroundPct.toFixed(1)}% vig)`);
+                  }
+                }
+                continue;
               }
-              return;
-            }
-            gameValidBookSet[sb.key] = true;
+              if (isSoftMarketStale(mk.last_update, pinMk.last_update)) {
+                const sk = `${bMeta.abbr}|${sportLabel}|${game}`;
+                if (!staleKeys.has(sk)) { staleKeys.add(sk); staleAlerts.push(`${bMeta.abbr} ${game}`); }
+                continue;
+              }
+              if (pinMk.outcomes.length !== 3) continue;
 
-            const pDraw = pOuts.find(o => o.name === 'Draw');
-            if (!pDraw) return;
+              // Match all 3 outcomes
+              const pinByName = Object.fromEntries(pinMk.outcomes.map(o => [o.name, o]));
+              if (!mk.outcomes.every(o => pinByName[o.name])) continue;
 
-            sOuts.forEach(so => {
-              const pSame = pOuts.find(o => o.name === so.name);
-              if (!pSame) return;
-              const lbl = so.name + ' (90m)';
+              gameValidSet.add(sb.key);
+
               if (leanRow.markets.h2h) {
-                if (!leanRow.markets.h2h.rows[sb.key]) leanRow.markets.h2h.rows[sb.key] = {};
-                leanRow.markets.h2h.rows[sb.key][lbl] = so.price;
+                leanRow.markets.h2h.rows[sb.key] = Object.fromEntries(mk.outcomes.map(o => [o.name, o.price]));
               }
 
-              const otherPin = pOuts.filter(o => o.name !== so.name);
-              if (otherPin.length !== 2) return;
-              const dSoft = so.price;
-              const syn = computeSynSoccerPlusHalf(pSame.price, otherPin[0].price, otherPin[1].price);
-              const dPinOpp = syn.bestOppDec;
-              const pinLabel = (so.name === 'Draw')
-                ? ('PIN 1X2 Dutch ' + fmtBoth(dPinOpp))
-                : (syn.viaDutch ? ('PIN 1X2 Dutch ' + fmtBoth(dPinOpp)) : ('EST PIN Opp +0.5 ' + fmtBoth(dPinOpp)));
+              const orderedPin = mk.outcomes.map(o => pinByName[o.name].price);
+              const pMultAll = devigMultiplicative(orderedPin);
+              const pPowAll  = devigPower(orderedPin);
+              const pShinAll = devigShin(orderedPin);
 
-              const powProbs = devigPower([pSame.price, otherPin[0].price, otherPin[1].price]);
-              const shinProbs = devigShin([pSame.price, otherPin[0].price, otherPin[1].price]);
-              const pPow = powProbs[0];
-              const pShin = shinProbs[0];
-              const evPct = (Math.min(pPow, pShin) * dSoft - 1) * 100;
+              mk.outcomes.forEach((softOut, idx) => {
+                const dSoft = softOut.price;
+                const others = orderedPin.filter((_, j) => j !== idx);
+                const syn = computeSyntheticSoccerHedge(orderedPin[idx], others[0], others[1]);
+                const dPinOpp = syn.bestDec;
+                const pick = `${softOut.name} (90m)`;
+                const pinLabel = `PIN ${syn.method} ${fmtBoth(dPinOpp)}`;
+                const matchesBook = (activeBookFilter === 'ALL' || sb.key === activeBookFilter);
 
-              const matchesBook = (state.promoBook === 'ALL' || sb.key === state.promoBook);
-              const baseObj = {
-                sport: sportAbbr, game: gameLabel, gameKey: gameLabel, timeAst, startMs,
-                bookKey: sb.key, bookAbbr, pick: lbl, dSoft, dPinOpp, pinLabel, isSoccerSyn: true
-              };
-
-              // Low-Hold (All books section + Active Promo if mode == lh)
-              if (dSoft >= state.promoMinDec && dSoft <= 3.60) {
-                const lh = computeLowHoldMetrics(state.promoStake, dSoft, dPinOpp, state.promoBonus);
-                if (lh.holdPct <= 4.2) {
-                  lowHoldAll.push(Object.assign({}, baseObj, lh));
-                }
-                if (matchesBook && state.promoMode === 'lh' && lh.holdPct <= 4.8) {
-                  activePromoPlays.push(Object.assign({}, baseObj, lh, { mode: 'lh' }));
-                }
-              }
-
-              // No Sweat / 2nd Chance
-              if (matchesBook && state.promoMode === 'sc' && dSoft >= state.promoMinDec && dSoft <= 5.50) {
-                const sc = computeNoSweatMetrics(state.promoStake, state.promoRefundPct, state.promoConvPct, dSoft, dPinOpp);
-                if (sc.holdPct <= 5.5) {
-                  activePromoPlays.push(Object.assign({}, baseObj, sc, { mode: 'sc' }));
-                }
-              }
-
-              // Single Free Bet (SNR)
-              if (dSoft >= 3.00 && dSoft <= 8.50) {
-                const fb = computeSingleFbMetrics(state.promoStake, dSoft, dPinOpp, pPow, pShin, state.pureHouse);
-                if (fb.worstPct >= 66.0 || fb.hedgedPct >= 64.0) {
-                  fbPlays.push(Object.assign({}, baseObj, fb));
-                  if (matchesBook && state.promoMode === 'fb1') {
-                    activePromoPlays.push(Object.assign({}, baseObj, fb, { mode: 'fb1' }));
+                // Section 1: Active Promo
+                if (matchesBook && dSoft >= minDec) {
+                  if (mode === 'sc' || mode === 'dazn_500') {
+                    const effStake = mode === 'dazn_500' ? 500 : stake;
+                    const effRef = mode === 'dazn_500' ? 1.0 : refundFrac;
+                    const m = computeNoSweatMetrics(effStake, dSoft, dPinOpp, effRef, fbConvFrac);
+                    if (m.holdPct <= 5.5 && dSoft <= 5.5) {
+                      promoPlays.push({
+                        kind: 'sc', sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                        market: 'h2h', pick, dSoft, pinLabel, dPinOpp, ...m
+                      });
+                    }
+                  } else if (mode === 'lh') {
+                    const m = computeLowHoldMetrics(stake, dSoft, dPinOpp);
+                    if (m.holdPct <= 4.5 && dSoft <= 4.0) {
+                      promoPlays.push({
+                        kind: 'lh', sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                        market: 'h2h', pick, dSoft, pinLabel, dPinOpp, stake, ...m
+                      });
+                    }
+                  } else if (mode === 'fb') {
+                    const m = computeFreeBetMetrics(stake, dSoft, dPinOpp, pPowAll[idx], pShinAll[idx]);
+                    if (dSoft >= 3.0 && dSoft <= 8.5 && (m.worstConvPct >= 66 || m.hedgedConvPct >= 64)) {
+                      promoPlays.push({
+                        kind: 'fb', sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                        market: 'h2h', pick, dSoft, pinLabel, dPinOpp, stake, ...m
+                      });
+                    }
                   }
                 }
+
+                // Section 2: Low-Hold Qualifiers
+                const lh = computeLowHoldMetrics(stake, dSoft, dPinOpp);
+                if (dSoft >= 1.50 && dSoft <= 4.0 && lh.holdPct <= 3.8) {
+                  lowHoldPlays.push({
+                    sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                    market: 'h2h', pick, dSoft, pinLabel, dPinOpp, refStake: stake,
+                    overroundPct: lh.holdPct, qualCostRef: lh.qualCost, pinHedgeRef: lh.pinHedge
+                  });
+                }
+
+                // Section 3: Free Bets (SNR)
+                if (dSoft >= 3.20 && dSoft <= 8.50) {
+                  const fb = computeFreeBetMetrics(Math.max(10, stake), dSoft, dPinOpp, pPowAll[idx], pShinAll[idx]);
+                  if (fb.worstConvPct >= 67.0 || fb.hedgedConvPct >= 65.0) {
+                    const tag = (fb.worstConvPct >= 70.0 && dSoft >= 3.50 && dSoft <= 5.05)
+                      ? '🔥 UNHEDGED <=$25'
+                      : (fb.hedgedConvPct >= 65.0 ? '🛡️ HEDGE >=$100' : 'WATCH');
+                    fbPlays.push({
+                      sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                      market: 'h2h', pick, dSoft, pinLabel, dPinOpp, tag, ...fb
+                    });
+                  }
+                }
+
+                // Section 4: +EV / Clean Parlay Radar
+                const evPct = (pMultAll[idx] * dSoft - 1) * 100;
+                const fairDec = 1 / pMultAll[idx];
+                if (evPct >= 1.5 || (mode === 'std' && matchesBook && evPct >= -2.8 && dSoft >= 1.45 && dSoft <= 2.60)) {
+                  evPlays.push({
+                    sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                    market: 'h2h', pick, dSoft, fairDec, evPct,
+                    signal: evPct >= 3.0 ? 'TIER 4 +EV' : (evPct >= 0 ? 'SOFT +EV' : 'CLEAN PARLAY')
+                  });
+                }
+              });
+
+            } else if (!isSoccer) {
+              // 2-WAY SPORTS (NBA / NHL / NFL / MLB)
+              const sanity = checkSoftMarketSanity(mk.outcomes, false);
+              if (!sanity.ok) {
+                if (sanity.reason === 'impossible_neg_vig') {
+                  const gk = `${bMeta.abbr}|${sportLabel}|${mk.key}`;
+                  if (!glitchKeys.has(gk)) {
+                    glitchKeys.add(gk);
+                    glitches.push(`${bMeta.abbr} ${sportLabel} ${mk.key} (${sanity.overroundPct.toFixed(1)}% vig)`);
+                  }
+                }
+                continue;
+              }
+              if (isSoftMarketStale(mk.last_update, pinMk.last_update)) {
+                const sk = `${bMeta.abbr}|${sportLabel}|${game}`;
+                if (!staleKeys.has(sk)) { staleKeys.add(sk); staleAlerts.push(`${bMeta.abbr} ${game}`); }
+                continue;
               }
 
-              // 2-Leg Free Bet Pool (legs between 1.65 and 2.60 with tight hold)
-              if (matchesBook && state.promoMode === 'fb2' && dSoft >= 1.65 && dSoft <= 2.65) {
-                const holdPct = (1 / dSoft + 1 / dPinOpp - 1) * 100;
-                if (holdPct <= 4.5) twoLegPool.push(Object.assign({}, baseObj, { holdPct }));
-              }
+              let marketMatchedAny = false;
+              for (const softOut of mk.outcomes) {
+                const matched = matchTwoWayPair(mk.key, softOut, pinMk.outcomes);
+                if (!matched) continue;
+                marketMatchedAny = true;
 
-              // +EV Radar (Tier 4 >= +3.0% on secondary books)
-              if (evPct >= 3.0 && dSoft <= 5.00) {
-                evPlays.push(Object.assign({}, baseObj, { evPct, pinFairDec: 1 / Math.min(pPow, pShin) }));
-              }
-            });
-            return;
-          }
+                const dSoft = softOut.price;
+                const dPinSame = matched.same.price;
+                const dPinOpp = matched.opp.price;
 
-          // --- CASE B: 2-WAY US MAINLINES (ML, .5 SPREAD, .5 TOTAL) ---
-          if (sOuts.length === 2 && pOuts.length === 2) {
-            const sanity = checkSoftSanity(sOuts.map(o => o.price), false);
-            if (!sanity.ok) {
-              if (sanity.reason === 'impossible_neg_vig') {
-                glitches.push({ bookAbbr, sportAbbr, mkKey, overPct: sanity.overroundPct });
-                quarantine[qKey] = { until: nowMs + QUARANTINE_TTL_MS };
-                quarantineChanged = true;
+                if (leanRow.markets[mk.key]) {
+                  const lbl = formatOutcomeLabel(mk.key, softOut);
+                  if (leanRow.markets[mk.key].outcomes.includes(lbl)) {
+                    if (!leanRow.markets[mk.key].rows[sb.key]) leanRow.markets[mk.key].rows[sb.key] = {};
+                    leanRow.markets[mk.key].rows[sb.key][lbl] = dSoft;
+                  }
+                }
+
+                const pMult = devigMultiplicative([dPinSame, dPinOpp])[0];
+                const pPow  = devigPower([dPinSame, dPinOpp])[0];
+                const pShin = devigShin([dPinSame, dPinOpp])[0];
+
+                const pick = formatOutcomeLabel(mk.key, softOut) + (mk.key === 'h2h' ? ' ML' : '');
+                const pinOppLbl = formatOutcomeLabel(mk.key, matched.opp) + (mk.key === 'h2h' ? ' ML' : '');
+                const pinLabel = `PIN ${pinOppLbl} ${fmtBoth(dPinOpp)}`;
+                const matchesBook = (activeBookFilter === 'ALL' || sb.key === activeBookFilter);
+
+                // Section 1: Active Promo
+                if (matchesBook && dSoft >= minDec) {
+                  if (mode === 'sc' || mode === 'dazn_500') {
+                    const effStake = mode === 'dazn_500' ? 500 : stake;
+                    const effRef = mode === 'dazn_500' ? 1.0 : refundFrac;
+                    const m = computeNoSweatMetrics(effStake, dSoft, dPinOpp, effRef, fbConvFrac);
+                    if (m.holdPct <= 5.5 && dSoft <= 5.5) {
+                      promoPlays.push({
+                        kind: 'sc', sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                        market: mk.key, pick, dSoft, pinLabel, dPinOpp, ...m
+                      });
+                    }
+                  } else if (mode === 'lh') {
+                    const m = computeLowHoldMetrics(stake, dSoft, dPinOpp);
+                    if (m.holdPct <= 4.5 && dSoft <= 4.0) {
+                      promoPlays.push({
+                        kind: 'lh', sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                        market: mk.key, pick, dSoft, pinLabel, dPinOpp, stake, ...m
+                      });
+                    }
+                  } else if (mode === 'fb') {
+                    const m = computeFreeBetMetrics(stake, dSoft, dPinOpp, pPow, pShin);
+                    if (dSoft >= 3.0 && dSoft <= 8.5 && (m.worstConvPct >= 65 || m.hedgedConvPct >= 63)) {
+                      promoPlays.push({
+                        kind: 'fb', sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                        market: mk.key, pick, dSoft, pinLabel, dPinOpp, stake, ...m
+                      });
+                    }
+                  }
+                }
+
+                // Section 2: Low-Hold Qualifiers
+                const lh = computeLowHoldMetrics(stake, dSoft, dPinOpp);
+                if (dSoft >= 1.50 && dSoft <= 4.0 && lh.holdPct <= 3.8) {
+                  lowHoldPlays.push({
+                    sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                    market: mk.key, pick, dSoft, pinLabel, dPinOpp, refStake: stake,
+                    overroundPct: lh.holdPct, qualCostRef: lh.qualCost, pinHedgeRef: lh.pinHedge
+                  });
+                }
+
+                // Section 3: Free Bets (SNR)
+                if (dSoft >= 3.20 && dSoft <= 8.50) {
+                  const fb = computeFreeBetMetrics(Math.max(10, stake), dSoft, dPinOpp, pPow, pShin);
+                  if (fb.worstConvPct >= 65.0 || fb.hedgedConvPct >= 63.0) {
+                    const tag = (fb.worstConvPct >= 70.0 && dSoft >= 3.50 && dSoft <= 5.05)
+                      ? '🔥 UNHEDGED <=$25'
+                      : (fb.hedgedConvPct >= 63.0 ? '🛡️ HEDGE >=$100' : 'WATCH');
+                    fbPlays.push({
+                      sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                      market: mk.key, pick, dSoft, pinLabel, dPinOpp, tag, ...fb
+                    });
+                  }
+                }
+
+                // Section 4: +EV & Clean Parlay Legs
+                const evPct = (pMult * dSoft - 1) * 100;
+                const fairDec = 1 / pMult;
+                if (evPct >= 2.0 || (mode === 'std' && matchesBook && evPct >= -2.5 && dSoft >= 1.40 && dSoft <= 2.60)) {
+                  evPlays.push({
+                    sport: sportLabel, timeAst, game, bookKey: sb.key, bookAbbr: bMeta.abbr,
+                    market: mk.key, pick, dSoft, fairDec, evPct,
+                    signal: evPct >= 3.0 ? 'TIER 4 +EV' : (evPct >= 0 ? 'SOFT +EV' : 'CLEAN PARLAY')
+                  });
+                }
               }
-              return;
+              if (marketMatchedAny) gameValidSet.add(sb.key);
             }
-
-            let matchedAny = false;
-            sOuts.forEach(so => {
-              const pair = matchTwoWayOutcome(mkKey, so, pOuts);
-              if (!pair) return;
-              matchedAny = true;
-
-              const dSoft = so.price;
-              const dPinSame = pair.same.price;
-              const dPinOpp = pair.opp.price;
-              const pickLbl = formatOutcomeLabel(mkKey, so);
-              const pinOppLbl = formatOutcomeLabel(mkKey, pair.opp);
-
-              if (leanRow.markets[mkKey] && leanRow.markets[mkKey].outcomes.includes(pickLbl)) {
-                if (!leanRow.markets[mkKey].rows[sb.key]) leanRow.markets[mkKey].rows[sb.key] = {};
-                leanRow.markets[mkKey].rows[sb.key][pickLbl] = dSoft;
-              }
-
-              const pMult = devigMultiplicative([dPinSame, dPinOpp])[0];
-              const pPow = devigPower([dPinSame, dPinOpp])[0];
-              const pShin = devigShin([dPinSame, dPinOpp])[0];
-              const pFair = (dPinSame >= 1.66 && dPinSame <= 2.50) ? pMult : Math.min(pPow, pShin);
-              const evPct = (pFair * dSoft - 1) * 100;
-
-              const matchesBook = (state.promoBook === 'ALL' || sb.key === state.promoBook);
-              const baseObj = {
-                sport: sportAbbr, game: gameLabel, gameKey: gameLabel, timeAst, startMs,
-                bookKey: sb.key, bookAbbr, pick: pickLbl, dSoft, dPinOpp,
-                pinLabel: 'PIN ' + pinOppLbl + ' ' + fmtBoth(dPinOpp), isSoccerSyn: false
-              };
-
-              // Low-Hold
-              if (dSoft >= state.promoMinDec && dSoft <= 3.60) {
-                const lh = computeLowHoldMetrics(state.promoStake, dSoft, dPinOpp, state.promoBonus);
-                if (lh.holdPct <= 4.0) lowHoldAll.push(Object.assign({}, baseObj, lh));
-                if (matchesBook && state.promoMode === 'lh' && lh.holdPct <= 4.6) {
-                  activePromoPlays.push(Object.assign({}, baseObj, lh, { mode: 'lh' }));
-                }
-              }
-
-              // No Sweat / 2nd Chance
-              if (matchesBook && state.promoMode === 'sc' && dSoft >= state.promoMinDec && dSoft <= 5.50) {
-                const sc = computeNoSweatMetrics(state.promoStake, state.promoRefundPct, state.promoConvPct, dSoft, dPinOpp);
-                if (sc.holdPct <= 5.5) {
-                  activePromoPlays.push(Object.assign({}, baseObj, sc, { mode: 'sc' }));
-                }
-              }
-
-              // Single Free Bet (SNR)
-              if (dSoft >= 3.00 && dSoft <= 8.50) {
-                const fb = computeSingleFbMetrics(state.promoStake, dSoft, dPinOpp, pPow, pShin, state.pureHouse);
-                if (fb.worstPct >= 65.0 || fb.hedgedPct >= 63.0) {
-                  fbPlays.push(Object.assign({}, baseObj, fb));
-                  if (matchesBook && state.promoMode === 'fb1') {
-                    activePromoPlays.push(Object.assign({}, baseObj, fb, { mode: 'fb1' }));
-                  }
-                }
-              }
-
-              // 2-Leg Free Bet Pool
-              if (matchesBook && state.promoMode === 'fb2' && dSoft >= 1.65 && dSoft <= 2.65) {
-                const holdPct = (1 / dSoft + 1 / dPinOpp - 1) * 100;
-                if (holdPct <= 4.2) twoLegPool.push(Object.assign({}, baseObj, { holdPct }));
-              }
-
-              // +EV Radar
-              if (evPct >= 3.0 && dSoft <= 5.50) {
-                evPlays.push(Object.assign({}, baseObj, { evPct, pinFairDec: 1 / pFair }));
-              }
-            });
-
-            if (matchedAny) gameValidBookSet[sb.key] = true;
           }
-        });
-      });
+        }
 
-      Object.keys(gameValidBookSet).forEach(bk => {
-        if (leagueCounts[sportAbbr].byBook[bk] !== undefined) leagueCounts[sportAbbr].byBook[bk]++;
-      });
+        for (const k of gameValidSet) validBookHits[k] = (validBookHits[k] || 0) + 1;
+        if (Object.keys(leanRow.markets).length > 0) leanBoard.push(leanRow);
+      }
 
-      if (Object.keys(leanRow.markets).length > 0) leanBoard.push(leanRow);
-    });
-
-    if (quarantineChanged) saveQuarantine(quarantine);
-
-    // --- BUILD STAGGERED 2-LEG FREE BET PAIRS (WHEN MODE == 'fb2') ---
-    if (state.promoMode === 'fb2' && twoLegPool.length >= 2) {
-      // Keep top 20 cleanest legs per book
-      twoLegPool.sort((a, b) => a.holdPct - b.holdPct);
-      const topLegs = twoLegPool.slice(0, 24);
-      const minGapMs = state.promoStaggerHrs * 3600 * 1000;
-      const pairs = [];
-      for (let i = 0; i < topLegs.length; i++) {
-        for (let j = 0; j < topLegs.length; j++) {
-          const l1 = topLegs[i], l2 = topLegs[j];
-          if (l1.bookKey !== l2.bookKey) continue;
-          if (l1.game === l2.game) continue;
-          if ((l2.startMs - l1.startMs) < minGapMs) continue; // Leg 2 must start >= gap after Leg 1!
-          const m = computeTwoLegFbMetrics(state.promoStake, l1, l2, state.pinBal);
-          if (m.convPct >= 52.0) {
-            pairs.push(Object.assign({
-              mode: 'fb2', bookAbbr: l1.bookAbbr, bookKey: l1.bookKey,
-              leg1: l1, leg2: l2, gameKey: l1.game + ' + ' + l2.game
-            }, m));
+      if (leagueGames > 0) {
+        for (const bk of softBooksEnabled) {
+          if ((validBookHits[bk] || 0) === 0) {
+            const abbr = (BOOK_MAP[bk] && BOOK_MAP[bk].abbr) || bk.toUpperCase();
+            blindSpots.push(`${abbr} 0/${leagueGames} ${sportLabel}`);
           }
         }
       }
-      // Prioritize pairs that fit inside live PinBal first, then highest conversion %
-      pairs.sort((a, b) => {
-        if (a.fitsPinBal !== b.fitsPinBal) return a.fitsPinBal ? -1 : 1;
-        return b.convPct - a.convPct;
-      });
-      pairs.slice(0, 5).forEach(p => activePromoPlays.push(p));
     }
 
-    // Sort Sections
-    if (state.promoMode === 'lh') activePromoPlays.sort((a, b) => a.holdPct - b.holdPct);
-    else if (state.promoMode === 'sc') activePromoPlays.sort((a, b) => b.lockedProfit - a.lockedProfit);
-    else if (state.promoMode === 'fb1') activePromoPlays.sort((a, b) => Math.max(b.worstPct, b.hedgedPct) - Math.max(a.worstPct, a.hedgedPct));
-
-    lowHoldAll.sort((a, b) => a.holdPct - b.holdPct);
-    fbPlays.sort((a, b) => Math.max(b.worstPct, b.hedgedPct) - Math.max(a.worstPct, a.hedgedPct));
-    evPlays.sort((a, b) => b.evPct - a.evPct);
-    leanBoard.sort((a, b) => a.startMs - b.startMs);
-
-    // Blind spots
-    const blindSpots = [];
-    Object.keys(leagueCounts).forEach(sp => {
-      const lc = leagueCounts[sp];
-      if (lc.total === 0) return;
-      softBooksEnabled.forEach(bk => {
-        if (lc.byBook[bk] === 0) blindSpots.push(BOOK_MAP[bk].abbr + ' 0/' + lc.total + ' ' + sp);
-      });
-    });
-
     return {
-      activePromo: dedupeByGame(activePromoPlays, 5),
-      lowHoldAll: dedupeByGame(lowHoldAll, 6),
-      fbPlays: dedupeByGame(fbPlays, 6),
-      evPlays: dedupeByGame(evPlays, 6),
-      leanBoard,
+      totalGames,
       glitches,
-      staleCount: staleCount.n,
+      staleAlerts,
       blindSpots,
-      quarantineCount: Object.keys(quarantine).length
+      promoPlays: dedupeTop(promoPlays, 8, (a, b) => {
+        if (a.kind === 'sc') return b.lockedProfit - a.lockedProfit;
+        if (a.kind === 'lh') return b.qualCost - a.qualCost;
+        return b.hedgedConvPct - a.hedgedConvPct;
+      }),
+      lowHoldPlays: dedupeTop(lowHoldPlays, 8, (a, b) => a.overroundPct - b.overroundPct),
+      fbPlays: dedupeTop(fbPlays, 8, (a, b) => Math.max(b.worstConvPct, b.hedgedConvPct) - Math.max(a.worstConvPct, a.hedgedConvPct)),
+      evPlays: dedupeTop(evPlays, 10, (a, b) => b.evPct - a.evPct),
+      leanBoard
     };
   }
 
   // =========================================================================
-  // 5. LIVE API FETCHING (0-CREDIT /events PRE-CHECK + 15-MIN CACHE)
+  // 5. LIVE ODDS API FETCH (0-CREDIT /events PRE-CHECK + 15-MIN CACHE)
   // =========================================================================
-  function getCacheKey(presetKey) {
-    return presetKey + '|' + state.horizonHrs + '|' + state.books.join(',');
+  function getCacheKey() {
+    return [state.preset, state.horizonHrs, state.books.join(',')].join('|');
   }
 
-  function readCache(presetKey) {
+  function readCache(key) {
     try {
       const raw = localStorage.getItem(LS_CACHE);
       if (!raw) return null;
-      const c = JSON.parse(raw);
-      if (c.key !== getCacheKey(presetKey)) return null;
-      if ((Date.now() - c.ts) > CACHE_TTL_MS) return null;
-      return c;
-    } catch (e) { return null; }
-  }
-
-  function writeCache(presetKey, events) {
-    try {
-      localStorage.setItem(LS_CACHE, JSON.stringify({ key: getCacheKey(presetKey), ts: Date.now(), events }));
+      const obj = JSON.parse(raw);
+      if (obj && obj.key === key && (Date.now() - obj.ts) < CACHE_TTL_MS) return obj.bundles;
     } catch (e) {}
+    return null;
   }
 
-  function computeDailyPace(creditsLeft) {
-    if (typeof creditsLeft !== 'number') return null;
-    const now = new Date();
-    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-    const daysLeft = Math.max(1, endOfMonth.getDate() - now.getDate() + 1);
-    const spendable = Math.max(0, creditsLeft - MIN_CREDITS_LOCK);
-    return round2(spendable / daysLeft);
+  function writeCache(key, bundles) {
+    try { localStorage.setItem(LS_CACHE, JSON.stringify({ key, ts: Date.now(), bundles })); } catch (e) {}
   }
 
   async function checkCreditsZeroCost() {
-    if (!state.apiKey) { toast('Paste your Odds API key first'); return; }
+    if (!state.apiKey) { toast('Enter API Key first'); return; }
     try {
-      const resp = await fetch('https://api.the-odds-api.com/v4/sports/?apiKey=' + encodeURIComponent(state.apiKey));
-      const rem = Number(resp.headers.get('x-requests-remaining'));
-      if (!isNaN(rem)) {
-        state.creditsLeft = rem;
+      const resp = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(state.apiKey)}`);
+      const rem = resp.headers.get('x-requests-remaining');
+      if (rem !== null && !isNaN(Number(rem))) {
+        state.creditsLeft = Number(rem);
         saveState();
         updateHeader();
-        toast('Credits Left: ' + rem + ' (0 cr used)');
-      } else if (!resp.ok) {
-        toast('API Key Error (HTTP ' + resp.status + ')');
+        toast(`Credits remaining: ${state.creditsLeft} (0 cr used)`);
+      } else {
+        toast('Could not read credits header (check API key)');
       }
     } catch (e) {
       toast('Network error checking credits');
     }
   }
 
-  async function runLiveScan(forceFresh) {
+  async function runLiveScan(forceRefresh = false) {
     if (!state.apiKey) {
       openModal('modalSetup');
-      toast('Add your free Odds API key first');
+      toast('Add your Odds API key first');
       return;
     }
-    if (typeof state.creditsLeft === 'number' && state.creditsLeft <= MIN_CREDITS_LOCK) {
-      showBanner('danger', '🔒 Engine 3 Lock Active: Only ' + state.creditsLeft + ' credits left (<= ' + MIN_CREDITS_LOCK + ' floor). Scans blocked to protect your NHL robot.');
+    const unlockOnce = document.getElementById('chkUnlockOnce').checked;
+    if (state.creditsLeft !== null && state.creditsLeft <= MIN_CREDITS_LOCK && !unlockOnce) {
+      toast('Blocked by 120-credit Engine 3 Lock');
       return;
     }
 
-    const preset = PRESETS[state.preset] || PRESETS.quick_ml;
-    if (!forceFresh) {
-      const cached = readCache(state.preset);
+    const presetObj = PRESETS[state.preset] || PRESETS.evening_full;
+    const cacheKey = getCacheKey();
+    const nowMs = Date.now();
+
+    if (!forceRefresh) {
+      const cached = readCache(cacheKey);
       if (cached) {
-        lastScanData = { events: cached.events, presetKey: state.preset, stampAst: formatAstTime(new Date(cached.ts).toISOString()), isDemo: false, fromCache: true };
+        lastBundles = cached;
+        lastScanNowMs = nowMs;
+        lastAnalysis = analyzeEvents(cached, nowMs);
+        lastMeta = { stampAst: formatAst(new Date(nowMs).toISOString()), presetLabel: presetObj.label, creditsUsed: 0, fromCache: true };
         renderResults();
-        toast('Loaded 15m cache (0 cr used)');
+        toast('Loaded from 15-min cache (0 cr)');
         return;
       }
     }
 
-    const btn = $('btnScan');
+    const btn = document.getElementById('btnScan');
     btn.disabled = true;
-    btn.textContent = '⏳ Checking active games (0 cr)...';
-    clearBanners();
+    btn.textContent = 'Scanning (0-cr pre-check)...';
+
+    const minStartMs = nowMs + 15 * 60 * 1000;
+    const maxStartMs = nowMs + state.horizonHrs * 3600 * 1000;
+    const bookParam = state.books.join(',');
+    const mktParam = presetObj.markets.join(',');
+    const bundles = [];
+    let creditsUsed = 0;
 
     try {
-      const nowMs = Date.now();
-      const minMs = nowMs + MIN_MINS_TO_START * 60 * 1000;
-      const maxMs = nowMs + state.horizonHrs * 3600 * 1000;
-      const allEvents = [];
-      let creditsUsedThisRun = 0;
+      for (const sp of presetObj.sports) {
+        // Step A: 0-credit /events pre-check
+        const evResp = await fetch(`https://api.the-odds-api.com/v4/sports/${sp.key}/events?apiKey=${encodeURIComponent(state.apiKey)}`);
+        if (!evResp.ok) continue;
+        const evList = await evResp.json();
+        const hasUpcoming = Array.isArray(evList) && evList.some(e => {
+          const t = Date.parse(e.commence_time);
+          return Number.isFinite(t) && t >= minStartMs && t <= maxStartMs;
+        });
+        if (!hasUpcoming) continue;
 
-      if (state.preset === 'next_up') {
-        btn.textContent = '⚡ Scanning Next-Up (1 cr)...';
-        const url = 'https://api.the-odds-api.com/v4/sports/upcoming/odds/?apiKey=' + encodeURIComponent(state.apiKey) +
-          '&bookmakers=' + encodeURIComponent(state.books.join(',')) +
-          '&markets=h2h&oddsFormat=decimal';
-        const r = await fetch(url);
-        const rem = Number(r.headers.get('x-requests-remaining'));
-        if (!isNaN(rem)) state.creditsLeft = rem;
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const arr = await r.json();
-        creditsUsedThisRun += 1;
-        arr.forEach(ev => allEvents.push(ev));
-      } else {
-        // 0-Credit /events pre-check so off-season or empty leagues cost 0 credits!
-        const activeSports = [];
-        for (let i = 0; i < preset.sports.length; i++) {
-          const sp = preset.sports[i];
-          try {
-            const er = await fetch('https://api.the-odds-api.com/v4/sports/' + sp + '/events?apiKey=' + encodeURIComponent(state.apiKey));
-            if (!er.ok) continue;
-            const evs = await er.json();
-            const hasUpcoming = evs.some(e => {
-              const t = Date.parse(e.commence_time);
-              return !isNaN(t) && t >= minMs && t <= maxMs;
-            });
-            if (hasUpcoming) activeSports.push(sp);
-          } catch (e) {}
-        }
-
-        if (activeSports.length === 0) {
-          showBanner('info', 'No upcoming Tier-A games in your ' + state.horizonHrs + 'h window — 0 credits spent!');
-          btn.disabled = false;
-          updateScanButton();
-          return;
-        }
-
-        for (let i = 0; i < activeSports.length; i++) {
-          const sp = activeSports[i];
-          btn.textContent = '⚡ Fetching ' + (TIER_A_LEAGUES[sp] ? TIER_A_LEAGUES[sp].abbr : sp) + ' (' + (i + 1) + '/' + activeSports.length + ')...';
-          const url = 'https://api.the-odds-api.com/v4/sports/' + sp + '/odds/?apiKey=' + encodeURIComponent(state.apiKey) +
-            '&bookmakers=' + encodeURIComponent(state.books.join(',')) +
-            '&markets=' + encodeURIComponent(preset.markets.join(',')) +
-            '&oddsFormat=decimal';
-          const r = await fetch(url);
-          const rem = Number(r.headers.get('x-requests-remaining'));
-          if (!isNaN(rem)) state.creditsLeft = rem;
-          if (!r.ok) continue;
-          const arr = await r.json();
-          creditsUsedThisRun += preset.markets.length;
-          arr.forEach(ev => allEvents.push(ev));
-        }
+        // Step B: Live odds pull (1 region billing since books <= 10)
+        btn.textContent = `Fetching ${sp.label}...`;
+        const url = `https://api.the-odds-api.com/v4/sports/${sp.key}/odds/?apiKey=${encodeURIComponent(state.apiKey)}&bookmakers=${encodeURIComponent(bookParam)}&markets=${encodeURIComponent(mktParam)}&oddsFormat=decimal`;
+        const oddsResp = await fetch(url);
+        const rem = oddsResp.headers.get('x-requests-remaining');
+        const used = oddsResp.headers.get('x-requests-last');
+        if (rem !== null && !isNaN(Number(rem))) state.creditsLeft = Number(rem);
+        if (used !== null && !isNaN(Number(used))) creditsUsed += Number(used);
+        if (!oddsResp.ok) continue;
+        const events = await oddsResp.json();
+        bundles.push({ sportLabel: sp.label, isSoccer: sp.isSoccer, events });
       }
 
-      writeCache(state.preset, allEvents);
-      state.lastSyncAst = formatAstTime(new Date().toISOString());
+      document.getElementById('chkUnlockOnce').checked = false;
       saveState();
+      writeCache(cacheKey, bundles);
+      lastBundles = bundles;
+      lastScanNowMs = Date.now();
+      lastAnalysis = analyzeEvents(bundles, lastScanNowMs);
+      lastMeta = { stampAst: formatAst(new Date().toISOString()), presetLabel: presetObj.label, creditsUsed, fromCache: false };
       updateHeader();
-      lastScanData = { events: allEvents, presetKey: state.preset, stampAst: state.lastSyncAst, isDemo: false, fromCache: false };
       renderResults();
-      toast('Scan done (' + creditsUsedThisRun + ' cr used)');
-    } catch (err) {
-      showBanner('danger', 'Scan error: ' + err.message);
+      toast(`Scan done (${creditsUsed} cr used)`);
+    } catch (e) {
+      toast('Scan failed — check connection/API key');
     } finally {
       btn.disabled = false;
-      updateScanButton();
+      updateScanBtn();
     }
   }
 
   // =========================================================================
-  // 6. 0-CREDIT DEMO DATA (TESTS ALL 4 PROMO MODES + GLITCH + STALE GUARDS)
+  // 6. 0-CREDIT DEMO DATASET (TESTS ALL v5.2 GUARDS)
   // =========================================================================
-  function buildDemoEvents() {
-    const now = Date.now();
-    const iso = (hrs) => new Date(now + hrs * 3600 * 1000).toISOString();
-    const updNow = new Date(now - 30 * 1000).toISOString();
-    const updStale = new Date(now - 20 * 60 * 1000).toISOString();
+  function buildDemoBundles(nowMs) {
+    const t1 = new Date(nowMs + 2 * 3600 * 1000).toISOString();
+    const t2 = new Date(nowMs + 4 * 3600 * 1000).toISOString();
+    const freshTs = new Date(nowMs - 60 * 1000).toISOString();
+    const staleTs = new Date(nowMs - 20 * 60 * 1000).toISOString();
     return [
       {
-        id: 'demo_nfl_1', sport_key: 'americanfootball_nfl', commence_time: iso(2),
-        away_team: 'Pittsburgh Steelers', home_team: 'Jacksonville Jaguars',
-        bookmakers: [
-          { key: 'pinnacle', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Pittsburgh Steelers', price: 2.15 }, { name: 'Jacksonville Jaguars', price: 1.78 }] },
-            { key: 'spreads', last_update: updNow, outcomes: [{ name: 'Pittsburgh Steelers', point: 2.5, price: 1.95 }, { name: 'Jacksonville Jaguars', point: -2.5, price: 1.94 }] },
-            { key: 'totals', last_update: updNow, outcomes: [{ name: 'Over', point: 44.5, price: 1.95 }, { name: 'Under', point: 44.5, price: 1.93 }] }
-          ]},
-          { key: 'betvictor', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Pittsburgh Steelers', price: 2.10 }, { name: 'Jacksonville Jaguars', price: 1.75 }] },
-            { key: 'spreads', last_update: updNow, outcomes: [{ name: 'Pittsburgh Steelers', point: 2.5, price: 1.91 }, { name: 'Jacksonville Jaguars', point: -2.5, price: 1.91 }] }
-          ]},
-          { key: 'leovegas', markets: [
-            { key: 'spreads', last_update: updNow, outcomes: [{ name: 'Pittsburgh Steelers', point: 2.5, price: 1.92 }, { name: 'Jacksonville Jaguars', point: -2.5, price: 1.88 }] }
-          ]},
-          { key: 'bwin', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Pittsburgh Steelers', price: 2.12 }, { name: 'Jacksonville Jaguars', price: 1.74 }] }
-          ]}
-        ]
+        sportLabel: 'NBA', isSoccer: false,
+        events: [{
+          commence_time: t1, away_team: 'Boston Celtics', home_team: 'Miami Heat',
+          bookmakers: [
+            { key: 'pinnacle', markets: [
+              { key: 'h2h', last_update: freshTs, outcomes: [{ name: 'Boston Celtics', price: 1.56 }, { name: 'Miami Heat', price: 2.58 }] },
+              { key: 'totals', last_update: freshTs, outcomes: [{ name: 'Over', point: 218.5, price: 1.94 }, { name: 'Under', point: 218.5, price: 1.94 }] }
+            ]},
+            { key: 'bwin_de', markets: [
+              { key: 'h2h', last_update: freshTs, outcomes: [{ name: 'Boston Celtics', price: 1.53 }, { name: 'Miami Heat', price: 2.55 }] },
+              { key: 'totals', last_update: freshTs, outcomes: [{ name: 'Over', point: 218.5, price: 1.91 }, { name: 'Under', point: 218.5, price: 1.91 }] }
+            ]},
+            { key: 'betway', markets: [
+              { key: 'h2h', last_update: freshTs, outcomes: [{ name: 'Boston Celtics', price: 1.55 }, { name: 'Miami Heat', price: 2.55 }] }
+            ]},
+            { key: 'leovegas', markets: [
+              { key: 'h2h', last_update: staleTs, outcomes: [{ name: 'Boston Celtics', price: 1.50 }, { name: 'Miami Heat', price: 2.80 }] }
+            ]}
+          ]
+        }]
       },
       {
-        id: 'demo_nba_1', sport_key: 'basketball_nba', commence_time: iso(6.5),
-        away_team: 'Miami Heat', home_team: 'Denver Nuggets',
-        bookmakers: [
-          { key: 'pinnacle', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Miami Heat', price: 4.35 }, { name: 'Denver Nuggets', price: 1.25 }] },
-            { key: 'spreads', last_update: updNow, outcomes: [{ name: 'Miami Heat', point: 8.5, price: 1.94 }, { name: 'Denver Nuggets', point: -8.5, price: 1.95 }] }
-          ]},
-          { key: 'betvictor', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Miami Heat', price: 4.30 }, { name: 'Denver Nuggets', price: 1.22 }] },
-            { key: 'spreads', last_update: updNow, outcomes: [{ name: 'Miami Heat', point: 8.5, price: 1.91 }, { name: 'Denver Nuggets', point: -8.5, price: 1.90 }] }
-          ]},
-          { key: 'leovegas', markets: [
-            { key: 'spreads', last_update: updNow, outcomes: [{ name: 'Miami Heat', point: 8.5, price: 1.90 }, { name: 'Denver Nuggets', point: -8.5, price: 1.88 }] }
-          ]},
-          { key: 'betway', markets: [
-            { key: 'h2h', last_update: updStale, outcomes: [{ name: 'Miami Heat', price: 4.50 }, { name: 'Denver Nuggets', price: 1.20 }] }
-          ]}
-        ]
-      },
-      {
-        id: 'demo_nhl_glitch', sport_key: 'icehockey_nhl', commence_time: iso(3),
-        away_team: 'Buffalo Sabres', home_team: 'Ottawa Senators',
-        bookmakers: [
-          { key: 'pinnacle', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Buffalo Sabres', price: 2.24 }, { name: 'Ottawa Senators', price: 1.72 }] },
-            { key: 'totals', last_update: updNow, outcomes: [{ name: 'Over', point: 6.0, price: 1.95 }, { name: 'Under', point: 6.0, price: 1.93 }] }
-          ]},
-          { key: 'betway', markets: [
-            // Simulated 3-way regulation glitch (sum of 1/p = 0.84 < 0.99 -> must be BLOCKED!)
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Buffalo Sabres', price: 2.80 }, { name: 'Ottawa Senators', price: 2.08 }] }
-          ]},
-          { key: 'betvictor', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Buffalo Sabres', price: 2.20 }, { name: 'Ottawa Senators', price: 1.70 }] },
-            { key: 'totals', last_update: updNow, outcomes: [{ name: 'Over', point: 6.0, price: 1.91 }, { name: 'Under', point: 6.0, price: 1.91 }] }
-          ]}
-        ]
-      },
-      {
-        id: 'demo_epl_1', sport_key: 'soccer_epl', commence_time: iso(4),
-        away_team: 'Tottenham Hotspur', home_team: 'Hull City',
-        bookmakers: [
-          { key: 'pinnacle', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Hull City', price: 4.58 }, { name: 'Draw', price: 3.69 }, { name: 'Tottenham Hotspur', price: 1.84 }] }
-          ]},
-          { key: 'betvictor', markets: [
-            { key: 'h2h', last_update: updNow, outcomes: [{ name: 'Hull City', price: 4.50 }, { name: 'Draw', price: 3.60 }, { name: 'Tottenham Hotspur', price: 1.80 }] }
-          ]}
-        ]
+        sportLabel: 'NHL', isSoccer: false,
+        events: [{
+          commence_time: t2, away_team: 'Toronto Maple Leafs', home_team: 'Ottawa Senators',
+          bookmakers: [
+            { key: 'pinnacle', markets: [
+              { key: 'h2h', last_update: freshTs, outcomes: [{ name: 'Toronto Maple Leafs', price: 1.72 }, { name: 'Ottawa Senators', price: 2.25 }] },
+              { key: 'totals', last_update: freshTs, outcomes: [{ name: 'Over', point: 6.5, price: 2.02 }, { name: 'Under', point: 6.5, price: 1.88 }] }
+            ]},
+            // Broken 3-way regulation Betway NHL glitch (-16% vig) -> must be auto-quarantined!
+            { key: 'betway', markets: [
+              { key: 'h2h', last_update: freshTs, outcomes: [{ name: 'Toronto Maple Leafs', price: 2.15 }, { name: 'Ottawa Senators', price: 2.75 }] }
+            ]},
+            { key: 'sport888', markets: [
+              { key: 'h2h', last_update: freshTs, outcomes: [{ name: 'Toronto Maple Leafs', price: 1.71 }, { name: 'Ottawa Senators', price: 2.20 }] },
+              { key: 'totals', last_update: freshTs, outcomes: [{ name: 'Over', point: 6.5, price: 1.98 }, { name: 'Under', point: 6.5, price: 1.85 }] }
+            ]},
+            { key: 'betvictor', markets: [
+              { key: 'h2h', last_update: freshTs, outcomes: [{ name: 'Toronto Maple Leafs', price: 1.69 }, { name: 'Ottawa Senators', price: 2.22 }] }
+            ]}
+          ]
+        }]
       }
     ];
   }
 
   function runDemo() {
-    clearBanners();
-    lastScanData = {
-      events: buildDemoEvents(),
-      presetKey: state.preset,
-      stampAst: formatAstTime(new Date().toISOString()) + ' (DEMO)',
-      isDemo: true, fromCache: false
-    };
+    const nowMs = Date.now();
+    lastBundles = buildDemoBundles(nowMs);
+    lastScanNowMs = nowMs;
+    lastAnalysis = analyzeEvents(lastBundles, nowMs);
+    lastMeta = { stampAst: formatAst(new Date(nowMs).toISOString()), presetLabel: '👁️ Demo Mode (0 cr)', creditsUsed: 0, fromCache: false };
     renderResults();
-    toast('Demo loaded (0 credits used)');
+    toast('Demo loaded (0 credits)');
   }
 
   // =========================================================================
-  // 7. RENDERING + COMPACT GEMINI EXPORT
+  // 7. RENDERING & GEMINI COPY EXPORT
   // =========================================================================
   function esc(s) {
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\x22/g,'&quot;');
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
 
-  function promoModeLabel() {
-    if (state.promoMode === 'lh') return 'Low-Hold $' + state.promoStake + ' (Min ' + state.promoMinDec.toFixed(2) + ')';
-    if (state.promoMode === 'sc') return 'No Sweat $' + state.promoStake + ' (' + state.promoRefundPct + '% Refund)';
-    if (state.promoMode === 'fb2') return '2-Leg Staggered FB $' + state.promoStake + ' (>=' + state.promoStaggerHrs + 'h gap)';
-    return 'Single Free Bet / Credit $' + state.promoStake;
+  function computeDailyPace() {
+    if (state.creditsLeft === null) return '--/d';
+    const now = new Date();
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    const daysLeft = Math.max(1, lastDay - now.getDate() + 1);
+    const usable = Math.max(0, state.creditsLeft - MIN_CREDITS_LOCK);
+    return (usable / daysLeft).toFixed(1) + ' cr/d';
+  }
+
+  function updateHeader() {
+    const t2 = Math.round(state.pureHouse * 0.03);
+    document.getElementById('kpiPin').textContent = '$' + Number(state.pinBal).toFixed(2);
+    document.getElementById('kpiHouse').textContent = `$${Math.round(state.pureHouse)} / ~$${t2}`;
+    const crEl = document.getElementById('kpiCr');
+    if (state.creditsLeft === null) {
+      crEl.textContent = '--'; crEl.className = 'kpi-val';
+    } else {
+      crEl.textContent = String(state.creditsLeft);
+      crEl.className = 'kpi-val ' + (state.creditsLeft <= MIN_CREDITS_LOCK ? 'bad' : (state.creditsLeft <= 180 ? 'warn' : 'ok'));
+    }
+    document.getElementById('kpiPace').textContent = computeDailyPace();
+    document.getElementById('horizonLabel').textContent = `Horizon: ${state.horizonHrs}h`;
+    document.getElementById('btnOddsFmt').textContent = state.oddsFmt;
+
+    const lockBox = document.getElementById('reserveLockBox');
+    if (state.creditsLeft !== null && state.creditsLeft <= MIN_CREDITS_LOCK) lockBox.classList.remove('hidden');
+    else lockBox.classList.add('hidden');
+
+    const modeLabels = {
+      dazn_500: 'DAZN $500 No Sweat',
+      sc: `No Sweat $${state.stake} (${state.refundPct}%)`,
+      lh: `Low-Hold $${state.stake}`,
+      fb: `Free Bet $${state.stake}`,
+      std: 'Standard / Parlay +EV'
+    };
+    const bkLbl = state.promoBook === 'ALL' ? 'ALL' : ((BOOK_MAP[state.promoBook] && BOOK_MAP[state.promoBook].abbr) || state.promoBook.toUpperCase());
+    document.getElementById('promoSummaryTag').textContent = `${modeLabels[state.promoMode]} [${bkLbl}]`;
+    document.getElementById('hdrMode').textContent = `${modeLabels[state.promoMode]} • ${bkLbl}`;
+    document.getElementById('hdrMeta').textContent = `${lastMeta.stampAst} • ${state.books.map(k => (BOOK_MAP[k] ? BOOK_MAP[k].abbr : k)).join(',')}`;
+    updateScanBtn();
+  }
+
+  function updateScanBtn() {
+    const p = PRESETS[state.preset] || PRESETS.evening_full;
+    const maxCr = p.sports.length * p.markets.length;
+    document.getElementById('btnScan').textContent = `⚡ Scan Live Odds (≤${maxCr} cr)`;
   }
 
   function renderResults() {
-    if (!lastScanData) return;
-    const analysis = analyzeEvents(lastScanData.events, Date.now());
-    clearBanners();
+    updateHeader();
+    const bannerEl = document.getElementById('bannerArea');
+    const resEl = document.getElementById('resultsArea');
+    if (!lastAnalysis) return;
+    const a = lastAnalysis;
 
-    if (lastScanData.fromCache) {
-      $('btnForceRefresh').classList.remove('hidden');
-    } else {
-      $('btnForceRefresh').classList.add('hidden');
+    let bHtml = '';
+    if (state.promoMode === 'dazn_500') {
+      bHtml += `<div class="banner blue">ℹ️ <strong>DAZN Bet Note:</strong> Free Odds API does not carry DAZN Bet. Tap <strong>📊 SmartStake</strong> (top bar, $0/mo) to spot DAZN Bet + Pinnacle lines, then punch them into <strong>🧮 Calc</strong> for exact penny hedges!</div>`;
     }
+    if (a.glitches.length) {
+      bHtml += `<div class="banner red">🛡️ AUTO-QUARANTINED GLITCH: ${esc(a.glitches.join(' • '))}</div>`;
+    }
+    if (a.staleAlerts.length) {
+      bHtml += `<div class="banner amber">⏱️ STALE/SUSPENDED (>10m lag): ${esc(a.staleAlerts.slice(0, 5).join(' • '))}</div>`;
+    }
+    if (a.blindSpots.length) {
+      bHtml += `<div class="banner amber">⚠️ FEED BLIND SPOTS: ${esc(a.blindSpots.join(', '))}</div>`;
+    }
+    bannerEl.innerHTML = bHtml;
 
-    if (analysis.glitches.length > 0) {
-      const gTxt = analysis.glitches.map(g => g.bookAbbr + ' ' + g.sportAbbr + ' ' + g.mkKey + ' (' + g.overPct.toFixed(1) + '% vig)').join(', ');
-      showBanner('danger', '🛡️ GLITCH FILTERED (24h Quarantine): ' + gTxt);
-    }
-    if (analysis.staleCount > 0) {
-      showBanner('warn', '⏱️ STALE FILTERED: Blocked ' + analysis.staleCount + ' frozen line(s) lagging >10m behind Pinnacle.');
-    }
-    if (analysis.blindSpots.length > 0) {
-      showBanner('info', '⚠️ FEED BLIND SPOTS: ' + analysis.blindSpots.join(' • '));
-    }
-
-    const pBookLabel = state.promoBook === 'ALL' ? 'ALL BOOKS' : (BOOK_MAP[state.promoBook] ? BOOK_MAP[state.promoBook].abbr : state.promoBook.toUpperCase());
     let html = '';
 
-    // SECTION 1: ACTIVE PROMO MODE
-    html += `<div class="sec"><div class="sec-hdr"><span>1. ACTIVE PROMO — ${esc(promoModeLabel())} [${esc(pBookLabel)}]</span><span>${analysis.activePromo.length} found</span></div><div class="sec-body">`;
-    if (analysis.activePromo.length === 0) {
-      html += `<div class="empty">No matching plays for ${esc(pBookLabel)} under this promo mode. Try switching Book to <b>All Books</b> or running <b>⚖️ Evening Full</b>.</div>`;
-    } else {
-      analysis.activePromo.forEach(p => {
-        if (p.mode === 'lh') {
-          const cls = p.holdPct <= 2.8 ? 'green' : 'amber';
-          html += `<div class="play-card">
-            <div class="play-top">
-              <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtOdds(p.dSoft)}</div>
-              <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
-              <span class="badge ${cls}">Hold ${p.holdPct.toFixed(2)}%</span>
-            </div>
-            <div class="play-metrics">
-              <span class="badge blue">Pin Hedge: $${p.pinHedge.toFixed(2)}</span>
-              <span class="badge">Cost: ${fmtSigned(p.qualCost)}</span>
-              <span class="badge green">Est Net: ${fmtSigned(p.estNet)}</span>
-            </div>
-          </div>`;
-        } else if (p.mode === 'sc') {
-          const fitCls = state.pinBal >= p.minPinStart ? 'green' : 'amber';
-          html += `<div class="play-card">
-            <div class="play-top">
-              <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtOdds(p.dSoft)}</div>
-              <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
-              <span class="badge green">Lock ${fmtSigned(p.lockedProfit)}</span>
-            </div>
-            <div class="play-metrics">
-              <span class="badge blue">Pin Hedge: $${p.pinHedge.toFixed(2)}</span>
-              <span class="badge">Hold ${p.holdPct.toFixed(2)}%</span>
-              <span class="badge ${fitCls}">Peak Pin Safe: $${p.minPinStart.toFixed(0)}</span>
-            </div>
-          </div>`;
-        } else if (p.mode === 'fb2') {
-          const fitCls = p.fitsPinBal ? 'green' : 'red';
-          html += `<div class="play-card">
-            <div class="play-top">
-              <div>
-                <div class="play-title">${esc(p.bookAbbr)} 2-Leg FB ($${state.promoStake} → Pays $${p.parlayPayout.toFixed(2)} @ ${fmtOdds(p.parlayDec)})</div>
-                <div class="play-sub"><b>Leg 1:</b> [${esc(p.leg1.sport)}] ${esc(p.leg1.pick)} ${fmtOdds(p.leg1.dSoft)} (${esc(p.leg1.timeAst)})</div>
-                <div class="play-sub"><b>Leg 2:</b> [${esc(p.leg2.sport)}] ${esc(p.leg2.pick)} ${fmtOdds(p.leg2.dSoft)} (${esc(p.leg2.timeAst)})</div>
+    // SECTION 1: ACTIVE PROMO
+    if (state.promoMode !== 'std') {
+      html += `<div class="sec"><div class="sec-hdr"><span>1. ACTIVE PROMO (${esc(document.getElementById('promoSummaryTag').textContent)})</span><span>${a.promoPlays.length} found</span></div><div class="sec-body">`;
+      if (!a.promoPlays.length) {
+        html += `<div class="empty">No matches cleared active promo filters. Check Promo Book chip or tap <strong>📊 SmartStake</strong> for DAZN Bet / bet365.</div>`;
+      } else {
+        for (const p of a.promoPlays) {
+          if (p.kind === 'sc') {
+            const fitsPin = p.pinHedge <= state.pinBal;
+            html += `<div class="play-card">
+              <div class="play-top">
+                <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtBoth(p.dSoft)}</div>
+                <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
+                <span class="badge green">Lock ${fmtMoneySigned(p.lockedProfit)}</span>
               </div>
-              <span class="badge green">Lock ${fmtSigned(p.lockedCash)} (${p.convPct.toFixed(1)}%)</span>
-            </div>
-            <div class="play-metrics">
-              <span class="badge blue">Pin H1: $${p.H1.toFixed(2)} (${esc(p.leg1.pinLabel)})</span>
-              <span class="badge purple">Proj H2: $${p.H2.toFixed(2)}</span>
-              <span class="badge ${fitCls}">${p.fitsPinBal ? '✅ Fits PinBal' : '⚠️ Needs $' + p.peakPinNeeded.toFixed(2) + ' Pin'}</span>
-            </div>
-          </div>`;
-        } else {
-          const badgeCls = p.worstPct >= 70 ? 'green' : 'amber';
-          html += `<div class="play-card">
-            <div class="play-top">
-              <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtOdds(p.dSoft)}</div>
-              <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
-              <span class="badge ${badgeCls}">${esc(p.policy)}</span>
-            </div>
-            <div class="play-metrics">
-              <span class="badge green">Pow ${p.powPct.toFixed(1)}% / Shin ${p.shinPct.toFixed(1)}%</span>
-              <span class="badge blue">Hedge: $${p.pinHedge.toFixed(2)} → Lock $${p.lockedCash.toFixed(2)} (${p.hedgedPct.toFixed(1)}%)</span>
-            </div>
-          </div>`;
+              <div class="play-metrics">
+                <span class="badge ${p.holdPct <= 3.5 ? 'green' : 'amber'}">Hold ${p.holdPct.toFixed(2)}%</span>
+                <span class="badge blue">Pin Hedge $${p.pinHedge.toFixed(2)}</span>
+                <span class="badge ${fitsPin ? 'green' : 'amber'}">${fitsPin ? 'Fits PinBal' : 'Top-Up $' + round2(p.pinHedge - state.pinBal).toFixed(2)}</span>
+              </div>
+            </div>`;
+          } else if (p.kind === 'lh') {
+            html += `<div class="play-card">
+              <div class="play-top">
+                <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtBoth(p.dSoft)}</div>
+                <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
+                <span class="badge ${p.holdPct <= 2.8 ? 'green' : 'amber'}">Hold ${p.holdPct.toFixed(2)}%</span>
+              </div>
+              <div class="play-metrics">
+                <span class="badge">Cost ($${p.stake}): ${fmtMoneySigned(p.qualCost)}</span>
+                <span class="badge blue">Pin Hedge $${p.pinHedge.toFixed(2)}</span>
+              </div>
+            </div>`;
+          } else if (p.kind === 'fb') {
+            html += `<div class="play-card">
+              <div class="play-top">
+                <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtBoth(p.dSoft)}</div>
+                <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
+                <span class="badge green">Hedged ${p.hedgedConvPct.toFixed(1)}%</span>
+              </div>
+              <div class="play-metrics">
+                <span class="badge purple">Pow ${p.powConvPct.toFixed(1)}% / Shin ${p.shinConvPct.toFixed(1)}%</span>
+                <span class="badge blue">Pin Hedge $${p.pinHedge.toFixed(2)}</span>
+                <span class="badge green">Lock $${p.lockedCash.toFixed(2)}</span>
+              </div>
+            </div>`;
+          }
         }
-      });
-    }
-    html += `</div></div>`;
-
-    // SECTION 2: LOW-HOLD QUALIFIERS (ALL BOOKS)
-    html += `<div class="sec"><div class="sec-hdr"><span>2. BEST LOW-HOLD QUALIFIERS (ALL BOOKS — $${state.promoStake} Ref)</span><span>${analysis.lowHoldAll.length} found</span></div><div class="sec-body">`;
-    if (analysis.lowHoldAll.length === 0) {
-      html += `<div class="empty">No <= 4.0% hold lines in this preset.</div>`;
-    } else {
-      analysis.lowHoldAll.forEach(p => {
-        html += `<div class="play-card">
-          <div class="play-top">
-            <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtOdds(p.dSoft)}</div>
-            <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
-            <span class="badge ${p.holdPct <= 2.8 ? 'green' : 'amber'}">Hold ${p.holdPct.toFixed(2)}%</span>
-          </div>
-          <div class="play-metrics">
-            <span class="badge blue">Pin Hedge: $${p.pinHedge.toFixed(2)}</span>
-            <span class="badge">Cost: ${fmtSigned(p.qualCost)}</span>
-          </div>
-        </div>`;
-      });
-    }
-    html += `</div></div>`;
-
-    // SECTION 3: FREE BETS (SNR POWER/SHIN)
-    html += `<div class="sec"><div class="sec-hdr"><span>3. FREE BETS &amp; CREDITS (Power / Shin Devig)</span><span>${analysis.fbPlays.length} found</span></div><div class="sec-body">`;
-    if (analysis.fbPlays.length === 0) {
-      html += `<div class="empty">No >= 65% Free Bet lines in this preset.</div>`;
-    } else {
-      analysis.fbPlays.forEach(p => {
-        html += `<div class="play-card">
-          <div class="play-top">
-            <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtOdds(p.dSoft)}</div>
-            <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
-            <span class="badge ${p.worstPct >= 70 ? 'green' : 'amber'}">${esc(p.policy)}</span>
-          </div>
-          <div class="play-metrics">
-            <span class="badge green">Pow ${p.powPct.toFixed(1)}% / Shin ${p.shinPct.toFixed(1)}%</span>
-            <span class="badge blue">Hedged ${p.hedgedPct.toFixed(1)}% (Pin $${p.pinHedge.toFixed(2)})</span>
-          </div>
-        </div>`;
-      });
-    }
-    html += `</div></div>`;
-
-    // SECTION 4: TIER 4 +EV RADAR
-    if (analysis.evPlays.length > 0) {
-      html += `<div class="sec"><div class="sec-hdr"><span>4. TIER 4 +EV RADAR (>= +3.0% vs Pinnacle)</span><span>${analysis.evPlays.length} found</span></div><div class="sec-body">`;
-      analysis.evPlays.forEach(p => {
-        const qKelly = round2(state.pureHouse * ((p.evPct / 100) / (4 * (p.dSoft - 1))));
-        html += `<div class="play-card">
-          <div class="play-top">
-            <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtOdds(p.dSoft)}</div>
-            <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • Pin Fair ${fmtOdds(p.pinFairDec)}</div></div>
-            <span class="badge green">+${p.evPct.toFixed(2)}% EV</span>
-          </div>
-          <div class="play-metrics">
-            <span class="badge purple">1/4-Kelly: $${Math.max(5, Math.round(qKelly))} (on $${state.pureHouse.toFixed(0)})</span>
-          </div>
-        </div>`;
-      });
+      }
       html += `</div></div>`;
     }
 
-    // SECTION 5: MULTI-MARKET LEAN BOARD
-    html += `<div class="sec"><div class="sec-hdr"><span>5. LEAN BOARD (All Valid Markets)</span><span>${analysis.leanBoard.length} games</span></div><div class="sec-body">`;
-    if (analysis.leanBoard.length === 0) {
-      html += `<div class="empty">No valid games in window.</div>`;
+    // SECTION 2: LOW-HOLD QUALIFIERS
+    html += `<div class="sec"><div class="sec-hdr"><span>2. LOW-HOLD QUALIFIERS ($${state.stake} Ref)</span><span>${a.lowHoldPlays.length} found</span></div><div class="sec-body">`;
+    if (!a.lowHoldPlays.length) {
+      html += `<div class="empty">No ≤3.8% hold qualifiers found in this preset.</div>`;
     } else {
-      analysis.leanBoard.forEach(g => {
-        html += `<div class="lean-game"><div class="lean-hdr"><span>[${esc(g.sport)}] ${esc(g.game)}</span><span style="color:var(--muted);font-weight:600;font-size:11px;">${esc(g.timeAst)}</span></div>`;
-        Object.keys(g.markets).forEach(mk => {
-          const m = g.markets[mk];
-          const mkTag = mk === 'h2h' ? 'ML' : (mk === 'spreads' ? '.5 SPD' : '.5 TOT');
-          m.outcomes.forEach(outLbl => {
-            const parts = [];
-            let bestSoft = 0;
-            state.books.forEach(bk => {
-              if (bk !== 'pinnacle' && m.rows[bk] && m.rows[bk][outLbl] > bestSoft) bestSoft = m.rows[bk][outLbl];
-            });
-            state.books.forEach(bk => {
-              if (m.rows[bk] && m.rows[bk][outLbl]) {
-                const d = m.rows[bk][outLbl];
-                const isBest = bk !== 'pinnacle' && Math.abs(d - bestSoft) < 1e-6;
-                parts.push(BOOK_MAP[bk].abbr + ' ' + (isBest ? '<span class="best-px">' + fmtOdds(d) + '</span>' : fmtOdds(d)));
-              }
-            });
-            html += `<div class="lean-line"><b>(${mkTag}) ${esc(outLbl)}:</b> ${parts.join(' | ')}</div>`;
-          });
-        });
-        html += `</div>`;
-      });
+      for (const p of a.lowHoldPlays) {
+        html += `<div class="play-card">
+          <div class="play-top">
+            <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtBoth(p.dSoft)}</div>
+            <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
+            <span class="badge ${p.overroundPct <= 2.8 ? 'green' : 'amber'}">Hold ${p.overroundPct.toFixed(2)}%</span>
+          </div>
+          <div class="play-metrics">
+            <span class="badge">Cost ($${p.refStake}): ${fmtMoneySigned(p.qualCostRef)}</span>
+            <span class="badge blue">Pin Hedge $${p.pinHedgeRef.toFixed(2)}</span>
+          </div>
+        </div>`;
+      }
     }
     html += `</div></div>`;
 
-    $('resultsRoot').innerHTML = html;
-    lastScanData.analysis = analysis;
+    // SECTION 3: FREE BETS (SNR)
+    html += `<div class="sec"><div class="sec-hdr"><span>3. FREE BETS (SNR — Power &amp; Shin Devig)</span><span>${a.fbPlays.length} found</span></div><div class="sec-body">`;
+    if (!a.fbPlays.length) {
+      html += `<div class="empty">No ≥65% Power/Shin Free Bet lines found in this preset.</div>`;
+    } else {
+      for (const p of a.fbPlays) {
+        html += `<div class="play-card">
+          <div class="play-top">
+            <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtBoth(p.dSoft)}</div>
+            <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • vs ${esc(p.pinLabel)}</div></div>
+            <span class="badge ${p.tag.includes('UNHEDGED') ? 'purple' : 'blue'}">${esc(p.tag)}</span>
+          </div>
+          <div class="play-metrics">
+            <span class="badge green">Pow ${p.powConvPct.toFixed(1)}% / Shin ${p.shinConvPct.toFixed(1)}%</span>
+            <span class="badge">Hedged ${p.hedgedConvPct.toFixed(1)}%</span>
+          </div>
+        </div>`;
+      }
+    }
+    html += `</div></div>`;
+
+    // SECTION 4: +EV & CLEAN PARLAY RADAR
+    html += `<div class="sec"><div class="sec-hdr"><span>4. +EV RADAR &amp; CLEAN PARLAY LEGS</span><span>${a.evPlays.length} found</span></div><div class="sec-body">`;
+    if (!a.evPlays.length) {
+      html += `<div class="empty">No ≥+2% EV lines found (switch to Standard / Parlay +EV to show sharpest Betway parlay legs).</div>`;
+    } else {
+      for (const p of a.evPlays) {
+        const cls = p.evPct >= 3.0 ? 'green' : (p.evPct >= 0 ? 'blue' : 'amber');
+        html += `<div class="play-card">
+          <div class="play-top">
+            <div><div class="play-title">[${esc(p.sport)}] ${esc(p.bookAbbr)} ${esc(p.pick)} ${fmtBoth(p.dSoft)}</div>
+            <div class="play-sub">${esc(p.game)} • ${esc(p.timeAst)} • Pin Fair ${fmtBoth(p.fairDec)}</div></div>
+            <span class="badge ${cls}">${p.evPct >= 0 ? '+' : ''}${p.evPct.toFixed(2)}% EV</span>
+          </div>
+          <div class="play-metrics"><span class="badge">${esc(p.signal)}</span></div>
+        </div>`;
+      }
+    }
+    html += `</div></div>`;
+
+    // SECTION 5: ALL-MARKETS LEAN BOARD
+    html += `<div class="sec"><div class="sec-hdr"><span>5. ALL-MARKETS LEAN BOARD (ML / .5 SPREAD / .5 TOTAL)</span><span>${a.leanBoard.length} games</span></div><div class="sec-body">`;
+    if (!a.leanBoard.length) {
+      html += `<div class="empty">No upcoming games inside ${state.horizonHrs}h horizon.</div>`;
+    } else {
+      for (const g of a.leanBoard) {
+        html += `<div class="lean-game"><div class="lean-hdr">[${esc(g.sport)} ${esc(g.timeAst)}] ${esc(g.game)}</div>`;
+        for (const [mkKey, mObj] of Object.entries(g.markets)) {
+          html += `<div class="lean-mkt"><div class="lean-mkt-lbl">${mkKey.toUpperCase()}</div><table class="lean-tbl"><thead><tr><th>Book</th>`;
+          for (const outLbl of mObj.outcomes) html += `<th>${esc(outLbl)}</th>`;
+          html += `</tr></thead><tbody>`;
+          for (const bkKey of state.books) {
+            if (!mObj.rows[bkKey]) continue;
+            const abbr = (BOOK_MAP[bkKey] && BOOK_MAP[bkKey].abbr) || bkKey.toUpperCase();
+            html += `<tr class="${bkKey === 'pinnacle' ? 'pin-row' : ''}"><td>${esc(abbr)}</td>`;
+            for (const outLbl of mObj.outcomes) {
+              const pr = mObj.rows[bkKey][outLbl];
+              html += `<td>${pr ? fmtOdds(pr) : '--'}</td>`;
+            }
+            html += `</tr>`;
+          }
+          html += `</tbody></table></div>`;
+        }
+        html += `</div>`;
+      }
+    }
+    html += `</div></div>`;
+
+    resEl.innerHTML = html;
   }
 
   function buildGeminiCopyText() {
-    if (!lastScanData || !lastScanData.analysis) return '';
-    const a = lastScanData.analysis;
-    const preset = PRESETS[lastScanData.presetKey] || PRESETS.quick_ml;
-    const pace = computeDailyPace(state.creditsLeft);
-    const t2Mid = Math.round(state.pureHouse * 0.03);
-    const bookAbbrs = state.books.map(k => BOOK_MAP[k].abbr).join(',');
-    const pBookAbbr = state.promoBook === 'ALL' ? 'ALL' : (BOOK_MAP[state.promoBook] ? BOOK_MAP[state.promoBook].abbr : state.promoBook);
+    if (!lastAnalysis) return 'NB ODDS v5.2 — Run a scan first before copying.';
+    const a = lastAnalysis;
+    const t2 = Math.round(state.pureHouse * 0.03);
+    const bkList = state.books.map(k => (BOOK_MAP[k] ? BOOK_MAP[k].abbr : k)).join(',');
+    const promoTag = document.getElementById('promoSummaryTag').textContent;
+    const lines = [
+      `NB ODDS v${VERSION} | ${lastMeta.stampAst} | ${lastMeta.presetLabel} | Cr: ${state.creditsLeft ?? '--'} (${computeDailyPace()}) | PinBal: $${Number(state.pinBal).toFixed(2)} | PureHouse: $${Number(state.pureHouse).toFixed(2)} (T2 ~$${t2}) | Books: ${bkList} | Promo: ${promoTag}`
+    ];
+    if (a.glitches.length) lines.push(`🛡️ AUTO-QUARANTINED GLITCH: ${a.glitches.join(' • ')}`);
+    if (a.staleAlerts.length) lines.push(`⏱️ STALE FILTERED: ${a.staleAlerts.join(' • ')}`);
+    if (a.blindSpots.length) lines.push(`⚠️ FEED BLIND SPOTS: ${a.blindSpots.join(', ')}`);
 
-    const lines = [];
-    lines.push('NB ODDS v' + VERSION + ' | ' + lastScanData.stampAst + ' | ' + preset.label +
-      ' | Cr: ' + (state.creditsLeft !== null ? state.creditsLeft : '--') + (pace !== null ? ' (' + pace + ' cr/d)' : '') +
-      ' | PinBal: $' + state.pinBal.toFixed(2) + ' | PureHouse: $' + state.pureHouse.toFixed(2) + ' (T2 ~$' + t2Mid + ')' +
-      ' | Books: ' + bookAbbrs + ' | Promo: ' + promoModeLabel() + ' [' + pBookAbbr + ']');
-
-    if (a.blindSpots.length) lines.push('⚠️ FEED BLIND SPOTS: ' + a.blindSpots.join(', '));
-    if (a.glitches.length) lines.push('🛡️ GLITCH BLOCKED: ' + a.glitches.map(g => g.bookAbbr + ' ' + g.sportAbbr + ' ' + g.mkKey).join(', '));
-
-    lines.push('=== 1. ACTIVE PROMO (' + promoModeLabel() + ' | ' + pBookAbbr + ') ===');
-    if (!a.activePromo.length) lines.push('- (None matched filter)');
-    a.activePromo.forEach(p => {
-      if (p.mode === 'lh') {
-        lines.push('- [' + p.sport + ' ' + p.timeAst + '] ' + p.game + ' | ' + p.bookAbbr + ' ' + p.pick + ' ' + fmtBoth(p.dSoft) + ' vs ' + p.pinLabel + ' | Hold ' + p.holdPct.toFixed(2) + '% | PinHedge $' + p.pinHedge.toFixed(2) + ' | Cost ' + fmtSigned(p.qualCost) + ' | EstNet ' + fmtSigned(p.estNet));
-      } else if (p.mode === 'sc') {
-        lines.push('- [' + p.sport + ' ' + p.timeAst + '] ' + p.game + ' | ' + p.bookAbbr + ' ' + p.pick + ' ' + fmtBoth(p.dSoft) + ' vs ' + p.pinLabel + ' | Hold ' + p.holdPct.toFixed(2) + '% | PinHedge $' + p.pinHedge.toFixed(2) + ' | Lock ' + fmtSigned(p.lockedProfit) + ' | PeakPin $' + p.minPinStart.toFixed(0));
-      } else if (p.mode === 'fb2') {
-        lines.push('- [' + p.bookAbbr + ' 2-LEG FB $' + state.promoStake + '] L1: ' + p.leg1.game + ' (' + p.leg1.timeAst + ') ' + p.leg1.pick + ' ' + fmtBoth(p.leg1.dSoft) + ' + L2: ' + p.leg2.game + ' (' + p.leg2.timeAst + ') ' + p.leg2.pick + ' ' + fmtBoth(p.leg2.dSoft) + ' | H1 $' + p.H1.toFixed(2) + ' | H2 ~$' + p.H2.toFixed(2) + ' | Lock ' + fmtSigned(p.lockedCash) + ' (' + p.convPct.toFixed(1) + '%) | FitsPin: ' + (p.fitsPinBal ? 'YES' : 'NO ($' + p.peakPinNeeded.toFixed(2) + ')'));
-      } else {
-        lines.push('- [' + p.sport + ' ' + p.timeAst + '] ' + p.game + ' | ' + p.bookAbbr + ' ' + p.pick + ' ' + fmtBoth(p.dSoft) + ' vs ' + p.pinLabel + ' | Pow ' + p.powPct.toFixed(1) + '% / Shin ' + p.shinPct.toFixed(1) + '% | Hedged ' + p.hedgedPct.toFixed(1) + '% (Pin $' + p.pinHedge.toFixed(2) + ') | ' + p.policy);
+    if (state.promoMode !== 'std') {
+      lines.push(`=== 1. ACTIVE PROMO (${promoTag}) ===`);
+      if (!a.promoPlays.length) lines.push('* (None matched filter)');
+      for (const p of a.promoPlays) {
+        if (p.kind === 'sc') lines.push(`* [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.dSoft)} vs ${p.pinLabel} | Hold ${p.holdPct.toFixed(2)}% | PinHedge $${p.pinHedge.toFixed(2)} | Lock ${fmtMoneySigned(p.lockedProfit)}`);
+        else if (p.kind === 'lh') lines.push(`* [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.dSoft)} vs ${p.pinLabel} | Hold ${p.holdPct.toFixed(2)}% | Pin $${p.pinHedge.toFixed(2)} | Cost ${fmtMoneySigned(p.qualCost)}`);
+        else if (p.kind === 'fb') lines.push(`* [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.dSoft)} vs ${p.pinLabel} | Pow ${p.powConvPct.toFixed(1)}% / Shin ${p.shinConvPct.toFixed(1)}% | Hedged ${p.hedgedConvPct.toFixed(1)}% | Pin $${p.pinHedge.toFixed(2)}`);
       }
-    });
-
-    lines.push('=== 2. LOW-HOLD QUALIFIERS ($' + state.promoStake + ' Ref) ===');
-    a.lowHoldAll.forEach(p => {
-      lines.push('- [' + p.sport + ' ' + p.timeAst + '] ' + p.game + ' | ' + p.bookAbbr + ' ' + p.pick + ' ' + fmtBoth(p.dSoft) + ' vs ' + p.pinLabel + ' | Hold ' + p.holdPct.toFixed(2) + '% | Pin $' + p.pinHedge.toFixed(2) + ' | Cost ' + fmtSigned(p.qualCost));
-    });
-
-    lines.push('=== 3. FREE BETS (SNR Pow/Shin) ===');
-    a.fbPlays.forEach(p => {
-      lines.push('- [' + p.sport + ' ' + p.timeAst + '] ' + p.game + ' | ' + p.bookAbbr + ' ' + p.pick + ' ' + fmtBoth(p.dSoft) + ' | Pow ' + p.powPct.toFixed(1) + '% / Shin ' + p.shinPct.toFixed(1) + '% | Hedged ' + p.hedgedPct.toFixed(1) + '% | ' + p.policy);
-    });
-
-    if (a.evPlays.length) {
-      lines.push('=== 4. TIER 4 +EV (>= +3.0%) ===');
-      a.evPlays.forEach(p => {
-        lines.push('- [' + p.sport + ' ' + p.timeAst + '] ' + p.game + ' | ' + p.bookAbbr + ' ' + p.pick + ' ' + fmtBoth(p.dSoft) + ' | PinFair ' + fmtBoth(p.pinFairDec) + ' | +' + p.evPct.toFixed(2) + '% EV');
-      });
     }
 
-    lines.push('=== LEAN BOARD ===');
-    a.leanBoard.forEach(g => {
-      lines.push('[' + g.sport + ' | ' + g.timeAst + '] ' + g.game);
-      Object.keys(g.markets).forEach(mk => {
-        const m = g.markets[mk];
-        const tag = mk === 'h2h' ? '(ML)' : (mk === 'spreads' ? '(.5 SPREAD)' : '(.5 TOTAL)');
-        m.outcomes.forEach(outLbl => {
-          const ps = [];
-          state.books.forEach(bk => {
-            if (m.rows[bk] && m.rows[bk][outLbl]) ps.push(BOOK_MAP[bk].abbr + ' ' + fmtBoth(m.rows[bk][outLbl]));
-          });
-          lines.push('  ' + tag + ' ' + outLbl + ': ' + ps.join(' | '));
-        });
-      });
-    });
+    lines.push(`=== 2. LOW-HOLD QUALIFIERS ($${state.stake} Ref) ===`);
+    for (const p of a.lowHoldPlays.slice(0, 6)) {
+      lines.push(`* [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.dSoft)} vs ${p.pinLabel} | Hold ${p.overroundPct.toFixed(2)}% | Pin $${p.pinHedgeRef.toFixed(2)} | Cost ${fmtMoneySigned(p.qualCostRef)}`);
+    }
 
+    lines.push(`=== 3. FREE BETS (SNR Pow/Shin) ===`);
+    for (const p of a.fbPlays.slice(0, 6)) {
+      lines.push(`* [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.dSoft)} | Pow ${p.powConvPct.toFixed(1)}% / Shin ${p.shinConvPct.toFixed(1)}% | Hedged ${p.hedgedConvPct.toFixed(1)}% | ${p.tag}`);
+    }
+
+    lines.push(`=== 4. +EV & CLEAN PARLAY LEGS ===`);
+    for (const p of a.evPlays.slice(0, 8)) {
+      lines.push(`* [${p.sport} ${p.timeAst}] ${p.game} | ${p.bookAbbr} ${p.pick} ${fmtBoth(p.dSoft)} | PinFair ${fmtBoth(p.fairDec)} | EV ${p.evPct >= 0 ? '+' : ''}${p.evPct.toFixed(2)}% [${p.signal}]`);
+    }
+
+    lines.push(`=== LEAN BOARD ===`);
+    for (const g of a.leanBoard) {
+      lines.push(`[${g.sport} ${g.timeAst}] ${g.game}`);
+      for (const [mkKey, mObj] of Object.entries(g.markets)) {
+        const parts = [];
+        for (const bkKey of state.books) {
+          if (!mObj.rows[bkKey]) continue;
+          const abbr = (BOOK_MAP[bkKey] && BOOK_MAP[bkKey].abbr) || bkKey.toUpperCase();
+          const vals = mObj.outcomes.map(o => `${o}: ${mObj.rows[bkKey][o] ? fmtOdds(mObj.rows[bkKey][o]) : '--'}`).join(' / ');
+          parts.push(`${abbr}[${vals}]`);
+        }
+        lines.push(`  ${mkKey.toUpperCase()}: ${parts.join(' | ')}`);
+      }
+    }
     return lines.join('\n');
   }
 
   // =========================================================================
-  // 8. BUILT-IN 24-ASSERTION 0-CREDIT SELF-TEST SUITE
+  // 8. MANUAL CALCULATOR (DAZN BET / BET365 / BOOSTS)
+  // =========================================================================
+  function updateCalcUI() {
+    document.querySelectorAll('#calcModeChips .chip').forEach(el => {
+      el.className = 'chip' + (el.dataset.cmode === calcMode ? ' active-green' : '');
+    });
+    const extraLbl = document.getElementById('cLblExtra');
+    const row2 = document.getElementById('calcRowExtra2');
+    if (calcMode === 'ns') {
+      extraLbl.textContent = 'Refund % (100 = DAZN, 50 = LV 2nd Chance)';
+      row2.classList.remove('hidden');
+    } else if (calcMode === 'lh') {
+      extraLbl.textContent = 'Promo Bonus Value ($ optional)';
+      row2.classList.add('hidden');
+    } else if (calcMode === 'fb') {
+      extraLbl.textContent = 'Pin Same-Side Odds (for Power/Shin)';
+      row2.classList.add('hidden');
+    } else {
+      extraLbl.textContent = 'Profit Boost % (e.g. 20, 25, 50, 100)';
+      row2.classList.remove('hidden');
+    }
+    computeManualCalc();
+  }
+
+  function computeManualCalc() {
+    const out = document.getElementById('calcOutput');
+    const dSoft = parseFlexibleOdds(document.getElementById('cSoftOdds').value);
+    const dPinOpp = parseFlexibleOdds(document.getElementById('cPinOpp').value);
+    const stake = Number(document.getElementById('cStake').value) || 0;
+    const extraRaw = document.getElementById('cExtra').value;
+    const fbConv = (Number(document.getElementById('cFbConv').value) || 69) / 100;
+    const dPinSame = parseFlexibleOdds(document.getElementById('cPinSame').value);
+
+    if (!Number.isFinite(dSoft) || !Number.isFinite(dPinOpp) || stake <= 0) {
+      out.innerHTML = '<span style="color:#fca5a5;">Enter valid US (+200 / -110) or Decimal (3.00 / 1.91) odds and stake &gt; 0.</span>';
+      return;
+    }
+    const holdPct = (1 / dSoft + 1 / dPinOpp - 1) * 100;
+
+    if (calcMode === 'ns') {
+      const refFrac = Math.min(1, Math.max(0.1, (Number(extraRaw) || 100) / 100));
+      const m = computeNoSweatMetrics(stake, dSoft, dPinOpp, refFrac, fbConv);
+      const pinTopUp = Math.max(0, round2(m.pinHedge - state.pinBal));
+      out.innerHTML = `
+        <div><strong>Soft:</strong> ${fmtBoth(dSoft)} vs <strong>Pin Opp:</strong> ${fmtBoth(dPinOpp)} • <strong>Pair Hold:</strong> ${holdPct.toFixed(2)}%</div>
+        <div style="color:#6ee7b7;font-size:14px;"><strong>Exact Pinnacle Hedge: $${m.pinHedge.toFixed(2)} → Locked Profit: ${fmtMoneySigned(m.lockedProfit)}</strong></div>
+        <div>Pin Top-Up needed from $${Number(state.pinBal).toFixed(2)}: <strong>$${pinTopUp.toFixed(2)}</strong></div>
+        <div>If Soft Loses → You get <strong>$${m.fbToken.toFixed(2)} Free Bet</strong> &amp; Pin pays <strong>$${m.postLossPinReturn.toFixed(2)}</strong> (Worst-case FB hedge @ +300/-330: <strong>$${m.worstFbHedge300.toFixed(2)}</strong>)</div>`;
+    } else if (calcMode === 'lh') {
+      const m = computeLowHoldMetrics(stake, dSoft, dPinOpp);
+      const bonusVal = Number(extraRaw) || 0;
+      const net = round2(m.qualCost + bonusVal);
+      out.innerHTML = `
+        <div><strong>Pair Hold:</strong> ${holdPct.toFixed(2)}%</div>
+        <div style="color:#93c5fd;font-size:14px;"><strong>Exact Pinnacle Hedge: $${m.pinHedge.toFixed(2)}</strong></div>
+        <div>Qualifier Cost: <strong>${fmtMoneySigned(m.qualCost)}</strong>${bonusVal > 0 ? ` • Net w/ $${bonusVal.toFixed(2)} Bonus: <strong style="color:#6ee7b7;">${fmtMoneySigned(net)}</strong>` : ''}</div>`;
+    } else if (calcMode === 'fb') {
+      const pSame = parseFlexibleOdds(extraRaw);
+      const pPow = Number.isFinite(pSame) ? devigPower([pSame, dPinOpp])[0] : devigPower([dSoft, dPinOpp])[0];
+      const pShin = Number.isFinite(pSame) ? devigShin([pSame, dPinOpp])[0] : devigShin([dSoft, dPinOpp])[0];
+      const m = computeFreeBetMetrics(stake, dSoft, dPinOpp, pPow, pShin);
+      out.innerHTML = `
+        <div style="color:#6ee7b7;font-size:14px;"><strong>Exact Pinnacle Hedge: $${m.pinHedge.toFixed(2)} → Locked Cash: $${m.lockedCash.toFixed(2)} (${m.hedgedConvPct.toFixed(1)}%)</strong></div>
+        <div>Unhedged Conversion: <strong>Pow ${m.powConvPct.toFixed(1)}% / Shin ${m.shinConvPct.toFixed(1)}%</strong> (${m.worstConvPct >= 70 ? '✅ Clears ≥70% Unhedged Gate' : 'Below 70% unhedged gate'})</div>`;
+    } else {
+      const boostPct = Number(extraRaw) || 20;
+      if (!Number.isFinite(dPinSame)) {
+        out.innerHTML = '<span style="color:#fca5a5;">Enter Pinnacle Same-Side Odds in the bottom-right box to devig.</span>';
+        return;
+      }
+      const m = computeBoostEvMetrics(dSoft, boostPct, dPinSame, dPinOpp, state.pureHouse);
+      out.innerHTML = `
+        <div><strong>Boosted Odds (+${boostPct}%):</strong> ${fmtBoth(m.dBoost)} • <strong>Pin Fair:</strong> ${fmtBoth(1 / m.pFair)} (${(m.pFair * 100).toFixed(1)}%)</div>
+        <div style="color:${m.evPct > 0 ? '#6ee7b7' : '#fca5a5'};font-size:14px;"><strong>Exact Edge: ${m.evPct >= 0 ? '+' : ''}${m.evPct.toFixed(2)}% EV (${fmtMoneySigned(stake * m.evPct / 100)} on $${stake})</strong></div>
+        <div>On $${Number(state.pureHouse).toFixed(2)} House Cash → <strong>Quarter-Kelly: $${m.qk}</strong> | <strong>Half-Kelly: $${m.hk}</strong> | <strong>Tier 2 Cap (3.5%): $${m.t2Cap}</strong></div>`;
+    }
+  }
+
+  // =========================================================================
+  // 9. 26-POINT DETERMINISTIC 0-CREDIT SELF-TEST SUITE
   // =========================================================================
   function runSelfTests() {
     const results = [];
-    function ok(name, cond, detail) {
-      results.push({ name, pass: Boolean(cond), detail: detail || '' });
+    function test(name, cond, detail = '') {
+      results.push({ name, pass: Boolean(cond), detail });
     }
 
-    // 1-4: Strict .5-only filter
-    ok('01. Accept +2.5 half-point', isExactHalfPoint(2.5));
-    ok('02. Accept -10.5 half-point', isExactHalfPoint(-10.5));
-    ok('03. Reject 6.0 integer push', !isExactHalfPoint(6.0));
-    ok('04. Reject +0.25/-0.75 quarter-goals', !isExactHalfPoint(0.25) && !isExactHalfPoint(-0.75));
+    // 1-4: Push-line .5 filter
+    test('01. Accepts +1.5 half-point', isExactHalfPoint(1.5));
+    test('02. Accepts -6.5 half-point', isExactHalfPoint(-6.5));
+    test('03. Rejects 6.0 integer push', !isExactHalfPoint(6.0));
+    test('04. Rejects -0.25 & +0.75 quarter lines', !isExactHalfPoint(-0.25) && !isExactHalfPoint(0.75));
 
-    // 5-7: Devigging (Multiplicative, Power, Shin)
-    const dm = devigMultiplicative([1.95, 1.95]);
-    ok('05. Multiplicative 50/50 exact', Math.abs(dm[0] - 0.5) < 1e-9);
-    const dp = devigPower([4.23, 1.26]);
-    ok('06. Power devig sums to 1 & < Mult on longshot', Math.abs(dp[0] + dp[1] - 1) < 1e-6 && dp[0] < devigMultiplicative([4.23, 1.26])[0]);
-    const ds = devigShin([4.23, 1.26]);
-    ok('07. Shin devig sums to 1 & < Mult on longshot', Math.abs(ds[0] + ds[1] - 1) < 1e-6 && ds[0] < devigMultiplicative([4.23, 1.26])[0]);
+    // 5-7: Odds parser & formatter
+    test('05. Parses +200 -> 3.00', Math.abs(parseFlexibleOdds('+200') - 3.0) < 1e-6);
+    test('06. Parses -110 -> 1.9091', Math.abs(parseFlexibleOdds('-110') - (1 + 100/110)) < 1e-4);
+    test('07. decToAmerican(2.50) -> +150', decToAmerican(2.50) === '+150');
 
-    // 8-9: 3-Way Soccer Devig + Synthetic +0.5 AH
-    const dp3 = devigPower([2.28, 3.74, 3.14]);
-    ok('08. 3-Way Soccer Power sums to 1', Math.abs(dp3[0] + dp3[1] + dp3[2] - 1) < 1e-6);
-    const syn = computeSynSoccerPlusHalf(2.28, 3.14, 3.74);
-    ok('09. Synthetic Soccer +0.5 AH valid > 1.2', syn.bestOppDec > 1.2 && syn.bestOppDec < 2.5);
+    // 8-12: Devigging (2-way & 3-way Multiplicative, Power, Shin)
+    const m2 = devigMultiplicative([1.95, 1.95]);
+    test('08. 2-way Mult symmetric sum=1', Math.abs(m2[0] - 0.5) < 1e-6 && Math.abs(m2[0] + m2[1] - 1) < 1e-6);
+    const p2 = devigPower([4.25, 1.253]);
+    test('09. 2-way Power sum=1 & favorite-longshot shift', Math.abs(p2[0] + p2[1] - 1) < 1e-5 && p2[0] < devigMultiplicative([4.25, 1.253])[0]);
+    const s2 = devigShin([4.25, 1.253]);
+    test('10. 2-way Shin sum=1', Math.abs(s2[0] + s2[1] - 1) < 1e-5);
+    const p3 = devigPower([2.10, 3.60, 3.55]);
+    test('11. 3-way Soccer Power sum=1', Math.abs(p3[0] + p3[1] + p3[2] - 1) < 1e-5);
+    const s3 = devigShin([2.10, 3.60, 3.55]);
+    test('12. 3-way Soccer Shin sum=1', Math.abs(s3[0] + s3[1] + s3[2] - 1) < 1e-5);
 
-    // 10-12: Sanity Glitch & Stale Filters
-    ok('10. Reject Betway 3-way NHL -15.9% vig glitch', !checkSoftSanity([2.80, 2.08], false).ok && checkSoftSanity([2.80, 2.08], false).reason === 'impossible_neg_vig');
-    ok('11. Accept normal 2-way soft line', checkSoftSanity([1.91, 1.91], false).ok);
-    const t0 = new Date().toISOString();
-    const tOld = new Date(Date.now() - 15 * 60 * 1000).toISOString();
-    ok('12. Stale >10m filter flags frozen line', isMarketStale(tOld, t0) && !isMarketStale(t0, t0));
+    // 13-15: Glitch quarantine & stale filter
+    const gCheck = checkSoftMarketSanity([{ price: 2.15 }, { price: 2.75 }], false);
+    test('13. Quarantines Betway NHL 3-way glitch (-17% vig)', !gCheck.ok && gCheck.reason === 'impossible_neg_vig');
+    const ok2 = checkSoftMarketSanity([{ price: 1.91 }, { price: 1.91 }], false);
+    test('14. Passes normal -110/-110 market', ok2.ok);
+    test('15. Blocks stale soft line (>10m behind Pinnacle)', isSoftMarketStale('2026-12-16T18:00:00Z', '2026-12-16T18:15:00Z'));
 
-    // 13-14: Low-Hold Qualifier Math (verified against Dec 13 BV Kings +154 vs Pin Pelicans -167)
-    const lh = computeLowHoldMetrics(50, 2.54, 1 + 100 / 167, 35);
-    ok('13. Low-Hold Pin Hedge ~$79.44', Math.abs(lh.pinHedge - 79.44) < 0.05, 'got ' + lh.pinHedge);
-    ok('14. Low-Hold Cost ~-$2.44', Math.abs(lh.qualCost - (-2.44)) < 0.05, 'got ' + lh.qualCost);
+    // 16-17: Synthetic soccer +0.5 AH & 1X2 Dutch
+    const syn = computeSyntheticSoccerHedge(2.20, 3.40, 3.50);
+    test('16. Soccer 1X2 Dutch exact', Math.abs(syn.dutchDec - (1 / (1/3.40 + 1/3.50))) < 1e-4);
+    test('17. Soccer Est +0.5 AH uses 1.031 vig', syn.estPlusHalfDec > 1.5 && syn.bestDec >= Math.min(syn.dutchDec, syn.estPlusHalfDec));
 
-    // 15-16: No Sweat / 2nd Chance Math (DAZN $500 100% & LV $100 50%)
-    const scDazn = computeNoSweatMetrics(500, 100, 68, 3.00, 1.45);
-    ok('15. DAZN $500 100% Lock > +$190', scDazn.lockedProfit > 190 && scDazn.pinHedge > 790, 'lock ' + scDazn.lockedProfit);
-    const scLv50 = computeNoSweatMetrics(100, 50, 67, 2.00, 1.95);
-    ok('16. LV $100 50% Refund Lock > +$14', scLv50.lockedProfit > 14 && scLv50.pinHedge < 90, 'lock ' + scLv50.lockedProfit);
+    // 18-21: Promo & Boost Math
+    const dazn = computeNoSweatMetrics(500, 3.00, 1 + 100/228, 1.0, 0.69);
+    test('18. DAZN $500 No Sweat (+200/-228) hedge & lock', Math.abs(dazn.pinHedge - 802.87) < 0.05 && Math.abs(dazn.lockedProfit - 197.13) < 0.05);
+    const lv50 = computeNoSweatMetrics(120, 3.00, 1.48, 0.50, 0.68);
+    test('19. LV 50% 2nd Chance partial refund math', lv50.fbToken === 60 && lv50.pinHedge > 0);
+    const lh = computeLowHoldMetrics(100, 2.00, 1.95);
+    test('20. Low-Hold $100 @ 2.00 vs 1.95 -> Pin $102.56', Math.abs(lh.pinHedge - 102.56) < 0.02 && Math.abs(lh.qualCost + 2.56) < 0.02);
+    const bst = computeBoostEvMetrics(2.20, 20, 2.24, 1.75, 836.02);
+    test('21. NBA +20% boost devig & positive EV', Math.abs(bst.dBoost - 2.44) < 1e-4 && bst.evPct > 5.0);
 
-    // 17-18: Single Free Bet Policy Badges ($50 BV vs $20 Small FB)
-    const fb50 = computeSingleFbMetrics(50, 4.30, 1.25, 0.22, 0.225, 763.89);
-    ok('17. $50 FB tags SPLIT/HEDGE & Pin Hedge $132', fb50.policy.includes('SPLIT') && Math.abs(fb50.pinHedge - 132.0) < 0.05);
-    const fb20 = computeSingleFbMetrics(20, 4.30, 1.25, 0.22, 0.225, 763.89);
-    ok('18. $20 FB >= 70% tags UNHEDGED', fb20.policy.includes('UNHEDGED'));
+    // 22-26: v5.2 Migration, Cap & Demo Pipeline
+    test('22. Auto-migrates dead bwin -> bwin_de', migrateBookKey('bwin') === 'bwin_de');
+    test('23. Hard caps books <= 10 & locks pinnacle', sanitizeBooks(BOOK_CATALOG.map(b => b.key).concat(['a','b','c'])).length <= 10 && sanitizeBooks([])[0] === 'pinnacle');
+    const demoA = analyzeEvents(buildDemoBundles(Date.now()), Date.now(), ['pinnacle','leovegas','betvictor','betway','bwin_de','sport888']);
+    test('24. Demo quarantines Betway NHL glitch', demoA.glitches.some(g => g.includes('BW NHL')));
+    test('25. Demo catches LeoVegas stale line', demoA.staleAlerts.some(s => s.includes('LV')));
+    test('26. Demo includes Bwin (bwin_de) live hits', demoA.leanBoard.some(g => g.markets.h2h && g.markets.h2h.rows.bwin_de));
 
-    // 19-20: 2-Leg Staggered Free Bet Math (verified against Dec 13 LV $40 Bengals + Bulls!)
-    const fb2 = computeTwoLegFbMetrics(40, { dSoft: 1.90, dPinOpp: 1.9524 }, { dSoft: 1.83, dPinOpp: 1.9804 }, 298.56);
-    ok('19. 2-Leg $40 FB H1 ~$25.10 & Lock ~$23.90', fb2.H1 > 24 && fb2.H1 < 26.5 && fb2.lockedCash > 22.5 && fb2.fitsPinBal, 'H1=' + fb2.H1 + ' lock=' + fb2.lockedCash);
-    const fb2LowPin = computeTwoLegFbMetrics(40, { dSoft: 1.90, dPinOpp: 1.9524 }, { dSoft: 1.83, dPinOpp: 1.9804 }, 50);
-    ok('20. 2-Leg Liquidity Guard flags low PinBal', !fb2LowPin.fitsPinBal);
-
-    // 21-24: Full End-to-End Demo Pipeline Check (All 4 Modes + Glitch + Stale + .0 Push Block)
-    const savedMode = state.promoMode, savedBook = state.promoBook, savedPin = state.pinBal;
-    const demoEvs = buildDemoEvents();
-    state.promoBook = 'betvictor'; state.promoMode = 'fb2'; state.pinBal = 250;
-    const resFb2 = analyzeEvents(demoEvs, Date.now());
-    ok('21. Demo pipeline blocks Betway 3-way NHL glitch', resFb2.glitches.length >= 1);
-    ok('22. Demo pipeline blocks >10m stale Betway NBA line', resFb2.staleCount >= 1);
-    ok('23. Demo 2-Leg FB finds staggered NFL->NBA pair (>=3h gap)', resFb2.activePromo.length >= 1 && resFb2.activePromo[0].mode === 'fb2');
-    const nhlLean = resFb2.leanBoard.find(g => g.sport === 'NHL');
-    ok('24. Demo rejects NHL 6.0 whole-number total push trap', nhlLean && !nhlLean.markets.totals);
-    state.promoMode = savedMode; state.promoBook = savedBook; state.pinBal = savedPin;
-
-    // Clean any demo quarantine written during test
-    saveQuarantine({});
-    return results;
+    const passed = results.filter(r => r.pass).length;
+    const sumEl = document.getElementById('testSummary');
+    sumEl.className = 'banner ' + (passed === results.length ? 'green' : 'red');
+    sumEl.textContent = passed === results.length
+      ? `✅ ALL ${passed}/${results.length} SELF-TESTS PASSED (0 API Credits Used)`
+      : `❌ ${passed}/${results.length} PASSED — Check failed rows below`;
+    document.getElementById('testList').innerHTML = results.map(r =>
+      `<div class="test-item"><span>${esc(r.name)}</span><span class="${r.pass ? 'test-pass' : 'test-fail'}">${r.pass ? 'PASS' : 'FAIL'}</span></div>`
+    ).join('');
+    openModal('modalTests');
   }
 
   // =========================================================================
-  // 9. UI WIRING & HELPERS
+  // 10. UI WIRING & INIT
   // =========================================================================
-  function $(id) { return document.getElementById(id); }
-
-  function showBanner(type, text) {
-    const div = document.createElement('div');
-    div.className = 'banner ' + type;
-    div.textContent = text;
-    $('banners').appendChild(div);
-  }
-  function clearBanners() { $('banners').innerHTML = ''; }
-
-  let toastTimer = null;
   function toast(msg) {
-    const el = $('toast');
+    const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  function openModal(id) { $(id).classList.add('open'); }
-  function closeModal(id) { $(id).classList.remove('open'); }
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  function updateHeader() {
-    $('btnFmt').textContent = state.oddsFmt;
-    $('lblBalances').textContent = 'Pin: $' + state.pinBal.toFixed(2) + ' • House: $' + state.pureHouse.toFixed(2);
-    $('lblActiveBooks').textContent = 'Books: ' + state.books.map(k => BOOK_MAP[k].abbr).join(', ') + ' (' + state.books.length + '/10)';
-    $('lblStatus').textContent = state.lastSyncAst ? ('Last: ' + state.lastSyncAst) : 'Ready • Standalone (0 Backend Cost)';
-    const crEl = $('lblCredits');
-    if (typeof state.creditsLeft === 'number') {
-      const pace = computeDailyPace(state.creditsLeft);
-      crEl.textContent = 'Cr: ' + state.creditsLeft + ' (' + pace + '/d)';
-      crEl.className = 'cr-pill' + (state.creditsLeft <= MIN_CREDITS_LOCK ? ' danger' : (state.creditsLeft < 180 ? ' warn' : ''));
-    } else {
-      crEl.textContent = 'Cr: -- (--/d)';
-      crEl.className = 'cr-pill';
-    }
-  }
-
-  function updateScanButton() {
-    const p = PRESETS[state.preset] || PRESETS.quick_ml;
-    $('btnScan').textContent = '⚡ Scan Live Odds (≤' + p.maxCr + ' cr)';
-  }
-
-  function syncPromoUI() {
-    document.querySelectorAll('#promoModeChips .chip').forEach(c => {
-      c.classList.toggle('active-green', c.dataset.mode === state.promoMode);
-    });
-    document.querySelectorAll('#promoBookChips .chip').forEach(c => {
-      c.classList.toggle('active', c.dataset.pbook === state.promoBook);
-    });
-    document.querySelectorAll('#presetGrid .preset-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.preset === state.preset);
+  function renderPromoControls() {
+    document.querySelectorAll('#promoTypeChips .chip').forEach(btn => {
+      btn.className = 'chip' + (btn.dataset.mode === state.promoMode ? ' active-green' : '');
     });
 
-    $('inPromoStake').value = state.promoStake;
-    $('inPromoMinDec').value = state.promoMinDec;
-    $('inPromoBonus').value = state.promoBonus;
-    $('inPromoRefundPct').value = state.promoRefundPct;
-    $('inPromoConvPct').value = state.promoConvPct;
-    $('inPromoStaggerHrs').value = state.promoStaggerHrs;
+    const bkWrap = document.getElementById('promoBookChips');
+    const softEnabled = state.books.filter(k => k !== 'pinnacle');
+    const chips = [{ key: 'ALL', abbr: 'ALL' }, ...softEnabled.map(k => ({ key: k, abbr: BOOK_MAP[k] ? BOOK_MAP[k].abbr : k.toUpperCase() }))];
+    bkWrap.innerHTML = chips.map(c =>
+      `<button class="chip ${state.promoBook === c.key ? 'active-blue' : ''}" data-pbook="${esc(c.key)}">${esc(c.abbr)}</button>`
+    ).join('');
+    bkWrap.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.promoBook = btn.dataset.pbook;
+        saveState();
+        renderPromoControls();
+        recomputeAndRender();
+      });
+    });
 
-    // Show only relevant parameter boxes for active promo mode
-    $('wrapParamMinOdds').classList.toggle('hidden', state.promoMode === 'fb1' || state.promoMode === 'fb2');
-    $('wrapParamBonus').classList.toggle('hidden', state.promoMode !== 'lh');
-    $('wrapParamRefund').classList.toggle('hidden', state.promoMode !== 'sc');
-    $('wrapParamConv').classList.toggle('hidden', state.promoMode !== 'sc');
-    $('wrapParamStagger').classList.toggle('hidden', state.promoMode !== 'fb2');
+    document.getElementById('inStake').value = state.stake;
+    document.getElementById('inMinDec').value = state.minDec;
+    document.getElementById('inRefundPct').value = state.refundPct;
+    document.getElementById('inFbConv').value = state.fbConv;
 
-    $('lblParamStake').textContent = (state.promoMode === 'fb1' || state.promoMode === 'fb2') ? 'Free Bet Token ($)' : 'Cash Bet Stake ($)';
-    updateScanButton();
+    const showRefund = (state.promoMode === 'sc' || state.promoMode === 'dazn_500');
+    const showFbConv = (state.promoMode === 'sc' || state.promoMode === 'dazn_500');
+    document.getElementById('wrapRefundPct').classList.toggle('hidden', !showRefund);
+    document.getElementById('wrapFbConv').classList.toggle('hidden', !showFbConv);
+    document.getElementById('lblStake').textContent = state.promoMode === 'fb' ? 'Free Bet Token ($)' : 'Cash Stake ($)';
+
+    document.querySelectorAll('#presetGrid .preset-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.preset === state.preset);
+    });
+    updateHeader();
   }
 
   function renderSetupBooks() {
-    const box = $('setupBookToggles');
-    box.innerHTML = '';
-    BOOK_CATALOG.forEach(b => {
-      const el = document.createElement('div');
-      const active = state.books.includes(b.key);
-      el.className = 'chip' + (active ? (b.pinned ? ' active-purple' : ' active-green') : '');
-      el.textContent = b.abbr + (b.pinned ? ' 🔒' : '');
-      if (!b.pinned) {
-        el.addEventListener('click', () => {
-          const idx = state.books.indexOf(b.key);
-          if (idx >= 0) state.books.splice(idx, 1);
-          else if (state.books.length < 10) state.books.push(b.key);
-          renderSetupBooks();
-        });
-      }
-      box.appendChild(el);
+    const wrap = document.getElementById('setupBookChips');
+    document.getElementById('bookCountLbl').textContent = `${state.books.length} / ${MAX_BOOKS}`;
+    wrap.innerHTML = BOOK_CATALOG.map(b => {
+      const on = state.books.includes(b.key);
+      return `<button class="chip ${on ? 'active-green' : ''} ${b.locked ? 'locked' : ''}" data-sbook="${esc(b.key)}">${esc(b.abbr)} — ${esc(b.name)}</button>`;
+    }).join('');
+    wrap.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.sbook;
+        if (BOOK_MAP[k] && BOOK_MAP[k].locked) return;
+        if (state.books.includes(k)) {
+          state.books = state.books.filter(x => x !== k);
+        } else {
+          if (state.books.length >= MAX_BOOKS) { toast('Max 10 books reached (1-region cap)'); return; }
+          state.books.push(k);
+        }
+        renderSetupBooks();
+      });
     });
   }
 
-  function bindEvents() {
-    $('btnFmt').addEventListener('click', () => {
-      state.oddsFmt = state.oddsFmt === 'US' ? 'DEC' : 'US';
-      saveState(); updateHeader(); renderResults();
-    });
-
-    $('btnSetup').addEventListener('click', () => {
-      $('inApiKey').value = state.apiKey;
-      $('inPinBal').value = state.pinBal;
-      $('inPureHouse').value = state.pureHouse;
-      $('inHorizon').value = String(state.horizonHrs);
-      renderSetupBooks();
-      openModal('modalSetup');
-    });
-    $('btnCloseSetup').addEventListener('click', () => closeModal('modalSetup'));
-    $('btnSaveSetup').addEventListener('click', () => {
-      state.apiKey = $('inApiKey').value.trim();
-      state.pinBal = Math.max(0, Number($('inPinBal').value) || 0);
-      state.pureHouse = Math.max(0, Number($('inPureHouse').value) || 0);
-      state.horizonHrs = Number($('inHorizon').value) || 24;
-      state.books = sanitizeBooks(state.books);
-      saveState(); updateHeader(); renderResults(); closeModal('modalSetup');
-      toast('Settings saved');
-    });
-    $('btnCheckCredits').addEventListener('click', () => {
-      state.apiKey = $('inApiKey').value.trim();
+  // Event listeners
+  document.querySelectorAll('#promoTypeChips .chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.mode;
+      state.promoMode = m;
+      if (m === 'dazn_500') { state.stake = 500; state.minDec = 1.80; state.refundPct = 100; state.fbConv = 69; state.promoBook = 'ALL'; }
+      else if (m === 'sc') { state.stake = 120; state.minDec = 1.50; state.refundPct = 50; state.fbConv = 68; }
+      else if (m === 'lh') { state.stake = 100; state.minDec = 1.70; }
+      else if (m === 'fb') { state.stake = 25; state.minDec = 3.00; }
+      else if (m === 'std') { state.stake = 25; state.minDec = 1.40; }
       saveState();
-      checkCreditsZeroCost();
+      renderPromoControls();
+      recomputeAndRender();
     });
+  });
 
-    $('btnTests').addEventListener('click', () => {
-      const res = runSelfTests();
-      const passed = res.filter(r => r.pass).length;
-      $('testSummary').textContent = (passed === res.length ? '✅ ALL ' : '❌ ') + passed + '/' + res.length + ' SELF-TESTS PASSED (0 API Credits Used)';
-      $('testSummary').style.color = passed === res.length ? 'var(--green)' : 'var(--red)';
-      $('testList').innerHTML = res.map(r =>
-        `<div class="test-item ${r.pass ? 'pass' : 'fail'}">${r.pass ? 'PASS' : 'FAIL'} — ${esc(r.name)}${r.detail ? ' (' + esc(r.detail) + ')' : ''}</div>`
-      ).join('');
-      openModal('modalTests');
-    });
-    $('btnCloseTests').addEventListener('click', () => closeModal('modalTests'));
-
-    document.querySelectorAll('#promoModeChips .chip').forEach(c => {
-      c.addEventListener('click', () => {
-        state.promoMode = c.dataset.mode;
-        saveState(); syncPromoUI(); renderResults();
-      });
-    });
-
-    document.querySelectorAll('#promoBookChips .chip').forEach(c => {
-      c.addEventListener('click', () => {
-        state.promoBook = c.dataset.pbook;
-        saveState(); syncPromoUI(); renderResults();
-      });
-    });
-
-    document.querySelectorAll('#presetGrid .preset-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        state.preset = b.dataset.preset;
-        saveState(); syncPromoUI();
-      });
-    });
-
-    function readPromoInputs() {
-      state.promoStake = Math.max(1, Number($('inPromoStake').value) || 50);
-      state.promoMinDec = Math.max(1.2, Number($('inPromoMinDec').value) || 1.75);
-      state.promoBonus = Math.max(0, Number($('inPromoBonus').value) || 0);
-      state.promoRefundPct = Math.min(100, Math.max(10, Number($('inPromoRefundPct').value) || 100));
-      state.promoConvPct = Math.min(85, Math.max(50, Number($('inPromoConvPct').value) || 68));
-      state.promoStaggerHrs = Math.min(12, Math.max(2, Number($('inPromoStaggerHrs').value) || 3));
+  ['inStake','inMinDec','inRefundPct','inFbConv'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      state.stake = Number(document.getElementById('inStake').value) || 25;
+      state.minDec = Number(document.getElementById('inMinDec').value) || 1.50;
+      state.refundPct = Number(document.getElementById('inRefundPct').value) || 100;
+      state.fbConv = Number(document.getElementById('inFbConv').value) || 69;
       saveState();
+      updateHeader();
+      recomputeAndRender();
+    });
+  });
+
+  document.querySelectorAll('#presetGrid .preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.preset = btn.dataset.preset;
+      saveState();
+      renderPromoControls();
+    });
+  });
+
+  document.getElementById('btnScan').addEventListener('click', () => runLiveScan(false));
+  document.getElementById('btnForce').addEventListener('click', () => runLiveScan(true));
+  document.getElementById('btnDemo').addEventListener('click', runDemo);
+  document.getElementById('btnTests').addEventListener('click', runSelfTests);
+
+  document.getElementById('btnSetup').addEventListener('click', () => {
+    document.getElementById('setApiKey').value = state.apiKey || '';
+    document.getElementById('setPinBal').value = state.pinBal;
+    document.getElementById('setPureHouse').value = state.pureHouse;
+    document.getElementById('setHorizon').value = String(state.horizonHrs);
+    renderSetupBooks();
+    openModal('modalSetup');
+  });
+
+  document.getElementById('btnToggleKey').addEventListener('click', () => {
+    const inp = document.getElementById('setApiKey');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  document.getElementById('btnCheckCr').addEventListener('click', () => {
+    state.apiKey = document.getElementById('setApiKey').value.trim();
+    saveState();
+    checkCreditsZeroCost();
+  });
+
+  document.getElementById('btnSaveSetup').addEventListener('click', () => {
+    state.apiKey = document.getElementById('setApiKey').value.trim();
+    state.pinBal = Number(document.getElementById('setPinBal').value) || 0;
+    state.pureHouse = Number(document.getElementById('setPureHouse').value) || 0;
+    state.horizonHrs = Number(document.getElementById('setHorizon').value) || 24;
+    state.books = sanitizeBooks(state.books);
+    if (state.promoBook !== 'ALL' && !state.books.includes(state.promoBook)) state.promoBook = 'ALL';
+    saveState();
+    closeModal('modalSetup');
+    renderPromoControls();
+    recomputeAndRender();
+    toast('v5.2 Settings saved');
+  });
+
+  document.getElementById('btnOddsFmt').addEventListener('click', () => {
+    state.oddsFmt = state.oddsFmt === 'US' ? 'DEC' : 'US';
+    saveState();
+    updateHeader();
+    recomputeAndRender();
+  });
+
+  document.getElementById('btnCopyGemini').addEventListener('click', async () => {
+    const txt = buildGeminiCopyText();
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast('✅ Copied v5.2 board for Gemini!');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      toast('✅ Copied v5.2 board for Gemini!');
     }
+  });
 
-    ['inPromoStake', 'inPromoMinDec', 'inPromoBonus', 'inPromoRefundPct', 'inPromoConvPct', 'inPromoStaggerHrs'].forEach(id => {
-      $(id).addEventListener('change', () => { readPromoInputs(); renderResults(); });
-    });
+  document.getElementById('btnCalc').addEventListener('click', () => { updateCalcUI(); openModal('modalCalc'); });
+  document.querySelectorAll('#calcModeChips .chip').forEach(btn => {
+    btn.addEventListener('click', () => { calcMode = btn.dataset.cmode; updateCalcUI(); });
+  });
+  ['cSoftOdds','cPinOpp','cStake','cExtra','cFbConv','cPinSame'].forEach(id => {
+    document.getElementById(id).addEventListener('input', computeManualCalc);
+  });
 
-    $('btnScan').addEventListener('click', () => { readPromoInputs(); runLiveScan(false); });
-    $('btnForceRefresh').addEventListener('click', () => { readPromoInputs(); runLiveScan(true); });
-    $('btnDemo').addEventListener('click', () => { readPromoInputs(); runDemo(); });
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.modal-bg').forEach(bg => {
+    bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
+  });
 
-    $('btnCopy').addEventListener('click', async () => {
-      readPromoInputs(); if (lastScanData) renderResults();
-      const txt = buildGeminiCopyText();
-      if (!txt) { toast('Run a Scan or Demo first'); return; }
-      try {
-        await navigator.clipboard.writeText(txt);
-        toast('✅ Copied v' + VERSION + ' board for Gemini!');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = txt; document.body.appendChild(ta); ta.select();
-        document.execCommand('copy'); document.body.removeChild(ta);
-        toast('✅ Copied v' + VERSION + ' board!');
-      }
-    });
-  }
-
-  // Init
-  bindEvents();
-  updateHeader();
-  syncPromoUI();
+  // Boot
+  renderPromoControls();
 })();
 </script>
 </body>
