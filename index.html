@@ -593,7 +593,7 @@
 
   function calcHoldPct(dSoft, dPinOpp) {
     if (!dSoft || !dPinOpp || dSoft <= 1 || dPinOpp <= 1) return 99.9;
-    return ((1 / dSoft + 1 / dPinOpp) - 1) * 100;
+    return (1 - 1 / (1 / dSoft + 1 / dPinOpp)) * 100;
   }
 
   function calcFbHedge(fbStake, decBack, decLay) {
